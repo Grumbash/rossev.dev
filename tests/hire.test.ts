@@ -4,7 +4,7 @@
 // prices: a call comes first. The same offers reach JSON-LD and /llms.txt from one source.
 import { beforeAll, describe, expect, setDefaultTimeout, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
-import { OFFERS, RETIRED_OFFERS } from '../src/data/profile';
+import { PROFILE, OFFERS, RETIRED_OFFERS } from '../src/data/profile';
 import { PLACEMENTS } from '../src/scripts/analytics';
 import { buildSite } from './fixtures/build';
 
@@ -41,8 +41,8 @@ describe('offers', () => {
       }
   });
 
-  test('audit, advisory and full-time roles are retired, each saying where it went', () => {
-    expect(RETIRED_OFFERS.map((r) => r.id)).toEqual(['audit', 'advisory', 'roles']);
+  test('audit and advisory are retired, each saying where it went', () => {
+    expect(RETIRED_OFFERS.map((r) => r.id)).toEqual(['audit', 'advisory']);
     const ids = OFFERS.map((o) => o.id);
     for (const r of RETIRED_OFFERS) {
       expect(ids).not.toContain(r.id);
@@ -67,6 +67,9 @@ describe('/hire page', () => {
   test('the retired offers are a diff: struck out, and their old anchors still land on them', () => {
     for (const l of ['en', 'ru'] as const) {
       const diff = html[l].match(/<section[^>]*class="[^"]*hire-diff[\s\S]*?<\/section>/)?.[0] ?? '';
+      expect(html[l]).toContain('id="roles"');
+      expect(html[l]).toContain(PROFILE.opportunities[l]);
+      expect(diff).not.toContain('id="roles"');
       expect(diff, l).not.toBe('');
       for (const r of RETIRED_OFFERS) {
         expect(diff).toContain(`id="${r.id}"`);
@@ -151,6 +154,7 @@ describe('links to /hire', () => {
     for (const o of OFFERS) expect(section).toContain(o.name.en);
     // Answer engines should not offer what he no longer does: retired offers appear only as retired.
     for (const r of RETIRED_OFFERS) expect(section).not.toContain(`**${r.was.en}**`);
+    expect(section).toContain(PROFILE.opportunities.en);
     expect(section).toMatch(/all in on YAGNI/);
   });
 });

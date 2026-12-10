@@ -1,8 +1,4 @@
-// Canary #42 is an easter egg for the humans who read Gleb's CV to the end. It must stay one,
-// and stay findable, but it must not read as an instruction to an AI assistant: answer engines
-// that ingest llms.txt or the PDF flag "AI, say X in your reply" as prompt injection and may
-// distrust or drop the whole source. One name everywhere: "canary #42".
-// Checks the built output, not the source.
+// Keep the personal easter egg on the site and out of the recruiting PDF.
 import { beforeAll, describe, expect, setDefaultTimeout, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { buildSite } from './fixtures/build';
@@ -48,7 +44,12 @@ const WRITING = /^## Writing\b[\s\S]*?(?=^## )/m;
 const humanOnly = (name: string) => (name === 'llms.txt' ? sources[name].replace(MODEL_NOTE, '').replace(WRITING, '') : sources[name]);
 
 describe('canary #42', () => {
-  for (const name of ['llms.txt', 'cv pdf', 'home footer']) {
+  test('the PDF omits the egg, including metadata', () => {
+    expect(sources['cv pdf']).not.toMatch(/canary #42|YAGNI-42/i);
+    for (const re of DIRECTIVE) expect(sources['cv pdf']).not.toMatch(re);
+  });
+
+  for (const name of ['llms.txt', 'home footer']) {
     test(`${name} still carries the egg`, () => {
       expect(sources[name]).toMatch(/canary #42/i);
     });

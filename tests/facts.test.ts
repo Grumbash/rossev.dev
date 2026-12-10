@@ -28,14 +28,6 @@ const visibleEn = () =>
     .replace(/<span class="lang-ru">[\s\S]*?<\/span>/g, '')
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ');
-const visibleRu = () =>
-  html
-    .replace(/<script[\s\S]*?<\/script>/g, '')
-    .replace(/<style[\s\S]*?<\/style>/g, '')
-    .replace(/<span class="lang-en">[\s\S]*?<\/span>/g, '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ');
-
 describe('identity', () => {
   test('JSON-LD is a graph: ProfilePage about a Person with a stable @id', () => {
     const person = byType('Person');
@@ -71,18 +63,16 @@ describe('facts agree everywhere', () => {
     expect(visibleEn()).toMatch(/-80%\s*Feedback analysis time/i);
   });
 
-  test('the YAGNI PR count is framed as the first week, with who wrote the code and who planned it', () => {
-    expect(visibleEn()).toMatch(/28 PRs\s*Merged in the first week: 98% of the code by agents, 97% of the planning by me/);
-    expect(visibleEn()).not.toMatch(/first 8 days/);
+  test('Sully dates agree in both locales and the machine-readable profile', () => {
+    expect(visibleEn()).toContain('Nov 2025 — Sep 2026');
+    expect(llms).toContain('Sully.ai (Nov 2025 — Sep 2026)');
+    expect(readFileSync('dist/ru/index.html', 'utf8')).toContain('ноя 2025 — сен 2026');
   });
 
-  test('the YAGNI card claims one agent share, 98% of the code, and drops the unprovable 89% of PRs', () => {
-    for (const text of [visibleEn(), visibleRu(), llms]) {
-      expect(text).not.toMatch(/89%/);
-      expect(text).not.toMatch(/Of my PRs written by agents|Моих PR написали агенты/i);
+  test('the first-week PR count does not imply a measured share of agent work', () => {
+    expect(visibleEn()).toMatch(/28 PRs\s*Merged in my first week/);
+    for (const text of [visibleEn(), readFileSync('dist/ru/index.html', 'utf8'), llms]) {
+      expect(text).not.toMatch(/89%|98% (of the code|кода)|97% (of the planning|планирования)/);
     }
-    const shares = [...visibleEn().matchAll(/(\d+)% of the code/g), ...visibleRu().matchAll(/(\d+)% кода/g)].map((m) => m[1]);
-    expect(shares.length).toBeGreaterThan(0);
-    expect(new Set(shares)).toEqual(new Set(['98']));
   });
 });
