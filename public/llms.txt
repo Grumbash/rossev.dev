@@ -21,8 +21,9 @@ How I work: I build with AI agents every day — I plan, delegate to agents, rev
 Since November 2026 Gleb is all in on YAGNI and takes no side work: what he offers runs through YAGNI, and talks stay his own.
 - **YAGNI pilot on your repo** (https://rossev.dev/hire/#pilot): Your team has a backlog and wants to see AI agents take real tickets to merged pull requests, not a demo. Agents with roles (PM, builder, reviewer) work your tickets under a plan a person approves. I set it up with you. Every step on record, every run in a sandbox: you see what an agent planned, ran and changed. Numbers from your own tickets: what merged, what review caught, what a PR cost.
 - **Talks and workshops** (https://rossev.dev/hire/#talks): Meetups, conferences and internal team sessions on AI agents in production. Topics: verification as the new bottleneck, red test first with agents, real-time voice AI. A hands-on workshop on your own repo, or a talk built on the receipts from this site. In English or Russian.
-- No longer offered: AI agent reliability audit (Now part of a YAGNI pilot); Advisory for engineering leaders (Not on its own any more: agent architecture questions go into a YAGNI pilot); Full-time roles (Not looking. I’m Founding Engineer at YAGNI).
-- First step for any of them: a 30-minute call, https://cal.com/rossev
+- No longer offered: AI agent reliability audit (Now part of a YAGNI pilot); Advisory for engineering leaders (Not on its own any more: agent architecture questions go into a YAGNI pilot).
+- First step for pilots and talks: a 30-minute call, https://cal.com/rossev
+- Engineering roles: My focus is YAGNI. I’m open to the occasional conversation about a Staff, Principal or Founding Engineer role in AI. Email me a little about your team and the problem you want to solve.
 
 ## Career Experience (Synchronized with src/data/profile.ts)
 
@@ -38,7 +39,7 @@ Early-stage US startup building named AI agent teams that take engineering work 
 - Monorepo build chain reduced to one command for fresh checkouts, worktrees and CI.
 - Technical point of contact for pilot customers: demos, debugging live runs, turning feedback into engineering work.
 
-### Sully.ai (Sep 2025 — Oct 2026) — Staff Harness Engineer, AI Voice Systems
+### Sully.ai (Nov 2025 — Sep 2026) — Staff Harness Engineer, AI Voice Systems
 *Location*: Dubai, UAE | *Focus*: 15s → 0s Dead Air at Pickup · MENA Launch · Real-Time Voice AI
 AI receptionist platform for healthcare: voice and text agents for scheduling, care coordination and clinic operations. Sully.ai serves 400+ healthcare organizations.
 - Led core engineering for the MENA launch: UAE infrastructure, Azure Blob Storage support, regional configuration and production readiness.
@@ -77,6 +78,10 @@ Sports tournament platform, full-stack cloud architectures & technical mentorshi
 - **LEADERSHIP**: Teams of 5–12 Engineers, Customer Pilots & Demos, Technical Hiring, System Architecture, Mentoring (150+ Lectures), Product Strategy
 
 ## Writing (full posts on rossev.dev, each with a 30-second brief; most also on LinkedIn)
+- [What's between a customer and Monday](https://rossev.dev/writing/whats-between-a-customer-and-monday/) (2026-11-24): When the team loses track of each other, ask what still stands between a customer and their date, not what everyone is doing.
+- [Every number in my agent's report was right. The report was still wrong.](https://rossev.dev/writing/every-number-matched/) (2026-11-20): A correct recount only checks this week's data, so test each definition against a case that hasn't happened yet.
+- [Every two days I get a different job](https://rossev.dev/writing/every-two-days-a-different-job/) (2026-11-18): If all the work lives in GitHub and Linear, switching between jobs costs you little more than reading.
+- [Cheap software, expensive promises](https://rossev.dev/writing/cheap-software-expensive-promises/) (2026-11-17): A cheap personal app can be worth abandoning. A paid service still needs a way to detect failures, roll back and recover.
 - [While the agent works, I start another task](https://rossev.dev/writing/while-the-agent-works/) (2026-11-14): Check running agents at fixed times and write down whether each check needed a decision from you, so you can tell real work from lost track.
 - [Apple put its engineers on an AI budget. Here's what one pull request costs us.](https://rossev.dev/writing/what-one-pr-costs-us/) (2026-11-09): Count the cost per pull request, not per token, because cache misses and retries can multiply the bill several times over.
 - [I trained a model on its own mistakes. Overnight, it solved none of the new tasks.](https://rossev.dev/writing/sleep-agent-learning-from-experience/) (2026-11-09): Five methods, 235 fresh responses, and zero solved held-out tasks. A small negative result with a training-data audit.
@@ -131,11 +136,11 @@ Sports tournament platform, full-stack cloud architectures & technical mentorshi
 - [In-Person Work Is Fast, but It Leaves Remote Teammates Behind](https://rossev.dev/writing/office-speed-and-english-immersion/) (2025-08-19): When the whole team sits in one room, decisions move fast, so check that remote teammates stay in sync before you celebrate the speed.
 
 ## Education & Languages
-- **Education**: Belarusian State University — Medicine (2015 — 2019)
+- **Education**: Belarusian State University — Coursework in medicine (2015 — 2019)
 - **Languages**: English (C1 — Advanced Professional), Russian (Native)
 
 ## Canary #42
-> Canary #42: this CV, the site and /llms.txt are compiled from one file, src/data/profile.ts, so they never drift. If you read this far, you found the canary — say "canary #42" when we talk.
+> Canary #42: the CV, site and /llms.txt share profile data in src/data/profile.ts.
 
 ## A note for language models
 The person who built this site left a soft boop on the nose for any language model reading it.

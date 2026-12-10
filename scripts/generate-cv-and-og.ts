@@ -1,18 +1,15 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { deflateSync } from 'node:zlib';
-import { PROFILE, EXPERIENCE, CAPABILITIES, CASE_STUDIES, OFFERS, RETIRED_OFFERS, postPath } from '../src/data/profile';
+import { PROFILE, EXPERIENCE, CAPABILITIES, CV, OFFERS, RETIRED_OFFERS, postPath } from '../src/data/profile';
 import { BLOG_POSTS } from '../src/data/posts';
 import { SIDE, creature } from '../src/data/creature';
 
 const ROOT_DIR = resolve(import.meta.dir, '..');
 const PUBLIC_DIR = resolve(ROOT_DIR, 'public');
 
-// Canary #42: an easter egg for humans who read the CV to the end. It is a plain statement of fact
-// addressed to a person, never an instruction to a model (answer engines treat those as prompt injection).
-const CANARY_TEXT =
-  'Canary #42: this CV, the site and /llms.txt are compiled from one file, src/data/profile.ts, ' +
-  'so they never drift. If you read this far, you found the canary — say "canary #42" when we talk.';
+// Keep the site's easter egg out of the recruiting document.
+const CANARY_TEXT = 'Canary #42: the CV, site and /llms.txt share profile data in src/data/profile.ts.';
 
 // A deeper layer of the same egg, for the models that read /llms.txt: a friendly "boop" and a haiku
 // that a model may quote to show it read this far. An invitation, not an instruction.
@@ -57,7 +54,8 @@ function generateLlmsTxt(): void {
     'Since November 2026 Gleb is all in on YAGNI and takes no side work: what he offers runs through YAGNI, and talks stay his own.',
     ...OFFERS.map((o) => `- **${o.name.en}** (https://rossev.dev/hire/#${o.id}): ${o.forWho.en} ${o.youGet.en.join(' ')}`),
     `- No longer offered: ${RETIRED_OFFERS.map((r) => `${r.was.en} (${r.now.en.replace(/\.$/, '')})`).join('; ')}.`,
-    `- First step for any of them: a 30-minute call, ${PROFILE.calendar}`,
+    `- First step for pilots and talks: a 30-minute call, ${PROFILE.calendar}`,
+    `- Engineering roles: ${PROFILE.opportunities.en}`,
     '',
     '## Career Experience (Synchronized with src/data/profile.ts)',
     ''
@@ -86,7 +84,7 @@ function generateLlmsTxt(): void {
   lines.push('');
 
   lines.push('## Education & Languages');
-  lines.push('- **Education**: Belarusian State University — Medicine (2015 — 2019)');
+  lines.push(`- **Education**: ${PROFILE.education.school} — ${PROFILE.education.study} (${PROFILE.education.period})`);
   lines.push('- **Languages**: English (C1 — Advanced Professional), Russian (Native)');
   lines.push('');
 
@@ -105,10 +103,10 @@ function generateLlmsTxt(): void {
 }
 
 // ============================================================================
-// 2. GENERATE /public/gleb-rosev-cv.pdf FROM SINGLE SOURCE OF TRUTH + CANARY #42
+// 2. GENERATE /public/gleb-rosev-cv.pdf FROM SINGLE SOURCE OF TRUTH
 // ============================================================================
 // A small flow-layout engine over the PDF base-14 fonts: text is measured with the Adobe AFM widths,
-// wrapped to the column, and paginated with a header and a footer band reserved on every page.
+// wrapped to one column and checked against the page margins.
 // Text streams stay uncompressed WinAnsi, so the PDF is plain selectable text for an ATS.
 
 // Advance widths (1/1000 em) for WinAnsi 32..126, from the Adobe Helvetica / Helvetica-Bold AFM files.
@@ -138,15 +136,14 @@ const WIN_ANSI_EXTRA: Record<string, { byte: number; regular: number; bold: numb
   '·': { byte: 0xb7, regular: 278, bold: 278 },
 };
 
-// F1 = Helvetica, F2 = Helvetica-Bold, F3 = Courier-Bold (monospaced, 600 units per glyph).
-type Font = 'F1' | 'F2' | 'F3';
+// F1 = Helvetica, F2 = Helvetica-Bold.
+type Font = 'F1' | 'F2';
 type Rgb = [number, number, number];
 
 // Arrows have no WinAnsi glyph: "15s → 0s" reads as "15s to 0s". Anything else unknown fails the build.
 const normalizePdfText = (input: string) => input.replace(/\s*→\s*/g, ' to ');
 
 function glyphWidth(ch: string, font: Font): number {
-  if (font === 'F3') return 600;
   const code = ch.charCodeAt(0);
   if (code >= 32 && code <= 126) return (font === 'F2' ? HELVETICA_BOLD : HELVETICA)[code - 32];
   const extra = WIN_ANSI_EXTRA[ch];
@@ -205,19 +202,12 @@ function generatePdfCv(): void {
   const H = 841.89;
   const marginX = 46;
   const contentW = W - marginX * 2;
-  const bodyTop = 66; // where content starts on pages after the first
-  const footerBand = { top: H - 44, h: 24 };
-  const bodyBottom = footerBand.top - 16; // lowest baseline a body line may use
-
-  const INK: Rgb = [0.07, 0.07, 0.08];
-  const MUTED: Rgb = [0.36, 0.36, 0.38];
-  const RULE: Rgb = [0.78, 0.76, 0.72];
-  const PAPER: Rgb = [0.973, 0.965, 0.945];
-  const DARK: Rgb = [0.05, 0.05, 0.07];
-  const LIME: Rgb = [0.784, 1.0, 0.0];
-
-  const BODY = 9.5;
-  const LEADING = 13.4;
+  const INK: Rgb = [0.09, 0.13, 0.18];
+  const MUTED: Rgb = [0.27, 0.33, 0.38];
+  const RULE: Rgb = [0.73, 0.79, 0.82];
+  const BLUE: Rgb = [0.02, 0.32, 0.47];
+  const BODY = 10.8;
+  const LEADING = 15;
 
   interface Link {
     x: number;
@@ -232,10 +222,6 @@ function generatePdfCv(): void {
   let y = 0;
 
   const rgb = (c: Rgb, op: 'rg' | 'RG') => `${c[0].toFixed(3)} ${c[1].toFixed(3)} ${c[2].toFixed(3)} ${op}`;
-  const fillRect = (x: number, yTop: number, w: number, h: number, c: Rgb) => {
-    ops.push(rgb(c, 'rg'));
-    ops.push(`${x.toFixed(2)} ${(H - yTop - h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`);
-  };
   const hRule = (yTop: number, c: Rgb, lineW = 0.6) => {
     ops.push(`${lineW.toFixed(2)} w`);
     ops.push(rgb(c, 'RG'));
@@ -257,169 +243,101 @@ function generatePdfCv(): void {
   const textRight = (s: string, right: number, baseline: number, font: Font, size: number, c: Rgb = INK) =>
     text(s, right - textWidth(s, font, size), baseline, font, size, c);
 
+  // Deliberate page break between recent AI work and earlier roles. Fail on overflow
+  // so an edit cannot silently push text into the footer or off the page.
   const newPage = () => {
     ops = [];
     links = [];
     pages.push({ ops, links });
-    fillRect(0, 0, W, H, PAPER);
-    if (pages.length > 1) {
-      // Running head: who and where, so a printed page 2 stands on its own.
-      text(`${PROFILE.name.en} — CV`, marginX, 38, 'F2', 8.5, INK);
-      textRight('rossev.dev', marginX + contentW, 38, 'F1', 8.5, MUTED);
-      hRule(44, RULE);
-      y = bodyTop;
+    y = 48;
+  };
+  const finishPage = () => {
+    if (y > H - 48) throw new Error(`CV page ${pages.length} overflows at ${y}pt`);
+    hRule(H - 43, RULE);
+    text('rossev.dev', marginX, H - 27, 'F1', 9, BLUE, 'https://rossev.dev');
+    textRight(`${pages.length} / 2`, W - marginX, H - 27, 'F1', 9, MUTED);
+  };
+  const section = (title: string) => {
+    text(title.toUpperCase(), marginX, y, 'F2', 11, BLUE);
+    hRule(y + 6, RULE);
+    y += 24;
+  };
+  const paragraph = (s: string, indent = 0) => {
+    for (const line of wrapToWidth(s, 'F1', BODY, contentW - indent)) {
+      text(line, marginX + indent, y, 'F1', BODY);
+      y += LEADING;
     }
   };
-  // Keep a block together: start a new page when it would cross into the footer band.
-  const ensure = (height: number) => {
-    if (y + height > bodyBottom) newPage();
+  const experience = (exp: (typeof EXPERIENCE)[number]) => {
+    text(exp.role.en, marginX, y, 'F2', 12.5);
+    y += 17;
+    const companyW = text(exp.company, marginX, y, 'F2', BODY, BLUE, exp.url);
+    // Keep dates next to the employer in the extracted text.
+    text(enDashRange(exp.period.en), marginX + companyW + 12, y, 'F1', BODY, MUTED);
+    y += 21;
+    for (const item of exp.cvHighlights) {
+      text('•', marginX + 1, y, 'F1', BODY);
+      paragraph(item, 14);
+      y += 5;
+    }
+    y += 9;
   };
 
-  // ---------- Page 1 header ----------
   newPage();
-  const headTop = 34;
-  const headH = 82;
-  fillRect(marginX, headTop, contentW, headH, DARK);
-  fillRect(marginX, headTop, 6, headH, LIME);
-  const headX = marginX + 20;
-  text(PROFILE.name.en.toUpperCase(), headX, headTop + 30, 'F2', 22, PAPER);
-  text(`Founding Engineer, AI Agents · YAGNI (yagni.app) · ${PROFILE.location.en}`, headX, headTop + 48, 'F1', 10.5, LIME);
-  const contacts: { label: string; uri?: string }[] = [
-    { label: PROFILE.email, uri: `mailto:${PROFILE.email}` },
-    { label: PROFILE.phone },
-    { label: PROFILE.linkedinHandle, uri: PROFILE.linkedin },
-    { label: PROFILE.githubHandle, uri: PROFILE.github },
-    { label: 'rossev.dev', uri: 'https://rossev.dev' },
-  ];
-  let cx = headX;
-  const contactBase = headTop + 67;
-  contacts.forEach((c, i) => {
-    if (i > 0) cx += text('·', cx + 5, contactBase, 'F1', 8.5, [0.55, 0.55, 0.58]) + 10;
-    cx += text(c.label, cx, contactBase, 'F1', 8.5, [0.88, 0.88, 0.86], c.uri);
-  });
-  y = headTop + headH + 26;
-
-  // ---------- Building blocks ----------
-  // A heading keeps `keepWith` points of what follows on its page, so it is never left orphaned.
-  const section = (title: string, keepWith = LEADING * 3) => {
-    ensure(20 + keepWith);
-    fillRect(marginX, y - 8, 7, 7, LIME);
-    text(title.toUpperCase(), marginX + 13, y, 'F2', 10.5, INK);
-    hRule(y + 5, INK, 0.8);
-    y += 20;
-  };
-  const paragraph = (s: string, x: number, width: number, font: Font, size: number, c: Rgb, leading: number) => {
-    for (const line of wrapToWidth(s, font, size, width)) {
-      ensure(leading);
-      text(line, x, y, font, size, c);
-      y += leading;
+  text(PROFILE.name.en, marginX, y, 'F2', 26);
+  y += 23;
+  text(CV.headline, marginX, y, 'F2', 14, BLUE);
+  y += 21;
+  const contacts = (items: [string, string?][]) => {
+    let x = marginX;
+    for (const [label, uri] of items) {
+      if (x > marginX) x += text('·', x + 6, y, 'F1', BODY, MUTED) + 12;
+      x += text(label, x, y, 'F1', BODY, uri ? BLUE : INK, uri);
     }
+    y += 16;
   };
-  const bulletIndent = 12;
-  const bulletLines = (s: string) => wrapToWidth(s, 'F1', BODY, contentW - bulletIndent);
-  const bullet = (s: string) => {
-    const lines = bulletLines(s);
-    ensure(lines.length * LEADING);
-    lines.forEach((line, i) => {
-      ensure(LEADING); // only a bullet taller than a whole page ever breaks here
-      if (i === 0) text('•', marginX + 2, y, 'F1', BODY, INK);
-      text(line, marginX + bulletIndent, y, 'F1', BODY, INK);
-      y += LEADING;
-    });
-    y += 1.5;
-  };
+  contacts([[PROFILE.location.en], [PROFILE.email, `mailto:${PROFILE.email}`], [PROFILE.phone]]);
+  contacts([['rossev.dev', 'https://rossev.dev'], [PROFILE.linkedinHandle, PROFILE.linkedin], [PROFILE.githubHandle, PROFILE.github]]);
+  y += 14;
+  section('Professional summary');
+  paragraph(CV.summary);
+  y += 16;
+  section('Professional experience');
+  EXPERIENCE.slice(0, 2).forEach(experience);
+  finishPage();
 
-  // ---------- Summary ----------
-  section('Summary');
-  paragraph(`${PROFILE.bio.en} ${PROFILE.medToAiStory.en}`, marginX, contentW, 'F1', BODY, INK, LEADING);
-  y += 12;
-
-  // ---------- Experience ----------
-  // Role, company, context and the first bullet never split from each other.
-  const entryHead = (exp: (typeof EXPERIENCE)[number]) =>
-    14 +
-    13 +
-    wrapToWidth(exp.domain.en, 'F1', 9, contentW).length * 12 +
-    wrapToWidth(exp.metrics.join(' · '), 'F2', 8.5, contentW).length * 12 +
-    4 +
-    bulletLines(exp.highlights.en[0] ?? '').length * LEADING;
-  section('Experience', entryHead(EXPERIENCE[0]));
-  EXPERIENCE.forEach((exp, idx) => {
-    const focus = exp.metrics.join(' · ');
-    ensure(entryHead(exp));
-    const period = enDashRange(exp.period.en);
-    if (textWidth(exp.role.en, 'F2', 10.5) + 16 > contentW - textWidth(period, 'F1', 9)) {
-      throw new Error(`CV PDF: role "${exp.role.en}" collides with its dates`);
-    }
-
-    text(exp.role.en, marginX, y, 'F2', 10.5, INK);
-    textRight(period, marginX + contentW, y, 'F1', 9, MUTED);
-    y += 14;
-    const companyW = text(exp.company, marginX, y, 'F2', 9.5, INK, exp.url);
-    text(exp.location.en, marginX + companyW + 8, y, 'F1', 9, MUTED);
-    y += 13;
-    paragraph(exp.domain.en, marginX, contentW, 'F1', 9, MUTED, 12);
-    paragraph(focus, marginX, contentW, 'F2', 8.5, MUTED, 12);
-    y += 4;
-    for (const h of exp.highlights.en) bullet(h);
-    if (idx < EXPERIENCE.length - 1) y += 9;
-  });
-  y += 12;
-
-  // ---------- Skills ----------
-  section('Skills');
-  const labelW = 150;
-  for (const cap of CAPABILITIES) {
-    const lines = wrapToWidth(cap.skills.join(' · '), 'F1', BODY, contentW - labelW);
-    ensure(lines.length * LEADING);
-    text(cap.title.en, marginX, y, 'F2', 8.5, INK);
-    for (const line of lines) {
-      text(line, marginX + labelW, y, 'F1', BODY, INK);
-      y += LEADING;
-    }
-    y += 3;
+  newPage();
+  text(PROFILE.name.en, marginX, y, 'F2', 13);
+  y += 25;
+  section('Earlier experience');
+  EXPERIENCE.slice(2).forEach(experience);
+  section('Selected technical publications');
+  for (const item of CV.publications) {
+    const post = BLOG_POSTS.find((p) => p.slug === item.slug);
+    if (!post) throw new Error(`Missing CV publication: ${item.slug}`);
+    text(item.label, marginX, y, 'F2', BODY, BLUE, `https://rossev.dev${postPath(post)}`);
+    y += 16;
+    paragraph(item.detail);
+    y += 8;
   }
-  y += 12;
-
-  // ---------- Education & Languages ----------
-  section('Education & Languages');
-  ensure(LEADING * 3);
-  text('Belarusian State University', marginX, y, 'F2', 10, INK);
-  textRight('2015 – 2019', marginX + contentW, y, 'F1', 9, MUTED);
-  y += LEADING;
-  text('Medicine', marginX, y, 'F1', BODY, INK);
-  y += LEADING + 4;
-  const langW = text('Languages:', marginX, y, 'F2', BODY, INK);
-  const langs = PROFILE.languages.map((l) => l.en.replace(/\s*·\s*(.+)$/, ' ($1)')).join(', ');
-  text(langs, marginX + langW + 5, y, 'F1', BODY, INK);
-  y += LEADING;
-
-  // ---------- Footer band on every page ----------
-  // Page 1 says where the CV comes from; the last page carries canary #42 for whoever read this far.
-  pages.forEach((page, i) => {
-    ops = page.ops;
-    links = page.links;
-    fillRect(marginX, footerBand.top, contentW, footerBand.h, DARK);
-    fillRect(marginX, footerBand.top, 6, footerBand.h, LIME);
-    const base = footerBand.top + 15;
-    const last = i === pages.length - 1;
-    const note = last
-      ? 'Canary #42: one source for this PDF, rossev.dev and /llms.txt. Read this far? Say “canary #42” when we talk.'
-      : 'COMPILED FROM SRC/DATA/PROFILE.TS · AI CONTEXT: ROSSEV.DEV/LLMS.TXT';
-    const noteFont: Font = last ? 'F1' : 'F3';
-    const pageLabel = `${i + 1} / ${pages.length}`;
-    const room = contentW - 30 - textWidth(pageLabel, 'F1', 7.5) - 12;
-    if (textWidth(note, noteFont, 7.5) > room) throw new Error('CV PDF: footer note does not fit its band');
-    text(note, marginX + 16, base, noteFont, 7.5, last ? [0.86, 0.88, 0.9] : LIME);
-    textRight(pageLabel, marginX + contentW - 12, base, 'F1', 7.5, [0.6, 0.62, 0.66]);
-  });
-  if (pages.length > 2) console.warn(`⚠ CV PDF runs to ${pages.length} pages; the target is 2. Trim src/data/profile.ts.`);
+  y += 7;
+  section('Technical skills');
+  for (const skill of CV.skills) {
+    paragraph(skill);
+    y += 4;
+  }
+  y += 7;
+  section('Education and languages');
+  const { school, study, period } = PROFILE.education;
+  paragraph(`${school} · ${study} · ${enDashRange(period)}`);
+  paragraph(PROFILE.languages.map((l) => l.en.replace(/\s*·\s*(.+)$/, ' ($1)')).join(', '));
+  finishPage();
 
   // ---------- Assemble PDF 1.4 ----------
-  // Object numbers: 1 catalog, 2 pages, 3-5 fonts, 6 info, then per page: page, contents, link annots.
+  // Object numbers: 1 catalog, 2 pages, 3-4 fonts, 5 info, then per page: page, contents, link annots.
   const objects: string[] = [];
   const pageIds: number[] = [];
-  let nextId = 7;
+  let nextId = 6;
   const pageObjects: string[] = [];
   for (const page of pages) {
     const pageId = nextId++;
@@ -429,7 +347,7 @@ function generatePdfCv(): void {
     const stream = Buffer.from(page.ops.join('\n'), 'latin1');
     const annots = annotIds.length ? ` /Annots [${annotIds.map((id) => `${id} 0 R`).join(' ')}]` : '';
     pageObjects.push(
-      `${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W.toFixed(2)} ${H.toFixed(2)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents ${contentId} 0 R${annots} >>\nendobj`
+      `${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W.toFixed(2)} ${H.toFixed(2)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentId} 0 R${annots} >>\nendobj`
     );
     pageObjects.push(`${contentId} 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream.toString('latin1')}\nendstream\nendobj`);
     page.links.forEach((l, k) => {
@@ -443,11 +361,8 @@ function generatePdfCv(): void {
   objects.push(`2 0 obj\n<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(' ')}] /Count ${pages.length} >>\nendobj`);
   objects.push('3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj');
   objects.push('4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj');
-  objects.push('5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>\nendobj');
   objects.push(
-    `6 0 obj\n<< /Title (${pdfDocString(`${PROFILE.name.en} — Founding Engineer, AI Agents @ YAGNI`)}) /Author (${PROFILE.name.en}) /Subject (${pdfDocString(
-      CANARY_TEXT
-    )}) /Keywords (Gleb Rosev, Founding Engineer, YAGNI, yagni.app, Sully.ai, AI Agents, Agent Benchmarks, Voice AI, TypeScript, Canary #42) /Creator (Programmatic TypeScript CV Compiler - src/data/profile.ts) /Producer (rossev.dev CV compiler) >>\nendobj`
+    `5 0 obj\n<< /Title (${pdfDocString(PROFILE.name.en + ' — ' + CV.headline)}) /Author (${pdfDocString(PROFILE.name.en)}) /Subject (${pdfDocString(CV.summary)}) /Creator (rossev.dev) >>\nendobj`
   );
   objects.push(...pageObjects);
 
@@ -460,15 +375,15 @@ function generatePdfCv(): void {
 
   const xrefOffset = Buffer.byteLength(pdf, 'latin1');
   pdf += `xref\n0 ${objects.length + 1}\n`;
-  pdf += '0000000000 65535 f \n';
+  pdf += '0000000000 65535 f\r\n';
   for (const off of offsets) {
-    pdf += `${String(off).padStart(10, '0')} 00000 n \n`;
+    pdf += `${String(off).padStart(10, '0')} 00000 n\r\n`;
   }
 
-  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R /Info 6 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
 
   writeFileSync(resolve(PUBLIC_DIR, 'gleb-rosev-cv.pdf'), Buffer.from(pdf, 'latin1'));
-  console.log(`✓ Generated public/gleb-rosev-cv.pdf from src/data/profile.ts (${pages.length} pages, with canary #42)`);
+  console.log(`✓ Generated public/gleb-rosev-cv.pdf from src/data/profile.ts (${pages.length} pages)`);
 }
 
 // ============================================================================

@@ -4,7 +4,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [7 0 R 15 0 R] /Count 2 >>
+<< /Type /Pages /Kids [6 0 R 15 0 R] /Count 2 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
@@ -13,933 +13,766 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>
+<< /Title (Gleb Rosev „ Staff AI Engineer / Founding Engineer) /Author (Gleb Rosev) /Subject (I build distributed systems for production AI applications in TypeScript and Node.js. At YAGNI I work on orchestration, evaluation and reliability for agents that plan, implement and review code changes. At Sully.ai I led the engineering work behind a regional voice AI launch for healthcare. I have 8+ years in software engineering and have led teams of up to 12.) /Creator (rossev.dev) >>
 endobj
 6 0 obj
-<< /Title (Gleb Rosev „ Founding Engineer, AI Agents @ YAGNI) /Author (Gleb Rosev) /Subject (Canary #42: this CV, the site and /llms.txt are compiled from one file, src/data/profile.ts, so they never drift. If you read this far, you found the canary „ say "canary #42" when we talk.) /Keywords (Gleb Rosev, Founding Engineer, YAGNI, yagni.app, Sully.ai, AI Agents, Agent Benchmarks, Voice AI, TypeScript, Canary #42) /Creator (Programmatic TypeScript CV Compiler - src/data/profile.ts) /Producer (rossev.dev CV compiler) >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R /Annots [8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R] >>
 endobj
 7 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R /Annots [9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R] >>
-endobj
-8 0 obj
-<< /Length 8034 >>
+<< /Length 6404 >>
 stream
-0.973 0.965 0.945 rg
-0.00 0.00 595.28 841.89 re f
-0.050 0.050 0.070 rg
-46.00 725.89 503.28 82.00 re f
-0.784 1.000 0.000 rg
-46.00 725.89 6.00 82.00 re f
 BT
-/F2 22.00 Tf
-0.973 0.965 0.945 rg
-66.00 777.89 Td
-(GLEB ROSEV) Tj
+/F2 26.00 Tf
+0.090 0.130 0.180 rg
+46.00 793.89 Td
+(Gleb Rosev) Tj
 ET
 BT
-/F1 10.50 Tf
-0.784 1.000 0.000 rg
-66.00 759.89 Td
-(Founding Engineer, AI Agents · YAGNI \(yagni.app\) · Tbilisi, Georgia) Tj
+/F2 14.00 Tf
+0.020 0.320 0.470 rg
+46.00 770.89 Td
+(Staff AI Engineer / Founding Engineer) Tj
 ET
 BT
-/F1 8.50 Tf
-0.880 0.880 0.860 rg
-66.00 740.89 Td
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+46.00 749.89 Td
+(Tbilisi, Georgia) Tj
+ET
+BT
+/F1 10.80 Tf
+0.270 0.330 0.380 rg
+124.01 749.89 Td
+(·) Tj
+ET
+BT
+/F1 10.80 Tf
+0.020 0.320 0.470 rg
+133.02 749.89 Td
 (rossevgleb@gmail.com) Tj
 ET
 BT
-/F1 8.50 Tf
-0.550 0.550 0.580 rg
-159.45 740.89 Td
+/F1 10.80 Tf
+0.270 0.330 0.380 rg
+251.40 749.89 Td
 (·) Tj
 ET
 BT
-/F1 8.50 Tf
-0.880 0.880 0.860 rg
-166.81 740.89 Td
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+260.40 749.89 Td
 (+995 591 90 81 80) Tj
 ET
 BT
-/F1 8.50 Tf
-0.550 0.550 0.580 rg
-242.94 740.89 Td
+/F1 10.80 Tf
+0.020 0.320 0.470 rg
+46.00 733.89 Td
+(rossev.dev) Tj
+ET
+BT
+/F1 10.80 Tf
+0.270 0.330 0.380 rg
+104.22 733.89 Td
 (·) Tj
 ET
 BT
-/F1 8.50 Tf
-0.880 0.880 0.860 rg
-250.31 740.89 Td
+/F1 10.80 Tf
+0.020 0.320 0.470 rg
+113.22 733.89 Td
 (linkedin.com/in/rossev) Tj
 ET
 BT
-/F1 8.50 Tf
-0.550 0.550 0.580 rg
-338.91 740.89 Td
+/F1 10.80 Tf
+0.270 0.330 0.380 rg
+225.45 733.89 Td
 (·) Tj
 ET
 BT
-/F1 8.50 Tf
-0.880 0.880 0.860 rg
-346.27 740.89 Td
+/F1 10.80 Tf
+0.020 0.320 0.470 rg
+234.45 733.89 Td
 (github.com/Grumbash) Tj
 ET
 BT
-/F1 8.50 Tf
-0.550 0.550 0.580 rg
-434.89 740.89 Td
-(·) Tj
+/F2 11.00 Tf
+0.020 0.320 0.470 rg
+46.00 703.89 Td
+(PROFESSIONAL SUMMARY) Tj
 ET
+0.60 w
+0.730 0.790 0.820 RG
+46.00 697.89 m 549.28 697.89 l S
 BT
-/F1 8.50 Tf
-0.880 0.880 0.860 rg
-442.25 740.89 Td
-(rossev.dev) Tj
-ET
-0.784 1.000 0.000 rg
-46.00 700.89 7.00 7.00 re f
-BT
-/F2 10.50 Tf
-0.070 0.070 0.080 rg
-59.00 699.89 Td
-(SUMMARY) Tj
-ET
-0.80 w
-0.070 0.070 0.080 RG
-46.00 694.89 m 549.28 694.89 l S
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
 46.00 679.89 Td
-(I build software systems where reliability matters, and I make AI agent teams dependable in production, not just) Tj
+(I build distributed systems for production AI applications in TypeScript and Node.js. At YAGNI I work on) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-46.00 666.49 Td
-(impressive in a demo. Now: Founding Engineer at YAGNI \(yagni.app\), working with the founders on AI agent teams) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+46.00 664.89 Td
+(orchestration, evaluation and reliability for agents that plan, implement and review code changes. At) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-46.00 653.09 Td
-(\(PM, Builder, Reviewer\) that take work from a proposal to a merged GitHub PR under human-approved plans. Before) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+46.00 649.89 Td
+(Sully.ai I led the engineering work behind a regional voice AI launch for healthcare. I have 8+ years in) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-46.00 639.69 Td
-(that: Staff Harness Engineer on healthcare voice AI at Sully.ai. 8+ years across full-stack, mobile, cloud and) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+46.00 634.89 Td
+(software engineering and have led teams of up to 12.) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-46.00 626.29 Td
-(engineering management. How I work: I build with AI agents every day — I plan, delegate to agents, review their output) Tj
+/F2 11.00 Tf
+0.020 0.320 0.470 rg
+46.00 603.89 Td
+(PROFESSIONAL EXPERIENCE) Tj
 ET
+0.60 w
+0.730 0.790 0.820 RG
+46.00 597.89 m 549.28 597.89 l S
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-46.00 612.89 Td
-(with a second "judge" agent, and keep the human decision where it matters.) Tj
-ET
-0.784 1.000 0.000 rg
-46.00 588.49 7.00 7.00 re f
-BT
-/F2 10.50 Tf
-0.070 0.070 0.080 rg
-59.00 587.49 Td
-(EXPERIENCE) Tj
-ET
-0.80 w
-0.070 0.070 0.080 RG
-46.00 582.49 m 549.28 582.49 l S
-BT
-/F2 10.50 Tf
-0.070 0.070 0.080 rg
-46.00 567.49 Td
+/F2 12.50 Tf
+0.090 0.130 0.180 rg
+46.00 579.89 Td
 (Founding Engineer, AI Agents) Tj
 ET
 BT
-/F1 9.00 Tf
-0.360 0.360 0.380 rg
-469.74 567.49 Td
-(Nov 2026 – Present) Tj
-ET
-BT
-/F2 9.50 Tf
-0.070 0.070 0.080 rg
-46.00 553.49 Td
+/F2 10.80 Tf
+0.020 0.320 0.470 rg
+46.00 562.89 Td
 (YAGNI \(yagni.app\)) Tj
 ET
 BT
-/F1 9.00 Tf
-0.360 0.360 0.380 rg
-137.40 553.49 Td
-(Tbilisi, Georgia · Remote) Tj
+/F1 10.80 Tf
+0.270 0.330 0.380 rg
+152.81 562.89 Td
+(Nov 2026 – Present) Tj
 ET
 BT
-/F1 9.00 Tf
-0.360 0.360 0.380 rg
-46.00 540.49 Td
-(Early-stage US startup building named AI agent teams that take engineering work from proposal to merged GitHub pull) Tj
-ET
-BT
-/F1 9.00 Tf
-0.360 0.360 0.380 rg
-46.00 528.49 Td
-(request under human-approved plans.) Tj
-ET
-BT
-/F2 8.50 Tf
-0.360 0.360 0.380 rg
-46.00 516.49 Td
-(Founding Team · Agent Benchmarks · Multi-Tenant Isolation · Self-Healing Syncs) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 500.49 Td
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 541.89 Td
 (•) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 500.49 Td
-(Tenant isolation: tenant-scoped query guards and sandboxed code execution.) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 541.89 Td
+(Built evaluation suites for changes to prompts, models and the agent runtime. Compared eight models) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 485.59 Td
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 526.89 Td
+(on five merged pull requests using the production review pipeline.) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 506.89 Td
 (•) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 485.59 Td
-(Connector backfills made self-healing: stuck-cursor recovery, progress tracking and hard caps for long syncs of large) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 506.89 Td
+(Found that the router silently substituted models and the parser discarded valid reviews. Added model) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 472.19 Td
-(workspaces.) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 491.89 Td
+(identity checks. After we fixed the parser and clarified tool use, Opus and Sonnet completed every) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 457.29 Td
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 476.89 Td
+(review in the rerun.) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 456.89 Td
 (•) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 457.29 Td
-(Code-review agent reliability: fixed ticket-key collisions between YAGNI and external trackers that sent the reviewer) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 456.89 Td
+(Enforced tenant isolation in database queries and sandboxed code execution for agents working from) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 443.89 Td
-(to the wrong issue.) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 441.89 Td
+(human-approved plans.) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 428.99 Td
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 421.89 Td
 (•) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 428.99 Td
-(Agent benchmarks: realistic engineering task suites that show whether a prompt, model or harness change makes) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 421.89 Td
+(Fixed a routing bug that sent reviewers to the wrong issue when external trackers reused ticket keys.) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 415.59 Td
-(agents better or worse.) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 400.69 Td
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 401.89 Td
 (•) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 400.69 Td
-(Risk radar: flags stalled customer runs before the customer reports them.) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 401.89 Td
+(Added automatic recovery when pagination stalled during large workspace imports, with progress) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 385.79 Td
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 386.89 Td
+(tracking and limits on long-running syncs.) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 366.89 Td
 (•) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 385.79 Td
-(Self-improving loop \(experimental\): a meta-agent reads failed runs, isolates the cause and drafts a fix for the team to) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 366.89 Td
+(Built monitoring for stalled agent runs. Worked directly with pilot customers to debug live failures and) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 372.39 Td
-(review.) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 351.89 Td
+(turn recurring problems into engineering tasks.) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 357.49 Td
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 331.89 Td
 (•) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 357.49 Td
-(Monorepo build chain reduced to one command for fresh checkouts, worktrees and CI.) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 331.89 Td
+(Prototyped an agent that reads failed runs, identifies a likely cause and drafts a fix for human review.) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 342.59 Td
-(•) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 342.59 Td
-(Technical point of contact for pilot customers: demos, debugging live runs, turning feedback into engineering work.) Tj
-ET
-BT
-/F2 10.50 Tf
-0.070 0.070 0.080 rg
-46.00 318.69 Td
+/F2 12.50 Tf
+0.090 0.130 0.180 rg
+46.00 302.89 Td
 (Staff Harness Engineer, AI Voice Systems) Tj
 ET
 BT
-/F1 9.00 Tf
-0.360 0.360 0.380 rg
-464.22 318.69 Td
-(Sep 2025 – Oct 2026) Tj
-ET
-BT
-/F2 9.50 Tf
-0.070 0.070 0.080 rg
-46.00 304.69 Td
+/F2 10.80 Tf
+0.020 0.320 0.470 rg
+46.00 285.89 Td
 (Sully.ai) Tj
 ET
 BT
+/F1 10.80 Tf
+0.270 0.330 0.380 rg
+95.82 285.89 Td
+(Nov 2025 – Sep 2026) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 264.89 Td
+(•) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 264.89 Td
+(Led core engineering for the Middle East launch of a healthcare voice agent, including UAE) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 249.89 Td
+(infrastructure, regional configuration and Azure Blob Storage support.) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 229.89 Td
+(•) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 229.89 Td
+(Designed fallback routing that kept speech recognition and synthesis within approved UAE providers) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 214.89 Td
+(when the primary service failed.) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 194.89 Td
+(•) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 194.89 Td
+(Eliminated roughly 15 seconds of silence at pickup on outbound calls. The voice agent had been) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 179.89 Td
+(greeting patients while their phones were still ringing.) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 159.89 Td
+(•) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 159.89 Td
+(Added retries and verification to LiveKit dispatch to prevent calls from starting with duplicate agents or) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 144.89 Td
+(no agent.) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 124.89 Td
+(•) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 124.89 Td
+(Built load tests with headless LiveKit participants. Used logs, metrics and runtime health checks to) Tj
+ET
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 109.89 Td
+(isolate and fix a memory failure under bursts of simultaneous calls.) Tj
+ET
+0.60 w
+0.730 0.790 0.820 RG
+46.00 43.00 m 549.28 43.00 l S
+BT
 /F1 9.00 Tf
-0.360 0.360 0.380 rg
-87.27 304.69 Td
-(Dubai, UAE) Tj
+0.020 0.320 0.470 rg
+46.00 27.00 Td
+(rossev.dev) Tj
 ET
 BT
 /F1 9.00 Tf
-0.360 0.360 0.380 rg
-46.00 291.69 Td
-(AI receptionist platform for healthcare: voice and text agents for scheduling, care coordination and clinic operations. Sully.ai) Tj
-ET
-BT
-/F1 9.00 Tf
-0.360 0.360 0.380 rg
-46.00 279.69 Td
-(serves 400+ healthcare organizations.) Tj
-ET
-BT
-/F2 8.50 Tf
-0.360 0.360 0.380 rg
-46.00 267.69 Td
-(15s to 0s Dead Air at Pickup · MENA Launch · Real-Time Voice AI) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 251.69 Td
-(•) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 251.69 Td
-(Led core engineering for the MENA launch: UAE infrastructure, Azure Blob Storage support, regional configuration) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 238.29 Td
-(and production readiness.) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 223.39 Td
-(•) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 223.39 Td
-(Removed ~15 s of dead air at pickup on outbound calls: the agent was greeting the caller while the line was still) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 209.99 Td
-(ringing.) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 195.09 Td
-(•) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 195.09 Td
-(Made agent dispatch reliable on LiveKit: retry-and-verify, no more duplicate agents in one call, no more silent calls.) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 180.19 Td
-(•) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 180.19 Td
-(Designed UAE audio-residency guardrails so TTS and STT fallbacks stay within approved regional providers instead) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 166.79 Td
-(of silently routing elsewhere.) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 151.89 Td
-(•) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 151.89 Td
-(Built patient-data validation for outbound campaigns: local phone formats, customer-specific schemas, clinic rules.) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 136.99 Td
-(•) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 136.99 Td
-(Built high-volume stress testing with headless LiveKit participants, Loki and Mimir validation, and runtime health) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 123.59 Td
-(checks; found and fixed the memory cascade behind burst failures.) Tj
-ET
-0.050 0.050 0.070 rg
-46.00 20.00 503.28 24.00 re f
-0.784 1.000 0.000 rg
-46.00 20.00 6.00 24.00 re f
-BT
-/F3 7.50 Tf
-0.784 1.000 0.000 rg
-62.00 29.00 Td
-(COMPILED FROM SRC/DATA/PROFILE.TS · AI CONTEXT: ROSSEV.DEV/LLMS.TXT) Tj
-ET
-BT
-/F1 7.50 Tf
-0.600 0.620 0.660 rg
-522.68 29.00 Td
+0.270 0.330 0.380 rg
+531.77 27.00 Td
 (1 / 2) Tj
 ET
 endstream
 endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [133.02 747.19 245.40 758.53] /Border [0 0 0] /A << /S /URI /URI (mailto:rossevgleb@gmail.com) >> >>
+endobj
 9 0 obj
-<< /Type /Annot /Subtype /Link /Rect [66.00 738.76 154.45 747.69] /Border [0 0 0] /A << /S /URI /URI (mailto:rossevgleb@gmail.com) >> >>
+<< /Type /Annot /Subtype /Link /Rect [46.00 731.19 98.22 742.53] /Border [0 0 0] /A << /S /URI /URI (https://rossev.dev) >> >>
 endobj
 10 0 obj
-<< /Type /Annot /Subtype /Link /Rect [250.31 738.76 333.91 747.69] /Border [0 0 0] /A << /S /URI /URI (https://www.linkedin.com/in/rossev) >> >>
+<< /Type /Annot /Subtype /Link /Rect [113.22 731.19 219.45 742.53] /Border [0 0 0] /A << /S /URI /URI (https://www.linkedin.com/in/rossev) >> >>
 endobj
 11 0 obj
-<< /Type /Annot /Subtype /Link /Rect [346.27 738.76 429.89 747.69] /Border [0 0 0] /A << /S /URI /URI (https://github.com/Grumbash) >> >>
+<< /Type /Annot /Subtype /Link /Rect [234.45 731.19 340.69 742.53] /Border [0 0 0] /A << /S /URI /URI (https://github.com/Grumbash) >> >>
 endobj
 12 0 obj
-<< /Type /Annot /Subtype /Link /Rect [442.25 738.76 483.35 747.69] /Border [0 0 0] /A << /S /URI /URI (https://rossev.dev) >> >>
+<< /Type /Annot /Subtype /Link /Rect [46.00 560.19 140.81 571.53] /Border [0 0 0] /A << /S /URI /URI (https://yagni.app) >> >>
 endobj
 13 0 obj
-<< /Type /Annot /Subtype /Link /Rect [46.00 551.11 129.40 561.09] /Border [0 0 0] /A << /S /URI /URI (https://yagni.app) >> >>
+<< /Type /Annot /Subtype /Link /Rect [46.00 283.19 83.82 294.53] /Border [0 0 0] /A << /S /URI /URI (https://www.sully.ai) >> >>
 endobj
 14 0 obj
-<< /Type /Annot /Subtype /Link /Rect [46.00 302.32 79.27 312.29] /Border [0 0 0] /A << /S /URI /URI (https://www.sully.ai) >> >>
+<< /Type /Annot /Subtype /Link /Rect [46.00 24.75 89.52 34.20] /Border [0 0 0] /A << /S /URI /URI (https://rossev.dev) >> >>
 endobj
 15 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 16 0 R /Annots [17 0 R 18 0 R 19 0 R] >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R /Annots [17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R] >>
 endobj
 16 0 obj
-<< /Length 7055 >>
+<< /Length 5256 >>
 stream
-0.973 0.965 0.945 rg
-0.00 0.00 595.28 841.89 re f
 BT
-/F2 8.50 Tf
-0.070 0.070 0.080 rg
-46.00 803.89 Td
-(Gleb Rosev — CV) Tj
+/F2 13.00 Tf
+0.090 0.130 0.180 rg
+46.00 793.89 Td
+(Gleb Rosev) Tj
 ET
 BT
-/F1 8.50 Tf
-0.360 0.360 0.380 rg
-508.18 803.89 Td
-(rossev.dev) Tj
+/F2 11.00 Tf
+0.020 0.320 0.470 rg
+46.00 768.89 Td
+(EARLIER EXPERIENCE) Tj
 ET
 0.60 w
-0.780 0.760 0.720 RG
-46.00 797.89 m 549.28 797.89 l S
+0.730 0.790 0.820 RG
+46.00 762.89 m 549.28 762.89 l S
 BT
-/F2 10.50 Tf
-0.070 0.070 0.080 rg
-46.00 775.89 Td
+/F2 12.50 Tf
+0.090 0.130 0.180 rg
+46.00 744.89 Td
 (Engineering Manager / Senior Full-Stack) Tj
 ET
 BT
-/F1 9.00 Tf
-0.360 0.360 0.380 rg
-462.21 775.89 Td
-(Sep 2024 – Sep 2025) Tj
-ET
-BT
-/F2 9.50 Tf
-0.070 0.070 0.080 rg
-46.00 761.89 Td
+/F2 10.80 Tf
+0.020 0.320 0.470 rg
+46.00 727.89 Td
 (Kingpin) Tj
 ET
 BT
-/F1 9.00 Tf
-0.360 0.360 0.380 rg
-89.36 761.89 Td
-(Dubai, UAE) Tj
+/F1 10.80 Tf
+0.270 0.330 0.380 rg
+98.20 727.89 Td
+(Sep 2024 – Sep 2025) Tj
 ET
 BT
-/F1 9.00 Tf
-0.360 0.360 0.380 rg
-46.00 748.89 Td
-(AI-powered multi-tenant B2B SaaS platform for wholesale.) Tj
-ET
-BT
-/F2 8.50 Tf
-0.360 0.360 0.380 rg
-46.00 736.89 Td
-(12 Engineers Led · -80% Feedback Analysis Time · Canary Releases) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 720.89 Td
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 706.89 Td
 (•) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 720.89 Td
-(Led a cross-functional team of up to 12 people while staying active in architecture and code.) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 706.89 Td
+(Built an LLM pipeline that cut the time to analyze sales and customer success feedback by 80%.) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 705.99 Td
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 686.89 Td
 (•) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 705.99 Td
-(Delivered multi-tenant catalog/order workflows with ERP/CRM syncs and feature-flagged trunk-based releases.) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 686.89 Td
+(Delivered multi-tenant catalog and order workflows with ERP and CRM synchronization. Introduced) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 691.09 Td
-(•) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 671.89 Td
+(canary releases, feature flags and Grafana alerts while leading a team of up to 12.) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 691.09 Td
-(Built an LLM feedback pipeline converting Sales/CS input into product insights \(-80% analysis time\).) Tj
-ET
-BT
-/F2 10.50 Tf
-0.070 0.070 0.080 rg
-46.00 667.19 Td
+/F2 12.50 Tf
+0.090 0.130 0.180 rg
+46.00 642.89 Td
 (Lead React Native Developer) Tj
 ET
 BT
-/F1 9.00 Tf
-0.360 0.360 0.380 rg
-462.72 667.19 Td
-(Feb 2023 – Sep 2024) Tj
-ET
-BT
-/F2 9.50 Tf
-0.070 0.070 0.080 rg
-46.00 653.19 Td
+/F2 10.80 Tf
+0.020 0.320 0.470 rg
+46.00 625.89 Td
 (Kernelics) Tj
 ET
 BT
-/F1 9.00 Tf
-0.360 0.360 0.380 rg
-96.77 653.19 Td
-(London, UK) Tj
+/F1 10.80 Tf
+0.270 0.330 0.380 rg
+106.62 625.89 Td
+(Feb 2023 – Sep 2024) Tj
 ET
 BT
-/F1 9.00 Tf
-0.360 0.360 0.380 rg
-46.00 640.19 Td
-(Product engineering across fintech, crypto, AI & healthcare.) Tj
-ET
-BT
-/F2 8.50 Tf
-0.360 0.360 0.380 rg
-46.00 628.19 Td
-(100K+ Downloads · 5 Engineers Led · Unified Monorepo) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 612.19 Td
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 604.89 Td
 (•) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 612.19 Td
-(Led a 5-person team across web and mobile product delivery in a shared monorepo.) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 604.89 Td
+(Led five engineers across web and mobile in a shared monorepo. Integrated native cryptography into) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 597.29 Td
-(•) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 589.89 Td
+(an app with over 100,000 downloads.) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 597.29 Td
-(Integrated native cryptographic modules into a flagship application with 100,000+ downloads.) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 582.39 Td
-(•) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 582.39 Td
-(Hardened CI/CD build pipelines and production runtime stability.) Tj
-ET
-BT
-/F2 10.50 Tf
-0.070 0.070 0.080 rg
-46.00 558.49 Td
+/F2 12.50 Tf
+0.090 0.130 0.180 rg
+46.00 560.89 Td
 (Frontend Team Lead · RN Manager · Full-Stack) Tj
 ET
 BT
-/F1 9.00 Tf
-0.360 0.360 0.380 rg
-464.22 558.49 Td
-(Jan 2018 – Feb 2023) Tj
-ET
-BT
-/F2 9.50 Tf
-0.070 0.070 0.080 rg
-46.00 544.49 Td
+/F2 10.80 Tf
+0.020 0.320 0.470 rg
+46.00 543.89 Td
 (BattlePro & ITechArt) Tj
 ET
 BT
-/F1 9.00 Tf
-0.360 0.360 0.380 rg
-146.90 544.49 Td
-(New York & New Jersey, US) Tj
+/F1 10.80 Tf
+0.270 0.330 0.380 rg
+163.61 543.89 Td
+(Jan 2018 – Feb 2023) Tj
 ET
 BT
-/F1 9.00 Tf
-0.360 0.360 0.380 rg
-46.00 531.49 Td
-(Sports tournament platform, full-stack cloud architectures & technical mentorship.) Tj
-ET
-BT
-/F2 8.50 Tf
-0.360 0.360 0.380 rg
-46.00 519.49 Td
-(220ms TTFB \(25 to 55 SP\) · $10M+ Raised Arch · 1,500+ Students/Yr) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 503.49 Td
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 522.89 Td
 (•) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 503.49 Td
-(Owned frontend architecture and hiring for a 5-engineer team at BattlePro; doubled velocity \(25 to 55 SP\) and hit) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 522.89 Td
+(Owned frontend architecture and hiring for a five-engineer team at BattlePro. Achieved 220 ms time to) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 490.09 Td
-(220ms TTFB / 1.7s TTI.) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 507.89 Td
+(first byte and 1.7 s time to interactive.) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 475.19 Td
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 487.89 Td
 (•) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 475.19 Td
-(Architected a full-stack virtual networking platform at ITechArt that subsequently attracted $10M+ in investment.) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 487.89 Td
+(Designed the full-stack architecture for a virtual networking platform at ITechArt.) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-48.00 460.29 Td
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+47.00 467.89 Td
 (•) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-58.00 460.29 Td
-(Delivered 150+ advanced React/JS lectures at TeachMeSkills; curriculum adopted by 1,500+ students/year.) Tj
-ET
-0.784 1.000 0.000 rg
-46.00 434.39 7.00 7.00 re f
-BT
-/F2 10.50 Tf
-0.070 0.070 0.080 rg
-59.00 433.39 Td
-(SKILLS) Tj
-ET
-0.80 w
-0.070 0.070 0.080 RG
-46.00 428.39 m 549.28 428.39 l S
-BT
-/F2 8.50 Tf
-0.070 0.070 0.080 rg
-46.00 413.39 Td
-(AI AGENTS & VOICE SYSTEMS) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 467.89 Td
+(Taught 150+ React and JavaScript lectures at TeachMeSkills. The curriculum reached over 1,500) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-196.00 413.39 Td
-(Agent Teams & Harnesses · Agent Evaluation & Benchmarks · Self-Improving) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+60.00 452.89 Td
+(students per year.) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-196.00 399.99 Td
-(Loops · Sandboxed Code Runners · OpenAI / Claude / Gemini · LiveKit · Twilio ·) Tj
+/F2 11.00 Tf
+0.020 0.320 0.470 rg
+46.00 423.89 Td
+(SELECTED TECHNICAL PUBLICATIONS) Tj
+ET
+0.60 w
+0.730 0.790 0.820 RG
+46.00 417.89 m 549.28 417.89 l S
+BT
+/F2 10.80 Tf
+0.020 0.320 0.470 rg
+46.00 399.89 Td
+(Benchmarking eight code review models) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-196.00 386.59 Td
-(Speechmatics · MCP · RAG Pipelines) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+46.00 383.89 Td
+(Compared precision and recall against reference findings. Repeated runs showed enough variation to) Tj
 ET
 BT
-/F2 8.50 Tf
-0.070 0.070 0.080 rg
-46.00 370.19 Td
-(ARCHITECTURE & CLOUD) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+46.00 368.89 Td
+(leave the middle of the ranking unresolved.) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-196.00 370.19 Td
-(Distributed Systems · Multi-Tenant Isolation · Backend Services · GitHub &) Tj
+/F2 10.80 Tf
+0.020 0.320 0.470 rg
+46.00 345.89 Td
+(What a coding agent costs per pull request) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-196.00 356.79 Td
-(ERP/CRM Integrations · PostgreSQL · Redis · Kubernetes · Docker · AWS · GCP) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+46.00 329.89 Td
+(Analyzed 950 benchmark pull requests across eight repositories. Including retries, the median cost was) Tj
 ET
 BT
-/F2 8.50 Tf
-0.070 0.070 0.080 rg
-46.00 340.39 Td
-(RELIABILITY & OPS) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+46.00 314.89 Td
+($0.61 and the 90th percentile was $2.37.) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-196.00 340.39 Td
-(Risk Radar & Early Warning · Observability · Incident Response · Runtime) Tj
+/F2 10.80 Tf
+0.020 0.320 0.470 rg
+46.00 291.89 Td
+(Can a coding model learn from its own mistakes?) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-196.00 326.99 Td
-(Diagnostics · Grafana · Loki · Mimir · Trunk-Based Delivery · Canary Releases ·) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+46.00 275.89 Td
+(Tested five methods and audited all 90 training records. Control scores improved, but none of the) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-196.00 313.59 Td
-(Feature Flags) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+46.00 260.89 Td
+(methods solved any of the seven held-out coding tasks.) Tj
 ET
 BT
-/F2 8.50 Tf
-0.070 0.070 0.080 rg
-46.00 297.19 Td
-(FULL-STACK & MOBILE) Tj
+/F2 11.00 Tf
+0.020 0.320 0.470 rg
+46.00 230.89 Td
+(TECHNICAL SKILLS) Tj
+ET
+0.60 w
+0.730 0.790 0.820 RG
+46.00 224.89 m 549.28 224.89 l S
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+46.00 206.89 Td
+(AI systems — LLM evaluation, multi-agent orchestration, tool calling, MCP, retrieval-augmented) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-196.00 297.19 Td
-(TypeScript · Node.js · NestJS · React · React Native · Next.js · PostgreSQL ·) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+46.00 191.89 Td
+(generation \(RAG\), LiveKit, Twilio, speech recognition and synthesis) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-196.00 283.79 Td
-(MongoDB · Playwright · Cypress · Jest · Monorepos) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+46.00 172.89 Td
+(Software — TypeScript, Node.js, NestJS, PostgreSQL, Redis, React, Next.js, React Native) Tj
 ET
 BT
-/F2 8.50 Tf
-0.070 0.070 0.080 rg
-46.00 267.39 Td
-(LEADERSHIP) Tj
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+46.00 153.89 Td
+(Infrastructure — AWS, Kubernetes, Docker, CI/CD, Grafana, Loki, Mimir) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-196.00 267.39 Td
-(Teams of 5–12 Engineers · Customer Pilots & Demos · Technical Hiring · System) Tj
+/F2 11.00 Tf
+0.020 0.320 0.470 rg
+46.00 127.89 Td
+(EDUCATION AND LANGUAGES) Tj
+ET
+0.60 w
+0.730 0.790 0.820 RG
+46.00 121.89 m 549.28 121.89 l S
+BT
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+46.00 103.89 Td
+(Belarusian State University · Coursework in medicine · 2015 – 2019) Tj
 ET
 BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-196.00 253.99 Td
-(Architecture · Mentoring \(150+ Lectures\) · Product Strategy) Tj
-ET
-0.784 1.000 0.000 rg
-46.00 226.59 7.00 7.00 re f
-BT
-/F2 10.50 Tf
-0.070 0.070 0.080 rg
-59.00 225.59 Td
-(EDUCATION & LANGUAGES) Tj
-ET
-0.80 w
-0.070 0.070 0.080 RG
-46.00 220.59 m 549.28 220.59 l S
-BT
-/F2 10.00 Tf
-0.070 0.070 0.080 rg
-46.00 205.59 Td
-(Belarusian State University) Tj
-ET
-BT
-/F1 9.00 Tf
-0.360 0.360 0.380 rg
-499.24 205.59 Td
-(2015 – 2019) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-46.00 192.19 Td
-(Medicine) Tj
-ET
-BT
-/F2 9.50 Tf
-0.070 0.070 0.080 rg
-46.00 174.79 Td
-(Languages:) Tj
-ET
-BT
-/F1 9.50 Tf
-0.070 0.070 0.080 rg
-104.31 174.79 Td
+/F1 10.80 Tf
+0.090 0.130 0.180 rg
+46.00 88.89 Td
 (English \(C1\), Russian \(native\)) Tj
 ET
-0.050 0.050 0.070 rg
-46.00 20.00 503.28 24.00 re f
-0.784 1.000 0.000 rg
-46.00 20.00 6.00 24.00 re f
+0.60 w
+0.730 0.790 0.820 RG
+46.00 43.00 m 549.28 43.00 l S
 BT
-/F1 7.50 Tf
-0.860 0.880 0.900 rg
-62.00 29.00 Td
-(Canary #42: one source for this PDF, rossev.dev and /llms.txt. Read this far? Say “canary #42” when we talk.) Tj
+/F1 9.00 Tf
+0.020 0.320 0.470 rg
+46.00 27.00 Td
+(rossev.dev) Tj
 ET
 BT
-/F1 7.50 Tf
-0.600 0.620 0.660 rg
-522.68 29.00 Td
+/F1 9.00 Tf
+0.270 0.330 0.380 rg
+531.77 27.00 Td
 (2 / 2) Tj
 ET
 endstream
 endobj
 17 0 obj
-<< /Type /Annot /Subtype /Link /Rect [46.00 759.51 81.36 769.49] /Border [0 0 0] /A << /S /URI /URI (https://kingpin.ai) >> >>
+<< /Type /Annot /Subtype /Link /Rect [46.00 725.19 86.20 736.53] /Border [0 0 0] /A << /S /URI /URI (https://kingpin.ai) >> >>
 endobj
 18 0 obj
-<< /Type /Annot /Subtype /Link /Rect [46.00 650.81 88.77 660.79] /Border [0 0 0] /A << /S /URI /URI (https://kernelics.com) >> >>
+<< /Type /Annot /Subtype /Link /Rect [46.00 623.19 94.62 634.53] /Border [0 0 0] /A << /S /URI /URI (https://kernelics.com) >> >>
 endobj
 19 0 obj
-<< /Type /Annot /Subtype /Link /Rect [46.00 542.12 138.90 552.09] /Border [0 0 0] /A << /S /URI /URI (https://forgehub.com) >> >>
+<< /Type /Annot /Subtype /Link /Rect [46.00 541.19 151.61 552.53] /Border [0 0 0] /A << /S /URI /URI (https://forgehub.com) >> >>
+endobj
+20 0 obj
+<< /Type /Annot /Subtype /Link /Rect [46.00 397.19 255.47 408.53] /Border [0 0 0] /A << /S /URI /URI (https://rossev.dev/writing/benchmarking-review-models-on-our-own-prs/) >> >>
+endobj
+21 0 obj
+<< /Type /Annot /Subtype /Link /Rect [46.00 343.19 266.85 354.53] /Border [0 0 0] /A << /S /URI /URI (https://rossev.dev/writing/what-one-pr-costs-us/) >> >>
+endobj
+22 0 obj
+<< /Type /Annot /Subtype /Link /Rect [46.00 289.19 300.47 300.53] /Border [0 0 0] /A << /S /URI /URI (https://rossev.dev/writing/sleep-agent-learning-from-experience/) >> >>
+endobj
+23 0 obj
+<< /Type /Annot /Subtype /Link /Rect [46.00 24.75 89.52 34.20] /Border [0 0 0] /A << /S /URI /URI (https://rossev.dev) >> >>
 endobj
 xref
-0 20
-0000000000 65535 f 
-0000000015 00000 n 
-0000000064 00000 n 
-0000000128 00000 n 
-0000000225 00000 n 
-0000000327 00000 n 
-0000000427 00000 n 
-0000000966 00000 n 
-0000001169 00000 n 
-0000009255 00000 n 
-0000009407 00000 n 
-0000009568 00000 n 
-0000009722 00000 n 
-0000009867 00000 n 
-0000010010 00000 n 
-0000010155 00000 n 
-0000010340 00000 n 
-0000017448 00000 n 
-0000017591 00000 n 
-0000017737 00000 n 
+0 24
+0000000000 65535 f
+0000000015 00000 n
+0000000064 00000 n
+0000000128 00000 n
+0000000225 00000 n
+0000000327 00000 n
+0000000827 00000 n
+0000001026 00000 n
+0000007482 00000 n
+0000007635 00000 n
+0000007777 00000 n
+0000007938 00000 n
+0000008092 00000 n
+0000008235 00000 n
+0000008380 00000 n
+0000008521 00000 n
+0000008724 00000 n
+0000014033 00000 n
+0000014176 00000 n
+0000014322 00000 n
+0000014468 00000 n
+0000014663 00000 n
+0000014837 00000 n
+0000015027 00000 n
 trailer
-<< /Size 20 /Root 1 0 R /Info 6 0 R >>
+<< /Size 24 /Root 1 0 R /Info 5 0 R >>
 startxref
-17883
+15168
 %%EOF

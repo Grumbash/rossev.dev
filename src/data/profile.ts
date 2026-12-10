@@ -27,6 +27,7 @@ export interface CaseStudy {
 }
 
 export interface ExperienceItem {
+  cvHighlights: string[];
   id: string;
   role: { en: string; ru: string };
   company: string;
@@ -132,6 +133,11 @@ export const latestPosts = (posts: BlogPost[], n = HOME_POST_COUNT) =>
   [...posts].sort((a, b) => b.published.localeCompare(a.published)).slice(0, n);
 
 export const PROFILE = {
+  opportunities: {
+    en: 'My focus is YAGNI. I’m open to the occasional conversation about a Staff, Principal or Founding Engineer role in AI. Email me a little about your team and the problem you want to solve.',
+    ru: 'Сейчас я сосредоточен на YAGNI. Готов обсудить особенно интересные роли Staff, Principal или Founding Engineer в AI. Напишите пару слов о команде и задаче.'
+  },
+  education: { school: 'Belarusian State University', study: 'Coursework in medicine', period: '2015 — 2019' },
   name: {
     en: 'Gleb Rosev',
     ru: 'Глеб Росев'
@@ -299,19 +305,44 @@ export const RETIRED_OFFERS: RetiredOffer[] = [
       ru: 'Отдельно больше не беру: вопросы по архитектуре агентов — в пилоте YAGNI'
     },
     to: 'pilot'
-  },
-  {
-    id: 'roles',
-    was: { en: 'Full-time roles', ru: 'Работа в штате' },
-    now: { en: 'Not looking. I’m Founding Engineer at YAGNI.', ru: 'Не ищу. Я Founding Engineer в YAGNI.' }
   }
 ];
+
+const sullyPeriod = { en: 'Nov 2025 — Sep 2026', ru: 'ноя 2025 — сен 2026' };
+const yagniPeriod = { en: 'Nov 2026 — Present', ru: 'ноя 2026 — сейчас' };
+
+export const CV = {
+  headline: 'Staff AI Engineer / Founding Engineer',
+  summary: 'I build distributed systems for production AI applications in TypeScript and Node.js. At YAGNI I work on orchestration, evaluation and reliability for agents that plan, implement and review code changes. At Sully.ai I led the engineering work behind a regional voice AI launch for healthcare. I have 8+ years in software engineering and have led teams of up to 12.',
+  skills: [
+    'AI systems — LLM evaluation, multi-agent orchestration, tool calling, MCP, retrieval-augmented generation (RAG), LiveKit, Twilio, speech recognition and synthesis',
+    'Software — TypeScript, Node.js, NestJS, PostgreSQL, Redis, React, Next.js, React Native',
+    'Infrastructure — AWS, Kubernetes, Docker, CI/CD, Grafana, Loki, Mimir'
+  ],
+  publications: [
+    {
+      slug: 'benchmarking-review-models-on-our-own-prs',
+      label: 'Benchmarking eight code review models',
+      detail: 'Compared precision and recall against reference findings. Repeated runs showed enough variation to leave the middle of the ranking unresolved.'
+    },
+    {
+      slug: 'what-one-pr-costs-us',
+      label: 'What a coding agent costs per pull request',
+      detail: 'Analyzed 950 benchmark pull requests across eight repositories. Including retries, the median cost was $0.61 and the 90th percentile was $2.37.'
+    },
+    {
+      slug: 'sleep-agent-learning-from-experience',
+      label: 'Can a coding model learn from its own mistakes?',
+      detail: 'Tested five methods and audited all 90 training records. Control scores improved, but none of the methods solved any of the seven held-out coding tasks.'
+    }
+  ]
+};
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'yagni',
     company: 'YAGNI (yagni.app)',
-    period: { en: 'NOV 2026 — PRESENT', ru: 'ноя 2026 — сейчас' },
+    period: yagniPeriod,
     location: { en: 'Tbilisi · Remote', ru: 'Тбилиси · удалённо' },
     color: 'var(--lime)',
     badge: { en: 'AGENT TEAMS FOR ENGINEERING', ru: 'КОМАНДЫ AI-АГЕНТОВ' },
@@ -324,7 +355,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       ru: 'AI-агенты с ролями (PM, Builder, Reviewer) работают по утверждённому человеком плану: аудит каждого шага, песочница и бенчмарки на реальных задачах.'
     },
     metrics: [
-      { value: { en: '28 PRs', ru: '28 PR' }, label: { en: 'Merged in the first week: 98% of the code by agents, 97% of the planning by me', ru: 'Смержено за первую неделю: 98% кода написали агенты, 97% планирования — моё' } }
+      { value: { en: '28 PRs', ru: '28 PR' }, label: { en: 'Merged in my first week working with coding agents at YAGNI', ru: 'Смержено за мою первую неделю работы с агентами в YAGNI' } }
     ],
     stack: ['Agent Benchmarks', 'Self-Improving Loops', 'Sandboxed Runner', 'Tenant Query Guards', 'Self-Healing Syncs', 'Risk Radar'],
     architecture: {
@@ -363,7 +394,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'sully',
     company: 'Sully.ai',
-    period: { en: 'SEP 2025 — OCT 2026', ru: 'сен 2025 — окт 2026' },
+    period: sullyPeriod,
     location: { en: 'Dubai, UAE', ru: 'Дубай, ОАЭ' },
     color: 'var(--cyan)',
     badge: { en: 'VOICE AI & HARNESS', ru: 'ГОЛОСОВОЙ AI' },
@@ -522,9 +553,18 @@ export const EXPERIENCE: ExperienceItem[] = [
   // Version C integrated right here as the #1 Experience entry!
   {
     id: 'exp-yagni',
+    cvHighlights: [
+      'Built evaluation suites for changes to prompts, models and the agent runtime. Compared eight models on five merged pull requests using the production review pipeline.',
+      'Found that the router silently substituted models and the parser discarded valid reviews. Added model identity checks. After we fixed the parser and clarified tool use, Opus and Sonnet completed every review in the rerun.',
+      'Enforced tenant isolation in database queries and sandboxed code execution for agents working from human-approved plans.',
+      'Fixed a routing bug that sent reviewers to the wrong issue when external trackers reused ticket keys.',
+      'Added automatic recovery when pagination stalled during large workspace imports, with progress tracking and limits on long-running syncs.',
+      'Built monitoring for stalled agent runs. Worked directly with pilot customers to debug live failures and turn recurring problems into engineering tasks.',
+      'Prototyped an agent that reads failed runs, identifies a likely cause and drafts a fix for human review.'
+    ],
     role: { en: 'Founding Engineer, AI Agents', ru: 'Founding Engineer, AI Agents' },
     company: 'YAGNI (yagni.app)',
-    period: { en: 'Nov 2026 — Present', ru: 'ноя 2026 — сейчас' },
+    period: yagniPeriod,
     location: { en: 'Tbilisi, Georgia · Remote', ru: 'Тбилиси, Грузия · Удалённо' },
     domain: {
       en: 'Early-stage US startup building named AI agent teams that take engineering work from proposal to merged GitHub pull request under human-approved plans.',
@@ -560,9 +600,16 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
   {
     id: 'exp-sully',
+    cvHighlights: [
+      'Led core engineering for the Middle East launch of a healthcare voice agent, including UAE infrastructure, regional configuration and Azure Blob Storage support.',
+      'Designed fallback routing that kept speech recognition and synthesis within approved UAE providers when the primary service failed.',
+      'Eliminated roughly 15 seconds of silence at pickup on outbound calls. The voice agent had been greeting patients while their phones were still ringing.',
+      'Added retries and verification to LiveKit dispatch to prevent calls from starting with duplicate agents or no agent.',
+      'Built load tests with headless LiveKit participants. Used logs, metrics and runtime health checks to isolate and fix a memory failure under bursts of simultaneous calls.'
+    ],
     role: { en: 'Staff Harness Engineer, AI Voice Systems', ru: 'Staff Harness Engineer, AI Voice Systems' },
     company: 'Sully.ai',
-    period: { en: 'Sep 2025 — Oct 2026', ru: 'сен 2025 — окт 2026' },
+    period: sullyPeriod,
     location: { en: 'Dubai, UAE', ru: 'Дубай, ОАЭ' },
     domain: {
       en: 'AI receptionist platform for healthcare: voice and text agents for scheduling, care coordination and clinic operations. Sully.ai serves 400+ healthcare organizations.',
@@ -594,6 +641,10 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
   {
     id: 'exp-kingpin',
+    cvHighlights: [
+      'Built an LLM pipeline that cut the time to analyze sales and customer success feedback by 80%.',
+      'Delivered multi-tenant catalog and order workflows with ERP and CRM synchronization. Introduced canary releases, feature flags and Grafana alerts while leading a team of up to 12.'
+    ],
     role: { en: 'Engineering Manager / Senior Full-Stack', ru: 'Engineering Manager / Senior Full-Stack' },
     company: 'Kingpin',
     period: { en: 'Sep 2024 — Sep 2025', ru: 'сен 2024 — сен 2025' },
@@ -622,6 +673,9 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
   {
     id: 'exp-kernelics',
+    cvHighlights: [
+      'Led five engineers across web and mobile in a shared monorepo. Integrated native cryptography into an app with over 100,000 downloads.'
+    ],
     role: { en: 'Lead React Native Developer', ru: 'Lead React Native Developer' },
     company: 'Kernelics',
     period: { en: 'Feb 2023 — Sep 2024', ru: 'фев 2023 — сен 2024' },
@@ -649,6 +703,11 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
   {
     id: 'exp-battlepro',
+    cvHighlights: [
+      'Owned frontend architecture and hiring for a five-engineer team at BattlePro. Achieved 220 ms time to first byte and 1.7 s time to interactive.',
+      'Designed the full-stack architecture for a virtual networking platform at ITechArt.',
+      'Taught 150+ React and JavaScript lectures at TeachMeSkills. The curriculum reached over 1,500 students per year.'
+    ],
     role: { en: 'Frontend Team Lead · RN Manager · Full-Stack', ru: 'Frontend Team Lead · RN Manager · Full-Stack' },
     company: 'BattlePro & ITechArt',
     period: { en: 'Jan 2018 — Feb 2023', ru: 'янв 2018 — фев 2023' },

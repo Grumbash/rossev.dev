@@ -1,11 +1,10 @@
-// The CV PDF is what a recruiter downloads and what an ATS parses: two clean pages, every role,
-// the stack and education present, no line drawn over another, the canary strip in its own band,
-// real typography (no "--" dashes, no ">" bullets) and text that extracts in reading order.
-// Parses the generated file itself: pages, text objects with font size and position, filled rects.
+// Inspect the actual PDF streams, links and reading order.
 import { beforeAll, describe, expect, setDefaultTimeout, test } from 'bun:test';
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { CAPABILITIES, EXPERIENCE, PROFILE } from '../src/data/profile';
+import { CV, EXPERIENCE, PROFILE, postPath } from '../src/data/profile';
+
+import { BLOG_POSTS } from '../src/data/posts';
 
 setDefaultTimeout(60_000);
 
@@ -16,16 +15,7 @@ interface TextObj {
   y: number;
   text: string;
 }
-interface Rect {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
-interface Page {
-  texts: TextObj[];
-  rects: Rect[];
-}
+interface Page { texts: TextObj[] }
 
 // WinAnsi bytes above ASCII that the CV may use.
 const WIN_ANSI: Record<number, string> = { 0x91: '‘', 0x92: '’', 0x93: '“', 0x94: '”', 0x95: '•', 0x96: '–', 0x97: '—', 0xb7: '·' };
@@ -68,13 +58,7 @@ function parsePdf(pdf: string): Page[] {
       if (!font || !pos || strings.length === 0) throw new Error(`unparsed text object: ${body}`);
       texts.push({ font: font[1], size: Number(font[2]), x: Number(pos[1]), y: Number(pos[2]), text: strings.join('') });
     }
-    const rects = [...stream.matchAll(/([\d.-]+) ([\d.-]+) ([\d.-]+) ([\d.-]+) re f\b/g)].map((m) => ({
-      x: Number(m[1]),
-      y: Number(m[2]),
-      w: Number(m[3]),
-      h: Number(m[4]),
-    }));
-    return { texts, rects };
+    return { texts };
   });
 }
 
@@ -96,59 +80,35 @@ beforeAll(() => {
   fullText = pages.map((p) => p.texts.map((t) => t.text).join('\n')).join('\n');
 });
 
-// The dark strip at the bottom of a page that holds the footer text.
-const footerBand = (page: Page) =>
-  page.rects
-    .filter((r) => r.y < 80 && r.w > 300 && r.h < 60)
-    .find((r) => page.texts.some((t) => t.y > r.y && t.y < r.y + r.h));
-
 describe('CV PDF layout', () => {
-  test('has exactly 2 pages, and the second carries real content', () => {
+  test('two pages with the most recent roles together and space above each footer', () => {
     expect(pages.length).toBe(2);
-    const band = footerBand(pages[1]);
-    const body = pages[1].texts.filter((t) => !band || t.y > band.y + band.h);
-    expect(body.length).toBeGreaterThan(10);
+    for (const exp of EXPERIENCE.slice(0, 2)) expect(pages[0].texts.map(t => t.text)).toContain(exp.company);
+    for (const page of pages) {
+      expect(page.texts.length).toBeGreaterThan(10);
+      for (const t of page.texts.slice(0, -2)) expect(t.y).toBeGreaterThan(48);
+    }
   });
 
-  test('every experience entry is present: role, company and every highlight', () => {
+  test('includes profile titles, employers, periods and the CV selection', () => {
     const all = words(fullText);
     for (const exp of EXPERIENCE) {
-      expect(all, exp.company).toContain(words(exp.role.en));
-      expect(all, exp.company).toContain(words(exp.company));
-      for (const h of exp.highlights.en) expect(all, h).toContain(words(h));
+      for (const s of [exp.role.en, exp.company, exp.period.en, ...exp.cvHighlights]) expect(all).toContain(words(s));
+    }
+    for (const s of [CV.headline, CV.summary, ...CV.skills, PROFILE.education.school, ...PROFILE.languages.map(l => l.en)]) {
+      expect(all).toContain(words(s));
     }
   });
 
-  test('capabilities and Education & Languages are present', () => {
-    const all = words(fullText);
-    for (const cap of CAPABILITIES) {
-      expect(all).toContain(words(cap.title.en));
-      for (const skill of cap.skills) expect(all, skill).toContain(words(skill));
+  test('links the contact details and published articles with PDF annotations', () => {
+    const raw = readFileSync('public/gleb-rosev-cv.pdf', 'latin1');
+    const urls = [...raw.matchAll(/\/Subtype \/Link .*?\/URI \(([^)]+)\)/g)].map(m => m[1]);
+    for (const url of ['https://rossev.dev', PROFILE.linkedin, PROFILE.github, 'mailto:' + PROFILE.email]) expect(urls).toContain(url);
+    for (const item of CV.publications) {
+      const post = BLOG_POSTS.find(p => p.slug === item.slug)!;
+      expect(urls).toContain('https://rossev.dev' + postPath(post));
+      expect(fullText).toContain(item.label);
     }
-    expect(all).toContain('education');
-    expect(all).toContain('belarusian state university');
-    for (const lang of PROFILE.languages) expect(all).toContain(words(lang.en));
-  });
-
-  test('every page has a footer band, and only footer text sits in it', () => {
-    pages.forEach((page, i) => {
-      const band = footerBand(page);
-      expect(band, `page ${i + 1} footer band`).toBeDefined();
-      if (!band) return;
-      expect(band.y + band.h, `page ${i + 1} band stays in the bottom margin`).toBeLessThan(70);
-      for (const t of page.texts) {
-        const inside = t.y > band.y && t.y + t.size * 0.75 < band.y + band.h;
-        const clearAbove = t.y - t.size * 0.25 > band.y + band.h + 6;
-        expect(inside || clearAbove, `page ${i + 1}: "${t.text}" at y=${t.y}`).toBe(true);
-      }
-    });
-  });
-
-  test('canary #42 lives inside the footer band of the last page, for whoever reads to the end', () => {
-    const last = pages[pages.length - 1];
-    const band = footerBand(last);
-    const holders = last.texts.filter((t) => /canary #42/i.test(t.text) && band && t.y > band.y && t.y < band.y + band.h);
-    expect(holders.length).toBeGreaterThan(0);
   });
 
   test('no text line is drawn over another', () => {
@@ -224,9 +184,15 @@ describe('CV PDF text for ATS', () => {
       words(PROFILE.name.en),
       'summary',
       ...EXPERIENCE.map((e) => words(e.company)),
-      words(CAPABILITIES[0].title.en),
+      'selected technical publications',
+      ...CV.publications.map(p => words(p.label)),
+      'technical skills',
       'education',
     ];
+    if (hasPdftotext) {
+      const extracted = execSync('pdftotext public/gleb-rosev-cv.pdf -', { encoding: 'utf8' });
+      expect(words(extracted)).toBe(all);
+    }
     // Each one is found after the previous (the header may name the company first; that's fine).
     let from = 0;
     for (const w of order) {
