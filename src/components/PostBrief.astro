@@ -3,6 +3,8 @@
 // and the post page. The footer is the next step: next post, share, follow, one soft CTA.
 import { BLOG_POSTS } from '../data/posts';
 import { PROFILE, fullPostLink, linkedinLabel, postPath, type BlogPost } from '../data/profile';
+import InteractiveArticle from './interactive/Article.astro';
+import { article } from '../data/interactive-post';
 import { bodyHtml } from '../data/post-body';
 import { calUrl } from '../scripts/analytics';
 import { SITE, localePath, t, type Locale } from '../i18n';
@@ -56,7 +58,9 @@ const nextInline = inline
 )}
 
 {!inline && post.body && (
-  <div class="post-body" set:html={bodyHtml(post.body[lang])} />
+  post.slug === article
+    ? <div class="post-body"><InteractiveArticle text={post.body[lang]} lang={lang} /></div>
+    : <div class="post-body" set:html={bodyHtml(post.body[lang])} />
 )}
 
 {!inline && post.body && post.plain && <template data-depth-plain set:html={bodyHtml(post.plain[lang])} />}

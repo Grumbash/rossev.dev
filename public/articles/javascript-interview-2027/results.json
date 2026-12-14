@@ -1,0 +1,907 @@
+{
+  "constructorCheck": {
+    "nativeReturnsOther": true,
+    "notesReturnOther": false
+  },
+  "summary": [
+    {
+      "guard": "Debounce only",
+      "stale": 4,
+      "wrongEnd": 2
+    },
+    {
+      "guard": "Latest request",
+      "stale": 2,
+      "wrongEnd": 1
+    },
+    {
+      "guard": "Latest edit",
+      "stale": 0,
+      "wrongEnd": 0
+    }
+  ],
+  "data": [
+    {
+      "label": "Fast typing",
+      "edits": [
+        [
+          0,
+          "rea",
+          520
+        ],
+        [
+          100,
+          "react",
+          760
+        ]
+      ],
+      "runs": [
+        {
+          "stale": false,
+          "wrongEnd": false,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 100,
+              "event": "Type react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 350,
+              "event": "Send react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 760,
+              "event": "Show react",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            }
+          ]
+        },
+        {
+          "stale": false,
+          "wrongEnd": false,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 100,
+              "event": "Type react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 350,
+              "event": "Send react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 760,
+              "event": "Show react",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            }
+          ]
+        },
+        {
+          "stale": false,
+          "wrongEnd": false,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 100,
+              "event": "Type react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 350,
+              "event": "Send react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 760,
+              "event": "Show react",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Slow typing",
+      "edits": [
+        [
+          0,
+          "rea",
+          310
+        ],
+        [
+          400,
+          "react",
+          760
+        ]
+      ],
+      "runs": [
+        {
+          "stale": false,
+          "wrongEnd": false,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 250,
+              "event": "Send rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 310,
+              "event": "Show rea",
+              "input": "rea",
+              "shown": "rea",
+              "stale": false
+            },
+            {
+              "at": 400,
+              "event": "Type react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 650,
+              "event": "Send react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 760,
+              "event": "Show react",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            }
+          ]
+        },
+        {
+          "stale": false,
+          "wrongEnd": false,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 250,
+              "event": "Send rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 310,
+              "event": "Show rea",
+              "input": "rea",
+              "shown": "rea",
+              "stale": false
+            },
+            {
+              "at": 400,
+              "event": "Type react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 650,
+              "event": "Send react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 760,
+              "event": "Show react",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            }
+          ]
+        },
+        {
+          "stale": false,
+          "wrongEnd": false,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 250,
+              "event": "Send rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 310,
+              "event": "Show rea",
+              "input": "rea",
+              "shown": "rea",
+              "stale": false
+            },
+            {
+              "at": 400,
+              "event": "Type react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 650,
+              "event": "Send react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 760,
+              "event": "Show react",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "During debounce",
+      "edits": [
+        [
+          0,
+          "rea",
+          520
+        ],
+        [
+          400,
+          "react",
+          760
+        ]
+      ],
+      "runs": [
+        {
+          "stale": true,
+          "wrongEnd": false,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 250,
+              "event": "Send rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 400,
+              "event": "Type react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 520,
+              "event": "Show rea",
+              "input": "react",
+              "shown": "rea",
+              "stale": true
+            },
+            {
+              "at": 650,
+              "event": "Send react",
+              "input": "react",
+              "shown": "rea",
+              "stale": true
+            },
+            {
+              "at": 760,
+              "event": "Show react",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            }
+          ]
+        },
+        {
+          "stale": true,
+          "wrongEnd": false,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 250,
+              "event": "Send rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 400,
+              "event": "Type react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 520,
+              "event": "Show rea",
+              "input": "react",
+              "shown": "rea",
+              "stale": true
+            },
+            {
+              "at": 650,
+              "event": "Send react",
+              "input": "react",
+              "shown": "rea",
+              "stale": true
+            },
+            {
+              "at": 760,
+              "event": "Show react",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            }
+          ]
+        },
+        {
+          "stale": false,
+          "wrongEnd": false,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 250,
+              "event": "Send rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 400,
+              "event": "Type react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 520,
+              "event": "Ignore rea",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 650,
+              "event": "Send react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 760,
+              "event": "Show react",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Both in flight",
+      "edits": [
+        [
+          0,
+          "rea",
+          710
+        ],
+        [
+          400,
+          "react",
+          760
+        ]
+      ],
+      "runs": [
+        {
+          "stale": true,
+          "wrongEnd": false,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 250,
+              "event": "Send rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 400,
+              "event": "Type react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 650,
+              "event": "Send react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 710,
+              "event": "Show rea",
+              "input": "react",
+              "shown": "rea",
+              "stale": true
+            },
+            {
+              "at": 760,
+              "event": "Show react",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            }
+          ]
+        },
+        {
+          "stale": false,
+          "wrongEnd": false,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 250,
+              "event": "Send rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 400,
+              "event": "Type react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 650,
+              "event": "Send react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 710,
+              "event": "Ignore rea",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 760,
+              "event": "Show react",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            }
+          ]
+        },
+        {
+          "stale": false,
+          "wrongEnd": false,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 250,
+              "event": "Send rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 400,
+              "event": "Type react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 650,
+              "event": "Send react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 710,
+              "event": "Ignore rea",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 760,
+              "event": "Show react",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Reversed replies",
+      "edits": [
+        [
+          0,
+          "rea",
+          900
+        ],
+        [
+          400,
+          "react",
+          760
+        ]
+      ],
+      "runs": [
+        {
+          "stale": true,
+          "wrongEnd": true,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 250,
+              "event": "Send rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 400,
+              "event": "Type react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 650,
+              "event": "Send react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 760,
+              "event": "Show react",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            },
+            {
+              "at": 900,
+              "event": "Show rea",
+              "input": "react",
+              "shown": "rea",
+              "stale": true
+            }
+          ]
+        },
+        {
+          "stale": false,
+          "wrongEnd": false,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 250,
+              "event": "Send rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 400,
+              "event": "Type react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 650,
+              "event": "Send react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 760,
+              "event": "Show react",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            },
+            {
+              "at": 900,
+              "event": "Ignore rea",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            }
+          ]
+        },
+        {
+          "stale": false,
+          "wrongEnd": false,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 250,
+              "event": "Send rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 400,
+              "event": "Type react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 650,
+              "event": "Send react",
+              "input": "react",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 760,
+              "event": "Show react",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            },
+            {
+              "at": 900,
+              "event": "Ignore rea",
+              "input": "react",
+              "shown": "react",
+              "stale": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Cleared field",
+      "edits": [
+        [
+          0,
+          "rea",
+          520
+        ],
+        [
+          400,
+          "",
+          null
+        ]
+      ],
+      "runs": [
+        {
+          "stale": true,
+          "wrongEnd": true,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 250,
+              "event": "Send rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 400,
+              "event": "Clear field",
+              "input": "",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 520,
+              "event": "Show rea",
+              "input": "",
+              "shown": "rea",
+              "stale": true
+            }
+          ]
+        },
+        {
+          "stale": true,
+          "wrongEnd": true,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 250,
+              "event": "Send rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 400,
+              "event": "Clear field",
+              "input": "",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 520,
+              "event": "Show rea",
+              "input": "",
+              "shown": "rea",
+              "stale": true
+            }
+          ]
+        },
+        {
+          "stale": false,
+          "wrongEnd": false,
+          "log": [
+            {
+              "at": 0,
+              "event": "Type rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 250,
+              "event": "Send rea",
+              "input": "rea",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 400,
+              "event": "Clear field",
+              "input": "",
+              "shown": "",
+              "stale": false
+            },
+            {
+              "at": 520,
+              "event": "Ignore rea",
+              "input": "",
+              "shown": "",
+              "stale": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

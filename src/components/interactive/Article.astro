@@ -1,0 +1,14 @@
+---
+import { articleParts } from '../../data/interactive-post';
+import InterviewChecklist from './InterviewChecklist.astro';
+import SearchRaceSimulator from './SearchRaceSimulator.astro';
+import type { Locale } from '../../i18n';
+interface Props { text: string; lang: Locale; }
+const {text, lang} = Astro.props;
+const components = { InterviewChecklist, SearchRaceSimulator };
+---
+{articleParts(text).map(part => {
+  if ('html' in part) return <Fragment set:html={part.html} />;
+  const Widget = components[part.widget];
+  return <Widget lang={lang}/>;
+})}

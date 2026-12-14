@@ -1,0 +1,425 @@
+[
+  {
+    "id": "2",
+    "section": "General",
+    "decision": "Cut",
+    "topic": "Reading habits and new ES features",
+    "note": "A reading list tells me little about a change the candidate can ship.",
+    "topicRu": "Что читаю и что нового в ES",
+    "noteRu": "По списку блогов трудно судить, как человек справится с задачей."
+  },
+  {
+    "id": "3",
+    "section": "General",
+    "decision": "Keep",
+    "topic": "Previous projects and preferred stack",
+    "note": "Ask which choice they would undo on a project they know.",
+    "topicRu": "Прошлые проекты и любимый стек",
+    "noteRu": "Какое решение в своём проекте вы бы сейчас пересмотрели?"
+  },
+  {
+    "id": "5",
+    "section": "HTML & CSS",
+    "decision": "Cut",
+    "topic": "HTML document structure",
+    "note": "I would read the markup in the task instead of asking for a skeleton.",
+    "topicRu": "Структура HTML",
+    "noteRu": "Посмотрю на разметку в задаче. Воспроизводить скелет документа по памяти не обязательно."
+  },
+  {
+    "id": "7",
+    "section": "HTML & CSS",
+    "decision": "Rewrite",
+    "topic": "Box model and collapsing margins",
+    "note": "Fix an unexpected gap between a heading and its container.",
+    "topicRu": "Блочная модель и схлопывание отступов",
+    "noteRu": "Уберите лишний отступ между заголовком и контейнером."
+  },
+  {
+    "id": "8",
+    "section": "HTML & CSS",
+    "decision": "Rewrite",
+    "topic": "Centering an element",
+    "note": "Keep a dialog usable when its contents exceed the viewport.",
+    "topicRu": "Центрирование элемента",
+    "noteRu": "Как сделать диалог удобным, если содержимое выше окна браузера?"
+  },
+  {
+    "id": "9",
+    "section": "HTML & CSS",
+    "decision": "Keep",
+    "topic": "Flexbox or Grid",
+    "note": "Ask where each layout breaks for a wrapping row of controls.",
+    "topicRu": "Flexbox или Grid",
+    "noteRu": "Когда каждый из вариантов перестанет работать для панели с переносом фильтров?"
+  },
+  {
+    "id": "10",
+    "section": "HTML & CSS",
+    "decision": "Rewrite",
+    "topic": "Selector specificity",
+    "note": "Explain which of two competing rules actually sets a button color.",
+    "topicRu": "Специфичность селекторов",
+    "noteRu": "Какое из двух правил задаёт цвет кнопки и почему?"
+  },
+  {
+    "id": "11",
+    "section": "HTML & CSS",
+    "decision": "Cut",
+    "topic": "CSS naming conventions",
+    "note": "The team can explain its convention during onboarding.",
+    "topicRu": "Как называть CSS-классы",
+    "noteRu": "Команда объяснит свои правила на онбординге."
+  },
+  {
+    "id": "12",
+    "section": "HTML & CSS",
+    "decision": "Keep",
+    "topic": "Semantic HTML choices",
+    "note": "Which element should open a dialog and why?",
+    "topicRu": "Семантическая разметка",
+    "noteRu": "Какой элемент стоит использовать для открытия диалога и почему?"
+  },
+  {
+    "id": "13",
+    "section": "HTML & CSS",
+    "decision": "Keep",
+    "topic": "Responsive layouts and images",
+    "note": "Explain the mobile layout and what a narrow viewport downloads.",
+    "topicRu": "Адаптивная вёрстка и изображения",
+    "noteRu": "Как выглядит страница на телефоне и какие изображения загрузит браузер?"
+  },
+  {
+    "id": "14",
+    "section": "HTML & CSS",
+    "decision": "Cut",
+    "topic": "Preprocessor features",
+    "note": "Feature recall is a poor use of this hour.",
+    "topicRu": "Возможности препроцессоров",
+    "noteRu": "В этот час я бы не проверял знание списка функций."
+  },
+  {
+    "id": "15",
+    "section": "HTML & CSS",
+    "decision": "Cut",
+    "topic": "SEO basics",
+    "note": "I would bring this back for a search acquisition role.",
+    "topicRu": "Основы SEO",
+    "noteRu": "Вернул бы вопрос для команды, которая отвечает за поисковый трафик."
+  },
+  {
+    "id": "16",
+    "section": "HTML & CSS",
+    "decision": "Cut",
+    "topic": "Progressive web apps",
+    "note": "This role has no offline requirement.",
+    "topicRu": "Прогрессивные веб-приложения",
+    "noteRu": "В этой задаче не требуется офлайн-режим."
+  },
+  {
+    "id": "18",
+    "section": "JavaScript",
+    "decision": "Cut",
+    "topic": "JS history, types and execution",
+    "note": "Too broad to grade consistently. Asynchrony has its own item below.",
+    "topicRu": "История, типизация и выполнение JS",
+    "noteRu": "Слишком много тем для одной оценки. Асинхронность обсудим отдельно."
+  },
+  {
+    "id": "19",
+    "section": "JavaScript",
+    "decision": "Rewrite",
+    "topic": "Types, null and undefined",
+    "note": "Distinguish an omitted price from a free product in an API response.",
+    "topicRu": "Типы, null и undefined",
+    "noteRu": "Как в ответе API отличить бесплатный товар от товара без цены?"
+  },
+  {
+    "id": "20",
+    "section": "JavaScript",
+    "decision": "Rewrite",
+    "topic": "Coercion and shared objects",
+    "note": "Trace an accidental mutation of a shared filter object.",
+    "topicRu": "Приведение типов и объекты",
+    "noteRu": "Найдите, где мы случайно изменили общий объект фильтров."
+  },
+  {
+    "id": "21",
+    "section": "JavaScript",
+    "decision": "Rewrite",
+    "topic": "Scope, hoisting and closures",
+    "note": "Find the stale value captured by an event handler.",
+    "topicRu": "Области видимости, hoisting и замыкания",
+    "noteRu": "Найдите устаревшее значение в обработчике событий."
+  },
+  {
+    "id": "22",
+    "section": "JavaScript",
+    "decision": "Rewrite",
+    "topic": "Prototypes, inheritance and new",
+    "note": "Find a counterexample to the return-value rule in the notes.",
+    "topicRu": "Прототипы, наследование и new",
+    "noteRu": "Покажите контрпример для правила из документа."
+  },
+  {
+    "id": "23",
+    "section": "JavaScript",
+    "decision": "Rewrite",
+    "topic": "this, call, apply and bind",
+    "note": "Explain why a method loses its receiver when passed as a callback.",
+    "topicRu": "this, call, apply и bind",
+    "noteRu": "Почему метод потерял контекст, когда его передали как колбэк?"
+  },
+  {
+    "id": "24",
+    "section": "JavaScript",
+    "decision": "Cut",
+    "topic": "Recursion",
+    "note": "I would ask this for a tree editor. It adds little to a flat search screen.",
+    "topicRu": "Рекурсия",
+    "noteRu": "Спросил бы про неё на задаче с деревом. Здесь список плоский."
+  },
+  {
+    "id": "25",
+    "section": "JavaScript",
+    "decision": "Keep",
+    "topic": "Event loop, tasks and microtasks",
+    "note": "Predict which callback runs first and explain the ordering.",
+    "topicRu": "Event loop, задачи и микрозадачи",
+    "noteRu": "Какой колбэк выполнится первым и почему?"
+  },
+  {
+    "id": "26",
+    "section": "JavaScript",
+    "decision": "Rewrite",
+    "topic": "Throttle and debounce",
+    "note": "Reproduce the wrong search results before choosing a fix.",
+    "topicRu": "Throttle и debounce",
+    "noteRu": "Воспроизведите ошибку в поиске, прежде чем предлагать исправление."
+  },
+  {
+    "id": "27",
+    "section": "JavaScript",
+    "decision": "Rewrite",
+    "topic": "HTTP methods",
+    "note": "What could go wrong if this client retries a failed order submission?",
+    "topicRu": "Методы HTTP",
+    "noteRu": "Что случится, если клиент повторит неудачный запрос на создание заказа?"
+  },
+  {
+    "id": "28",
+    "section": "JavaScript",
+    "decision": "Keep",
+    "topic": "CORS diagnosis",
+    "note": "Show what you would inspect if a browser request failed but a command-line request worked.",
+    "topicRu": "Диагностика CORS",
+    "noteRu": "Где будете искать причину, если запрос в терминале проходит, а в браузере падает?"
+  },
+  {
+    "id": "29",
+    "section": "JavaScript",
+    "decision": "Rewrite",
+    "topic": "Parts of a URL",
+    "note": "Predict which part of a shared search URL reaches the server.",
+    "topicRu": "Из чего состоит URL",
+    "noteRu": "Какая часть ссылки на результаты поиска дойдёт до сервера?"
+  },
+  {
+    "id": "31",
+    "section": "Node & npm",
+    "decision": "Cut",
+    "topic": "Node.js definitions and alternatives",
+    "note": "I would revisit this for a server-side role.",
+    "topicRu": "Что такое Node.js и какие есть аналоги",
+    "noteRu": "Вернулся бы к этому вопросу для бэкенд-разработчика."
+  },
+  {
+    "id": "32",
+    "section": "Node & npm",
+    "decision": "Cut",
+    "topic": "npm and Node version managers",
+    "note": "I provide a working development environment.",
+    "topicRu": "npm и менеджеры версий Node",
+    "noteRu": "Окружение для задания уже настроено."
+  },
+  {
+    "id": "33",
+    "section": "Node & npm",
+    "decision": "Rewrite",
+    "topic": "Manifests, lockfiles and version ranges",
+    "note": "Explain a dependency change that appears only on a fresh install.",
+    "topicRu": "Версии зависимостей и lock-файлы",
+    "noteRu": "Почему версия пакета изменилась только при установке с нуля?"
+  },
+  {
+    "id": "35",
+    "section": "React",
+    "decision": "Cut",
+    "topic": "React origins",
+    "note": "Release history has little bearing on the change.",
+    "topicRu": "История React",
+    "noteRu": "Дата первого релиза мало поможет в этой задаче."
+  },
+  {
+    "id": "36",
+    "section": "React",
+    "decision": "Rewrite",
+    "topic": "Reconciliation and rendering",
+    "note": "Find out why the wrong row keeps its local state after sorting.",
+    "topicRu": "Reconciliation и рендеринг",
+    "noteRu": "Почему после сортировки состояние осталось не у той строки?"
+  },
+  {
+    "id": "37",
+    "section": "React",
+    "decision": "Cut",
+    "topic": "Function versus class definitions",
+    "note": "No legacy class components in this exercise.",
+    "topicRu": "Функции и классовые компоненты",
+    "noteRu": "В приложении для интервью нет старых классовых компонентов."
+  },
+  {
+    "id": "38",
+    "section": "React",
+    "decision": "Cut",
+    "topic": "Lifecycle method names",
+    "note": "A migration role would change my answer here.",
+    "topicRu": "Названия методов жизненного цикла",
+    "noteRu": "Оставил бы вопрос для проекта с миграцией."
+  },
+  {
+    "id": "39",
+    "section": "React",
+    "decision": "Rewrite",
+    "topic": "Effects and memoization",
+    "note": "Diagnose why the result list rerenders on every unrelated edit.",
+    "topicRu": "Эффекты и мемоизация",
+    "noteRu": "Почему список результатов рендерится заново после любого изменения на странице?"
+  },
+  {
+    "id": "40",
+    "section": "React",
+    "decision": "Rewrite",
+    "topic": "Rules of hooks",
+    "note": "Move a conditional early return without changing hook order.",
+    "topicRu": "Правила хуков",
+    "noteRu": "Перенесите ранний выход из функции так, чтобы порядок хуков сохранился."
+  },
+  {
+    "id": "41",
+    "section": "React",
+    "decision": "Keep",
+    "topic": "Effect timing",
+    "note": "When would measuring the layout after paint be visible to a user?",
+    "topicRu": "Время выполнения эффектов",
+    "noteRu": "Когда пользователь заметит, что размеры элемента измерили после отрисовки?"
+  },
+  {
+    "id": "42",
+    "section": "React",
+    "decision": "Rewrite",
+    "topic": "Previous props or state",
+    "note": "Explain when a delayed callback should see an old value.",
+    "topicRu": "Предыдущие пропсы и состояние",
+    "noteRu": "В каком случае отложенному колбэку действительно нужно старое значение?"
+  },
+  {
+    "id": "43",
+    "section": "React",
+    "decision": "Cut",
+    "topic": "JSX compilation",
+    "note": "I would keep it for someone working on the compiler.",
+    "topicRu": "Компиляция JSX",
+    "noteRu": "Оставил бы этот вопрос разработчику компилятора."
+  },
+  {
+    "id": "44",
+    "section": "React",
+    "decision": "Cut",
+    "topic": "Webpack setup and starter tools",
+    "note": "Setting up an empty project is outside the task.",
+    "topicRu": "Настройка Webpack и шаблоны проектов",
+    "noteRu": "Кандидат работает с готовым проектом."
+  },
+  {
+    "id": "45",
+    "section": "React",
+    "decision": "Rewrite",
+    "topic": "DOM access",
+    "note": "Restore focus after the user closes a dialog.",
+    "topicRu": "Доступ к DOM",
+    "noteRu": "Верните фокус после закрытия диалога."
+  },
+  {
+    "id": "46",
+    "section": "React",
+    "decision": "Rewrite",
+    "topic": "React events",
+    "note": "Explain why clicking the row action also opens the row.",
+    "topicRu": "События в React",
+    "noteRu": "Почему нажатие на кнопку в строке заодно открывает саму строку?"
+  },
+  {
+    "id": "47",
+    "section": "React",
+    "decision": "Keep",
+    "topic": "Redux and Flux trade-offs",
+    "note": "Which state, if any, should outlive the search screen?",
+    "topicRu": "Плюсы и минусы Redux и Flux",
+    "noteRu": "Какое состояние должно сохраниться после закрытия экрана поиска?"
+  },
+  {
+    "id": "48",
+    "section": "React",
+    "decision": "Rewrite",
+    "topic": "Data fetching libraries",
+    "note": "Choose a cache key that separates results by account and query.",
+    "topicRu": "Библиотеки для загрузки данных",
+    "noteRu": "Выберите ключ кеша, который разделяет результаты по аккаунтам и запросам."
+  },
+  {
+    "id": "49",
+    "section": "React",
+    "decision": "Rewrite",
+    "topic": "Performance and leaks",
+    "note": "Show one measurement before proposing an optimization.",
+    "topicRu": "Производительность и утечки памяти",
+    "noteRu": "Покажите хотя бы один замер перед оптимизацией."
+  },
+  {
+    "id": "50",
+    "section": "React",
+    "decision": "Rewrite",
+    "topic": "Internationalization",
+    "note": "Handle a locale change while a request is in flight.",
+    "topicRu": "Интернационализация",
+    "noteRu": "Как обработать смену языка, пока запрос в пути?"
+  },
+  {
+    "id": "51",
+    "section": "React",
+    "decision": "Rewrite",
+    "topic": "Testing React",
+    "note": "Make a regression test fail reliably without sleeping.",
+    "topicRu": "Тестирование React",
+    "noteRu": "Добейтесь, чтобы тест стабильно падал на исходном коде без искусственных пауз."
+  },
+  {
+    "id": "53",
+    "section": "Other",
+    "decision": "Keep",
+    "topic": "Integrating two React apps",
+    "note": "Decide who owns navigation when one app is embedded in another.",
+    "topicRu": "Объединение двух приложений на React",
+    "noteRu": "Кто управляет навигацией, когда одно приложение встроено в другое?"
+  },
+  {
+    "id": "54",
+    "section": "Other",
+    "decision": "Cut",
+    "topic": "ORM experience",
+    "note": "This role owns the browser client.",
+    "topicRu": "Опыт работы с ORM",
+    "noteRu": "Команда отвечает за браузерный клиент."
+  }
+]
