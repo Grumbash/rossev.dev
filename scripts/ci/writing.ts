@@ -16,6 +16,8 @@ import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, write
 import { dirname } from 'node:path';
 import type { BlogPost } from '../../src/data/profile';
 import { changedPostFiles, readPosts } from '../../src/data/posts';
+import { articleParts, article, widgetName } from '../../src/data/interactive-post';
+import { bodyBlocks } from '../../src/data/post-body';
 import { ruStyleProblems } from '../../src/i18n/ru-style';
 import { callOpenRouter, redact } from './openrouter';
 import {
@@ -86,6 +88,10 @@ export function parseSource(file: string, raw: string): { ok: true; source: Sour
   const text = m[2].trim();
   if (!str(text, 200, 40_000)) errors.push('text: 200-40000 chars');
   if (errors.length) return { ok: false, errors };
+  if (slug === article) {
+    try { articleParts(text); }
+    catch (err) { return {ok:false, errors:[String(err)]}; }
+  }
   const lang = isRussian(`${title}\n${text}`) ? 'ru' : 'en';
   return { ok: true, source: { slug, title, category, distribute: [...new Set(distribute)], text, lang, depth: depthField === 'true' } };
 }
@@ -181,6 +187,12 @@ export function validateDraft(raw: unknown, s: Source): { ok: true; draft: Draft
   for (const [k, v] of ru) for (const p of ruStyleProblems(v as string)) errors.push(`${k}: ${p}, see src/i18n/ru-style.ts`);
   for (const [k, v] of en) if (!isEnglish(v as string)) errors.push(`${k}: not English`);
 
+  if (s.slug === article) {
+    const names = (text: string) => articleParts(text).flatMap(p => 'widget' in p ? [p.widget] : []);
+    try {
+      if (names(s.text).join() !== names(d.body).join()) errors.push('translation changed interactive blocks');
+    } catch (err) { errors.push(String(err)); }
+  }
   const known = sourceNumbers(`${s.title}\n${s.text}`);
   const fields = [...d.tags.map((t: string, i: number) => [`tags[${i}]`, t]), ...en, ...ru] as [string, string][];
   for (const [k, v] of fields) for (const n of foreignNumbers(v, known)) errors.push(`${k}: number ${n} is not in the text`);
@@ -202,7 +214,7 @@ Answer with JSON only, matching the schema:
 - takeaway: one sentence with the practical lesson, en and ru.
 - quote: the single strongest line of the post, in both languages; in ${NAME[lang]} use the post's own words.
 - bullets: exactly 3 per language, each one self-contained sentence.
-- body: the whole post in ${to}, paragraph by paragraph, paragraphs separated by a blank line. Keep its Markdown: "## " headings, "- " lists, **bold**, \`code\`, [links](https://…) and \`\`\` code blocks, with code and urls unchanged.${
+- body: the whole post in ${to}, paragraph by paragraph, paragraphs separated by a blank line. Keep its Markdown: "## " headings, "- " lists, **bold**, \`code\`, [links](https://…) and \`\`\` code blocks, with code and urls unchanged. Copy any :::interactive blocks verbatim as separate paragraphs, in their original order.${
     lang === 'ru' ? `\n\nEnglish: plain, direct English a senior engineer writes on LinkedIn; short sentences, no buzzwords, no hype.` : ''
   }
 
@@ -390,7 +402,9 @@ export async function run(env: Record<string, string | undefined>, deps: Deps) {
         for (const p of needed) problem(p.slug, `no Publora draft: ${why(e)}`);
       }
       for (const p of platformId ? needed : []) {
-        const content = p.body!.en;
+        const content = p.slug === article
+          ? bodyBlocks(p.body!.en).filter(block => !widgetName(block)).join('\n\n')
+          : p.body!.en;
         try {
           if (!p.publora) {
             const r = await publora('/create-post', { method: 'POST', body: { content, platforms: [platformId] } });

@@ -1,0 +1,80 @@
+---
+import { readFileSync } from 'node:fs';
+import type {Locale} from '../../i18n';
+interface Props { lang: Locale }
+type Event = { at:number; event:string; input:string; shown:string; stale:boolean };
+type Run = { log:Event[] };
+type Case = { label:string; runs:Run[] };
+const {data,summary} = JSON.parse(readFileSync('public/articles/javascript-interview-2027/results.json','utf8')) as {
+  data: Case[]; summary: {guard:string}[]
+};
+const ru=Astro.props.lang==='ru';
+const names=ru ? ['Быстрый ввод','Медленный ввод','Пауза debounce','Два запроса','Ответы в обратном порядке','Очистка строки'] : data.map(row=>row.label);
+const versions=ru ? ['Только debounce','По запросу','По вводу'] : summary.map(v=>v.guard);
+const status=(e:Event)=>e.stale?(ru?'Устарело':'Stale'):e.shown?(ru?'Совпадает':'Matches'):e.input?(ru?'Ожидание':'Waiting'):(ru?'Пусто':'Empty');
+const action=(e:Event)=>{
+  const q=e.event.split(' ')[1];
+  if(e.event.startsWith('Type'))return (ru?'Ввод ':'Type ')+q;
+  if(e.event.startsWith('Send'))return (ru?'Запрос ':'Send ')+q;
+  if(e.event.startsWith('Clear'))return ru?'Очистить':'Clear';
+  return (ru?'Ответ ':'Reply ')+q;
+}
+---
+<section id="simulation" class="iv-run" aria-label={ru?'Проверка поиска':'Search replay'}>
+  <div class="iv-title">{ru?'Проверить поиск по шагам':'Step through the search'}</div>
+  <div class="iv-help">{ru?'Выберите сценарий и время. Сравните, что показывают три версии поиска в этот момент.':'Pick a case, then a time. Compare what the three versions show at that instant.'}</div>
+  <label class="iv-choose">{ru?'Сценарий':'Scenario'}
+    <select>{names.map((s,i)=><option value={i} selected={i===2}>{i+1}. {s}</option>)}</select>
+  </label>
+  {data.map(({runs},i)=><fieldset class="iv-case" data-case={i}>
+    <legend>{ru?'Момент, мс':'Event time, ms'}</legend>
+    {runs[0].log.map((ev,j)=>
+      <div class="iv-step">
+        <label><input type="radio" name={'iv-when-'+i} checked={j===runs[0].log.findIndex(e=>e.event.startsWith('Show'))}/>{ev.at}</label>
+        <div class="iv-panel">
+          <div class="iv-now"><b>{action(ev)}</b><span>{ru?'Ввод':'Input'} <b>{ev.input||'∅'}</b></span></div>
+          <div class="iv-grid">
+            {runs.map((run,k)=><div class="iv-result" data-state={run.log[j].stale?'stale':run.log[j].shown?'match':'waiting'}>
+              <span>{versions[k]}</span><b>{run.log[j].shown||'∅'}</b><small>{status(run.log[j])}</small>
+            </div>)}
+          </div>
+        </div>
+      </div>)}
+  </fieldset>)}
+</section>
+<style is:inline>
+.iv-run{scroll-margin-top:90px;margin:0 0 26px;border:2px solid var(--border);box-shadow:var(--shadow-sm);background:var(--surface);font:500 .96rem/1.45 var(--font-display)}
+.iv-title{padding:10px 14px;background:var(--cyan);color:#0a0a0a;font-size:1.1rem;font-weight:750}
+.iv-help,.iv-choose{display:block;margin:12px 14px}
+.iv-choose,.iv-run legend{font:650 .82rem/1.5 var(--font-mono)}
+.iv-choose select{display:block;min-width:0;max-width:100%;padding:9px;margin-top:5px;width:100%;background:var(--surface);color:var(--ink);border:2px solid var(--border);font:600 1rem var(--font-display);border-radius:0}
+.iv-case{border:0;min-width:0;padding:0 14px 14px;display:flex;gap:6px;flex-wrap:wrap}
+.iv-case legend{margin-bottom:5px}
+.iv-step{display:contents}
+.iv-step label{flex:1;min-width:60px;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:5px;border:1px solid var(--border);font:600 .83rem var(--font-mono);padding:10px 4px}
+.iv-step label:has(:checked){background:var(--lime);color:#0a0a0a}
+.iv-panel{order:1;flex:1 0 100%;min-width:0}
+.iv-now,.iv-grid{display:flex;gap:6px;flex-wrap:wrap}
+.iv-now{justify-content:space-between;margin:9px 0;font-family:var(--font-mono);font-size:.86rem}
+.iv-result{min-width:0;overflow-wrap:anywhere;flex:1 1 120px;display:grid;grid-template-rows:1fr auto auto;gap:5px;padding:13px;background:var(--surface-alt);border:1px solid var(--border);font-weight:650}
+.iv-result b{font:700 1.3rem var(--font-mono)}
+.iv-result[data-state="stale"]{background:#ffb697;color:#111}
+.iv-result[data-state="match"]{background:#deefb3;color:#111}
+@supports selector(:has(*)){
+.iv-step:not(:has(:checked)) .iv-panel,.iv-case{display:none}
+.iv-run:has(option[value="0"]:checked) [data-case="0"],
+.iv-run:has(option[value="1"]:checked) [data-case="1"],
+.iv-run:has(option[value="2"]:checked) [data-case="2"],
+.iv-run:has(option[value="3"]:checked) [data-case="3"],
+.iv-run:has(option[value="4"]:checked) [data-case="4"],
+.iv-run:has(option[value="5"]:checked) [data-case="5"]{display:flex}
+}
+@media(max-width:565px){.iv-result{flex-basis:100%;grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:auto;align-items:center;padding:9px 6px;font-size:.8rem}.iv-result b{font-size:.91rem}.iv-result small{font-size:.76rem;text-align:right}.iv-step label{flex-basis:27%}}
+@media(max-width:390px){
+  .iv-case{padding:0 8px 10px}
+  .iv-step label{min-width:48px}
+  .iv-result{grid-template-columns:minmax(0,1fr) auto}
+  .iv-result small{grid-column:1/-1;text-align:left}
+}
+@media print{.iv-run{display:none}}
+</style>
