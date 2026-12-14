@@ -100,10 +100,18 @@ describe('the call to action says what the call is for', () => {
     expect(text(card)).not.toMatch(/within 24h/i);
   });
 
-  test('the CV downloads under the title the page uses', () => {
-    const names = [...html.matchAll(/download="([^"]+)"/g)].map((m) => m[1]);
-    expect(names.length).toBeGreaterThanOrEqual(2);
-    for (const n of names) expect(n).toBe(CV_NAME);
+  test('the hero opens the CV in a new tab and the footer still downloads it', () => {
+    for (const lang of ['en', 'ru'] as const) {
+      const link = cards[lang].match(/<a\b[^>]*href="\/gleb-rosev-cv\.pdf"[^>]*>([\s\S]*?)<\/a>/);
+      expect(link).not.toBeNull();
+      expect(link![0]).toContain('target="_blank"');
+      expect(link![0]).not.toMatch(/\sdownload\b/i);
+      expect(text(link![1])).toBe(lang === 'en' ? 'VIEW CV ↗' : 'ОТКРЫТЬ CV ↗');
+      const page = lang === 'en' ? html : readFileSync('dist/ru/index.html', 'utf8');
+      const footer = page.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+      const download = footer?.match(/<a\b[^>]*href="\/gleb-rosev-cv\.pdf"[^>]*>/)?.[0];
+      expect(download).toContain('download="' + CV_NAME + '"');
+    }
   });
 });
 

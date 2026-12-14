@@ -43,9 +43,9 @@ describe('helper', () => {
   test('sends name and props to Umami', () => {
     const calls: unknown[][] = [];
     w.window = { umami: { track: (...a: unknown[]) => calls.push(a) } };
-    track('cv_download', { placement: 'hero' });
+    track('cv_open', { placement: 'hero' });
     track('toolbox_copy');
-    expect(calls).toEqual([['cv_download', { placement: 'hero' }], ['toolbox_copy']]);
+    expect(calls).toEqual([['cv_open', { placement: 'hero' }], ['toolbox_copy']]);
   });
 
   test('trackOnce sends a given name+props at most once per page view', () => {
@@ -286,10 +286,13 @@ describe('built markup', () => {
   test('contact controls are tracked with their placement', () => {
     expect(values(tracked(page, 'email_copy'), 'placement')).toEqual(['footer', 'hero']);
     expect(values(tracked(page, 'email_click'), 'placement')).toEqual(['footer', 'hero']);
-    expect(values(tracked(page, 'cv_download'), 'placement')).toEqual(['footer', 'hero']);
+    expect(values(tracked(page, 'cv_open'), 'placement')).toEqual(['hero']);
+    expect(values(tracked(page, 'cv_download'), 'placement')).toEqual(['footer']);
     expect(values(tracked(page, 'linkedin_click'), 'placement')).toEqual(['footer', 'hero', 'writing']);
     for (const t of page.filter((t) => t.attrs.href?.startsWith('mailto:'))) expect(t.attrs['data-track']).toBe('email_click');
-    for (const t of page.filter((t) => t.attrs.href?.endsWith('.pdf'))) expect(t.attrs['data-track']).toBe('cv_download');
+    for (const t of page.filter((t) => t.attrs.href?.endsWith('.pdf'))) {
+      expect(t.attrs['data-track']).toBe('download' in t.attrs ? 'cv_download' : 'cv_open');
+    }
   });
 
   test('toolbox, skills, language and theme are tracked', () => {

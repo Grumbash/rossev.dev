@@ -12,7 +12,8 @@ export const EVENTS = {
   email_copy: ['placement'],
   // mailto: link. placement: hero|footer|hire
   email_click: ['placement'],
-  // CV PDF link. placement: hero|footer
+  // CV link clicks: open the PDF from the hero or download it from the footer.
+  cv_open: ['placement'],
   cv_download: ['placement'],
   // LinkedIn profile link. placement: hero|writing|footer|reader
   linkedin_click: ['placement'],
