@@ -133,12 +133,13 @@ const jsonLd = {
               <a
                 href="/gleb-rosev-cv.pdf"
                 target="_blank"
-                download="Gleb_Rosev_AI_Engineer_CV.pdf"
+                rel="noopener noreferrer"
+                aria-label={d.hero.viewCvLabel}
                 class="brutal-btn"
-                data-track="cv_download"
+                data-track="cv_open"
                 data-track-placement="hero"
               >
-                {d.hero.downloadCv}
+                {d.hero.viewCv}
               </a>
             </div>
 
