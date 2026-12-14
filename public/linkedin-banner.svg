@@ -25,7 +25,7 @@
   <circle cx="62" cy="33" r="5" fill="#FFD600"/>
   <circle cx="80" cy="33" r="5" fill="#C8FF00"/>
   <text x="104" y="38" class="mono" font-weight="800" font-size="12" fill="#B8B5AD" letter-spacing="1.5">
-    GLEB ROSEV // FOUNDING ENGINEER @ YAGNI (YAGNI.APP) // PRODUCTION AI AGENTS &amp; SYSTEMS ARCHITECTURE
+    GLEB ROSEV // AI ENGINEER · APPLIED AI RESEARCH // PRODUCTION AI AGENTS &amp; SYSTEMS ARCHITECTURE
   </text>
   <text x="1536" y="38" class="mono" font-weight="800" font-size="12" fill="#C8FF00" text-anchor="end" letter-spacing="1">
     ● SYS:ONLINE · TBILISI, GE · REMOTE
@@ -41,7 +41,7 @@
     <!-- Badge -->
     <rect x="0" y="0" width="370" height="26" fill="#181B24" stroke="#C8FF00" stroke-width="2" rx="2"/>
     <text x="12" y="17" class="mono" font-weight="900" font-size="11" fill="#C8FF00" letter-spacing="1.5">
-      CORE FOUNDING TEAM · PRODUCTION AGENTS
+      PRODUCTION AI SYSTEMS
     </text>
 
     <!-- Main Headline / Name -->
@@ -51,15 +51,15 @@
 
     <!-- Role Tagline -->
     <text x="0" y="108" class="mono" font-weight="800" font-size="20" fill="#00E5FF" letter-spacing="0.5">
-      FOUNDING ENGINEER @ YAGNI (YAGNI.APP)
+      AI ENGINEER · APPLIED AI RESEARCH
     </text>
 
     <!-- Punchline / Mission statement -->
     <text x="0" y="136" class="sans" font-weight="700" font-size="15" fill="#FFFFFF">
-      Making AI agent teams dependable in production, not just in demos.
+      I build voice and coding agents and investigate how they fail.
     </text>
     <text x="0" y="156" class="sans" font-weight="500" font-size="13" fill="#9EA3B0">
-      Systems where reliability matters · Proposal to merged GitHub PR under human approval.
+      Agent orchestration · Evaluation · Observability · Technical leadership
     </text>
 
     <!-- Inline Topology Pipeline Diagram -->
@@ -83,27 +83,27 @@
 
   <!-- Right Impact & Metric Cards (Updated with new wins & metrics from site) -->
   <g transform="translate(990, 70)">
-    <!-- Card 1: YAGNI.APP -->
+    <!-- Card 1: 8 MODELS -->
     <g transform="translate(0, 0)">
       <rect x="6" y="6" width="270" height="68" fill="#000000" rx="3"/>
       <rect x="0" y="0" width="270" height="68" fill="#161922" stroke="#C8FF00" stroke-width="2.5" rx="3"/>
       <rect x="0" y="0" width="6" height="68" fill="#C8FF00"/>
-      <text x="18" y="28" class="mono" font-weight="900" font-size="20" fill="#C8FF00">YAGNI.APP</text>
-      <text x="18" y="47" class="mono" font-weight="700" font-size="11" fill="#F4F2EC">Founding Engineer · AI Agents</text>
-      <text x="18" y="60" class="mono" font-weight="600" font-size="9" fill="#8E92A0">Tenant Guards · Benchmarks · Self-Healing</text>
+      <text x="18" y="28" class="mono" font-weight="900" font-size="20" fill="#C8FF00">8 MODELS</text>
+      <text x="18" y="47" class="mono" font-weight="700" font-size="11" fill="#F4F2EC">Code review benchmark</text>
+      <text x="18" y="60" class="mono" font-weight="600" font-size="9" fill="#8E92A0">Precision and recall on 5 merged PRs</text>
     </g>
 
-    <!-- Card 2: Sully.ai (15s → 0s Dead Air) -->
+    <!-- Card 2: Sully.ai (950 PRs Dead Air) -->
     <g transform="translate(286, 0)">
       <rect x="6" y="6" width="270" height="68" fill="#000000" rx="3"/>
       <rect x="0" y="0" width="270" height="68" fill="#161922" stroke="#00E5FF" stroke-width="2.5" rx="3"/>
       <rect x="0" y="0" width="6" height="68" fill="#00E5FF"/>
-      <text x="18" y="28" class="mono" font-weight="900" font-size="20" fill="#00E5FF">15s → 0s</text>
-      <text x="18" y="47" class="mono" font-weight="700" font-size="11" fill="#F4F2EC">Dead Air at Pickup (Sully.ai)</text>
-      <text x="18" y="60" class="mono" font-weight="600" font-size="9" fill="#8E92A0">Staff Harness Eng · Voice AI · 400+ Orgs</text>
+      <text x="18" y="28" class="mono" font-weight="900" font-size="20" fill="#00E5FF">950 PRs</text>
+      <text x="18" y="47" class="mono" font-weight="700" font-size="11" fill="#F4F2EC">Cost per pull request</text>
+      <text x="18" y="60" class="mono" font-weight="600" font-size="9" fill="#8E92A0">8 repositories · Retries included</text>
     </g>
 
-    <!-- Card 3: 8+ Yrs Distributed Systems & MD -->
+    <!-- Card 3: 8+ Yrs Distributed Systems -->
     <g transform="translate(0, 82)">
       <rect x="6" y="6" width="270" height="68" fill="#000000" rx="3"/>
       <rect x="0" y="0" width="270" height="68" fill="#161922" stroke="#FFD600" stroke-width="2.5" rx="3"/>
@@ -136,6 +136,6 @@
   <!-- Bottom Strip: Domains & Link Verification -->
   <rect x="990" y="348" width="570" height="32" fill="#14161F" stroke="#222633" stroke-width="1" rx="3"/>
   <text x="1540" y="369" class="mono" font-weight="800" font-size="11" fill="#C8FF00" text-anchor="end">
-    YAGNI.APP · LINKEDIN.COM/IN/ROSSEV · GITHUB.COM/GRUMBASH
+    ROSSEV.DEV · LINKEDIN.COM/IN/ROSSEV · GITHUB.COM/GRUMBASH
   </text>
 </svg>

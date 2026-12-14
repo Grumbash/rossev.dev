@@ -85,8 +85,8 @@ describe('one language per URL', () => {
   test('/ru/ is Russian: lang="ru", RU copy, none of the EN-only body copy', () => {
     expect(htmlLang(ru)).toBe('ru');
     const text = bodyText(ru);
-    for (const s of [PROFILE.valueLine.ru, PROFILE.summaryThirdPerson.ru, PROFILE.bioShort.ru]) expect(text).toContain(s);
-    for (const s of [PROFILE.valueLine.en, PROFILE.summaryThirdPerson.en, PROFILE.bioShort.en]) expect(text).not.toContain(s);
+    for (const s of [PROFILE.valueLine.ru, PROFILE.bioShort.ru]) expect(text).toContain(s);
+    for (const s of [PROFILE.valueLine.en, PROFILE.bioShort.en]) expect(text).not.toContain(s);
   });
 
   test('/ is English: lang="en", no .lang-ru spans, no RU copy, no data-lang switch', () => {

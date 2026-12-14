@@ -1,0 +1,46 @@
+.research-page {
+  max-width: 940px;
+  padding-block: clamp(28px, 5vw, 60px);
+  overflow-wrap: anywhere;
+}
+.research-page h1 { text-wrap: balance; }
+.research-page h2 {
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+.research-lead {
+  font-size: clamp(1.08rem, 2vw, 1.34rem);
+  font-weight: 600;
+  line-height: 1.42;
+  margin-top: 16px;
+  max-width: 62ch;
+}
+.study-callout {
+  padding: clamp(18px, 4vw, 36px);
+  margin-top: 24px;
+  border-top: 6px solid var(--border);
+}
+.research-status {
+  display: inline-block;
+  padding: 5px 9px;
+  font: 700 .78rem/1.4 var(--font-mono);
+  text-transform: uppercase;
+  background: var(--cyan);
+  color: #0A0A0A;
+}
+.study-callout .research-status { margin-bottom: 18px; }
+.study-callout p { max-width: 70ch; margin-top: 14px; }
+.study-callout .brutal-btn { margin-top: 22px; }
+.research-group { margin-top: clamp(32px, 5vw, 48px); }
+.research-number {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--bg);
+  font: 700 .9rem/1.5 var(--font-mono);
+  margin-right: 12px;
+  padding: 3px 8px;
+  vertical-align: middle;
+}

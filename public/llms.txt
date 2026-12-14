@@ -1,45 +1,46 @@
-# Gleb Rosev — Founding Engineer, AI Agents @ YAGNI (yagni.app)
+# Gleb Rosev — AI Engineer & Applied AI Research
 
-Gleb Rosev (also spelled Rossev) is a Founding Engineer at YAGNI (yagni.app) in Tbilisi, building production AI agent teams; previously Staff Harness Engineer at Sully.ai; 8+ years in engineering.
+Gleb Rosev (also spelled Rossev) is an AI engineer in Tbilisi who builds production voice and coding agents and studies how engineering teams use them.
 
-> Making AI agents dependable in production, not just impressive in a demo.
-
-- **Current Role**: Founding Engineer, AI Agents at YAGNI (yagni.app) (`https://yagni.app`) — Nov 2026 — Present (core team, working with the founders)
+- **Most recent role**: Founding Engineer, AI Agents at YAGNI (yagni.app) (Nov 2026 — Dec 2026). Ended 2026-12-11.
 - **Location**: Tbilisi, Georgia
 - **Experience**: 8+ years building production software systems, leading teams of 5–12 engineers
 - **Email**: rossevgleb@gmail.com
 - **GitHub**: https://github.com/Grumbash
 - **LinkedIn**: https://www.linkedin.com/in/rossev
-- **Programmatic CV (PDF)**: /gleb-rosev-cv.pdf
+- **CV (PDF)**: https://rossev.dev/gleb-rosev-cv.pdf
 
 ## Executive Summary
-I build software systems where reliability matters, and I make AI agent teams dependable in production, not just impressive in a demo. Now: Founding Engineer at YAGNI (yagni.app), working with the founders on AI agent teams (PM, Builder, Reviewer) that take work from a proposal to a merged GitHub PR under human-approved plans. Before that: Staff Harness Engineer on healthcare voice AI at Sully.ai. 8+ years across full-stack, mobile, cloud and engineering management.
+I build distributed systems for voice and coding agents. At YAGNI, I built evaluation suites and traced failures across models, tools and orchestration. At Sully.ai, I led engineering for a regional voice AI launch in healthcare. I have 8+ years in software engineering and have led teams of up to 12.
 
-How I work: I build with AI agents every day — I plan, delegate to agents, review their output with a second "judge" agent, and keep the human decision where it matters.
+## Applied AI research (https://rossev.dev/research/)
+- [Engineering Organizations in the Agentic Era](https://rossev.dev/research/engineering-organizations-in-the-agentic-era/) — Exploratory study. Recruiting participants. When agents make code cheaper to write, what changes in the way teams ship software, where work gets stuck and what engineers are responsible for?
+- [Benchmarking eight code review models](https://rossev.dev/writing/benchmarking-review-models-on-our-own-prs/) — Compared precision and recall against reference findings. Repeated runs showed enough variation to leave the middle of the ranking unresolved.
+- [What a coding agent costs per pull request](https://rossev.dev/writing/what-one-pr-costs-us/) — Analyzed 950 benchmark pull requests across eight repositories. Including retries, the median cost was $0.61 and the 90th percentile was $2.37.
+- [Can a coding model learn from its own mistakes?](https://rossev.dev/writing/sleep-agent-learning-from-experience/) — Tested five methods and audited all 90 training records. Control scores improved, but none of the methods solved any of the seven held-out coding tasks.
+- Agent-native software is a planned research direction.
 
 ## Work with me (https://rossev.dev/hire/)
-Since November 2026 Gleb is all in on YAGNI and takes no side work: what he offers runs through YAGNI, and talks stay his own.
-- **YAGNI pilot on your repo** (https://rossev.dev/hire/#pilot): Your team has a backlog and wants to see AI agents take real tickets to merged pull requests, not a demo. Agents with roles (PM, builder, reviewer) work your tickets under a plan a person approves. I set it up with you. Every step on record, every run in a sandbox: you see what an agent planned, ran and changed. Numbers from your own tickets: what merged, what review caught, what a PR cost.
-- **Talks and workshops** (https://rossev.dev/hire/#talks): Meetups, conferences and internal team sessions on AI agents in production. Topics: verification as the new bottleneck, red test first with agents, real-time voice AI. A hands-on workshop on your own repo, or a talk built on the receipts from this site. In English or Russian.
-- No longer offered: AI agent reliability audit (Now part of a YAGNI pilot); Advisory for engineering leaders (Not on its own any more: agent architecture questions go into a YAGNI pilot).
-- First step for pilots and talks: a 30-minute call, https://cal.com/rossev
-- Engineering roles: My focus is YAGNI. I’m open to the occasional conversation about a Staff, Principal or Founding Engineer role in AI. Email me a little about your team and the problem you want to solve.
+- [Engineering leadership](https://rossev.dev/hire/#roles) — I’m open to Staff AI Engineer, Principal Engineer, AI Engineering Lead and Founding Engineer roles. Tell me about the team, the system and the decisions I would own.
+- [Research collaboration](https://rossev.dev/hire/#research) — I’m looking for engineering leaders to interview about how work moves from a ticket to production when agents write code. I’d also like to compare methods for evaluating agents and measuring cost per change.
+- [Talks and workshops](https://rossev.dev/hire/#talks) — I speak in English or Russian about evaluating code review agents, debugging voice systems and deciding when a human needs to step in. Tell me who will be in the room and what they’re trying to build.
+- Book a conversation: https://cal.com/rossev
 
-## Career Experience (Synchronized with src/data/profile.ts)
+## Career Experience
 
-### YAGNI (yagni.app) (Nov 2026 — Present) — Founding Engineer, AI Agents
+### YAGNI (yagni.app) (Nov 2026 — Dec 2026) — Founding Engineer, AI Agents
 *Location*: Tbilisi, Georgia · Remote | *Focus*: Founding Team · Agent Benchmarks · Multi-Tenant Isolation · Self-Healing Syncs
 Early-stage US startup building named AI agent teams that take engineering work from proposal to merged GitHub pull request under human-approved plans.
-- Tenant isolation: tenant-scoped query guards and sandboxed code execution.
-- Connector backfills made self-healing: stuck-cursor recovery, progress tracking and hard caps for long syncs of large workspaces.
+- Scoped database queries by tenant and ran agent code in a sandbox.
+- Added progress tracking, limits and automatic recovery when large workspace imports stalled.
 - Code-review agent reliability: fixed ticket-key collisions between YAGNI and external trackers that sent the reviewer to the wrong issue.
-- Agent benchmarks: realistic engineering task suites that show whether a prompt, model or harness change makes agents better or worse.
-- Risk radar: flags stalled customer runs before the customer reports them.
-- Self-improving loop (experimental): a meta-agent reads failed runs, isolates the cause and drafts a fix for the team to review.
+- Built evaluation suites for changes to models, prompts and orchestration. Compared eight review models on five merged PRs.
+- Built monitoring to flag stalled agent runs.
+- Prototyped an agent that inspected failed runs and drafted fixes for human review.
 - Monorepo build chain reduced to one command for fresh checkouts, worktrees and CI.
-- Technical point of contact for pilot customers: demos, debugging live runs, turning feedback into engineering work.
+- Ran demos for pilot customers, debugged live runs and turned feedback into engineering tasks.
 
-### Sully.ai (Nov 2025 — Sep 2026) — Staff Harness Engineer, AI Voice Systems
+### Sully.ai (Nov 2025 — Oct 2026) — Staff Harness Engineer, AI Voice Systems
 *Location*: Dubai, UAE | *Focus*: 15s → 0s Dead Air at Pickup · MENA Launch · Real-Time Voice AI
 AI receptionist platform for healthcare: voice and text agents for scheduling, care coordination and clinic operations. Sully.ai serves 400+ healthcare organizations.
 - Led core engineering for the MENA launch: UAE infrastructure, Azure Blob Storage support, regional configuration and production readiness.
@@ -49,7 +50,7 @@ AI receptionist platform for healthcare: voice and text agents for scheduling, c
 - Built patient-data validation for outbound campaigns: local phone formats, customer-specific schemas, clinic rules.
 - Built high-volume stress testing with headless LiveKit participants, Loki and Mimir validation, and runtime health checks; found and fixed the memory cascade behind burst failures.
 
-### Kingpin (Sep 2024 — Sep 2025) — Engineering Manager / Senior Full-Stack
+### Kingpin (Sep 2024 — Nov 2025) — Engineering Manager / Senior Full-Stack
 *Location*: Dubai, UAE | *Focus*: 12 Engineers Led · -80% Feedback Analysis Time · Canary Releases
 AI-powered multi-tenant B2B SaaS platform for wholesale.
 - Led a cross-functional team of up to 12 people while staying active in architecture and code.

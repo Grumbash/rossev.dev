@@ -6,13 +6,11 @@ export const en = {
   meta: {
     ogLocale: 'en_US',
     name: 'Gleb Rosev',
-    homeTitle: 'Gleb Rosev — Founding Engineer @ YAGNI | AI Agent Teams, Architecture & Reliability',
-    homeDescription:
-      'Gleb Rosev — Founding Engineer at YAGNI (yagni.app) making AI agent teams dependable in production. 8+ years building distributed systems, Voice AI (Sully.ai), and leading engineering teams.',
-    homeOgTitle: 'Gleb Rosev — Founding Engineer @ YAGNI (yagni.app)',
-    homeOgDescription:
-      'Making AI agent teams dependable in production, not just impressive in a demo. Agent benchmarks, self-improving loops, healthcare Voice AI & distributed systems.',
-    homeTwitterDescription: 'Making AI agent teams dependable in production, not just impressive in a demo.',
+    homeTitle: 'Gleb Rosev — AI Engineer & Applied AI Research',
+    homeDescription: 'Gleb Rosev builds production voice and coding agents. Explore code review benchmarks, agent costs, system design and research on engineering teams.',
+    homeOgTitle: 'Gleb Rosev — AI Engineer & Applied AI Research',
+    homeOgDescription: 'Production voice and coding agents, an eight-model review benchmark and a cost analysis of 950 pull requests.',
+    homeTwitterDescription: 'Production voice and coding agents, an eight-model review benchmark and a cost analysis of 950 pull requests.',
     writingTitle: 'Writing — Gleb Rosev',
     writingDescription:
       'Field notes by Gleb Rosev on production AI agents, systems and engineering leadership: every post in full, with a 30-second brief.',
@@ -22,12 +20,12 @@ export const en = {
     buildDescription:
       'Every merged PR of rossev.dev with its receipts: the test committed red first (all but the first PR), what was caught before merge, what Gleb decided, and links to the commits.',
     buildHeadline: 'How this site was built',
-    hireTitle: 'Work with Gleb Rosev — a YAGNI pilot on your repo, talks',
-    hireDescription:
-      'Gleb Rosev is all in on YAGNI: run a YAGNI pilot, where an agent team takes your tickets to merged PRs, or invite him to give a talk or workshop. The audit, advisory and full-time offers are retired.',
+    hireTitle: 'Work with Gleb Rosev — Engineering and research',
+    hireDescription: 'Contact Gleb Rosev about engineering leadership, applied AI research, technical talks and workshops.',
     caseDescription: (company: string, period: string, summary: string) => `Architecture breakdown, ${company} (${period}): ${summary}`
   },
   nav: {
+    research: 'Research',
     sections: 'Sections',
     experience: 'Experience',
     writing: 'Writing',
@@ -53,7 +51,7 @@ export const en = {
     howBuilt: 'How this site was built',
     hire: 'Work with me',
     education: 'Education',
-    educationValue: 'Belarusian State University — Medicine (2015 — 2019)',
+    educationValue: 'Belarusian State University — Coursework in medicine (2015 — 2019)',
     languages: 'Languages',
     based: 'Based',
     remote: 'Remote',
@@ -67,12 +65,14 @@ export const en = {
   hero: {
     firstName: 'GLEB',
     lastName: 'ROSEV',
-    bookIntro: 'BOOK A 30-MIN INTRO CALL ↗',
+    bookIntro: '30-MIN INTRO CALL ↗',
     downloadCv: 'DOWNLOAD CV ↓',
-    ctaNote: 'Hiring for AI agents or platform? Tell me the problem — I reply within 24h.',
+    ctaNote: 'Let’s compare how your team evaluates agents or discuss a system you’re building.',
+    study: 'Where does work queue up when agents write the code?',
+    join: 'Join the interview study →',
     copy: 'copy',
     remote: 'Remote',
-    caseLink: 'How we eliminated 15 seconds of silence →'
+    caseLink: 'See the fix →',
   },
   topology: {
     title: 'How agents built this site',
@@ -169,9 +169,8 @@ export const en = {
     blueprint: 'BLUEPRINT ↘'
   },
   experience: {
-    kicker: 'Experience · 2018 — now',
+    kicker: 'Experience · 2018 — 2026',
     title: '8+ years in production',
-    now: 'Now',
     stack: 'Stack',
     breakdown: 'ARCHITECTURE BREAKDOWN',
     openBreakdown: (company: string) => `Open the ${company} breakdown →`
@@ -358,6 +357,7 @@ export const en = {
     engineers: 'ENGINEERS'
   },
   reader: {
+    historical: 'I wrote this while working at YAGNI. My role there ended on December 11, 2026.',
     header: '// ENGINEERING NOTE BRIEF //',
     close: 'CLOSE ×',
     next: 'NEXT:',
@@ -380,24 +380,16 @@ export const en = {
     kicker: 'Booked',
     title: 'Booked — talk soon.',
     lead: 'A calendar invite from cal.com is on its way. Before we talk:',
-    yagni: 'How I build AI agent teams at YAGNI →',
+    yagni: 'How I built agent workflows at YAGNI →',
     reply: 'Reply to the invite with what your team is working on — I’ll come prepared.'
   },
   hire: {
     home: '← Home',
     kicker: 'Work with me',
-    title: 'I’m all in on YAGNI',
-    lead: 'Since November 2026 I take no side work. What I did one on one now runs as a YAGNI pilot: an agent team and me, on your repo. Talks stay mine. The first step is always a 30-minute call: no price list, because every team starts from a different place.',
-    // The retired offers as a diff (src/data/profile.ts RETIRED_OFFERS).
-    diffTitle: 'What changed on this page',
-    removed: 'Removed:',
-    added: 'Now:',
-    unchanged: 'unchanged',
-    forWho: 'Who it is for',
-    youGet: 'What you get',
-    proof: 'Proof',
+    title: 'Engineering and research',
+    lead: 'I work on production AI systems and study what changes when teams delegate part of their work to agents.',
     cta: 'BOOK A 30-MIN CALL ↗',
-    ctaLead: 'Tell me what your team ships, or what your event is about. I reply within 24h.',
+    ctaLead: 'Send me a little context or book a conversation.',
     qrCaption: 'On a laptop? Scan with your phone to save my contact or book from there.',
     qrLabel: 'QR code: rossev.dev/c, my contact card'
   },
@@ -417,7 +409,7 @@ export const en = {
   // /c: the card behind the QR code on the phone case
   card: {
     title: 'Gleb Rosev — contact card',
-    role: 'Founding Engineer at YAGNI. I make AI agent teams hold up in production.',
+    role: 'AI engineer working on production agents, evaluation and reliability.',
     book: 'Book a 30-min call',
     save: 'Save contact',
     saveHint: 'Adds my name, phone and email to your contacts (vCard).',
@@ -432,7 +424,7 @@ export const en = {
     title: 'How this site was built',
     lead: 'Agents wrote the code, I did the planning. That is easy to say, so here are the receipts: every merged PR of this site except data refreshes and bot PRs, with the test committed red before the code (a card without one says why, or that the reason is still to come), what was caught before merge, and what I decided.',
     scopeHtml: (homeHref: string) =>
-      `The PR count and percentages on <a class="text-link" href="${homeHref}">the home page</a> are about my work at YAGNI, not this site. This page shows the same loop on this site’s own PRs.`,
+      `These examples come from the public repository for <a class="text-link" href="${homeHref}">rossev.dev</a>. Follow a PR to inspect the tests and the decisions behind it.`,
     loopTitle: 'How the loop runs now',
     loopFraming: 'Framing',
     loopFramingNote: 'the job to be done, with me',

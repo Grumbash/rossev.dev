@@ -13,7 +13,7 @@ import { CHROME, hasChrome } from './fixtures/probe';
 
 setDefaultTimeout(120_000);
 
-const CV_NAME = 'Gleb_Rosev_Founding_Engineer_CV.pdf';
+const CV_NAME = 'Gleb_Rosev_AI_Engineer_CV.pdf';
 
 let html = '';
 let card = '';
@@ -74,8 +74,12 @@ describe('hero says what, proves it, then asks', () => {
     expect(langText('hero-bio', 'ru').length).toBeGreaterThan(30);
   });
 
-  test('the third-person sentence is still in the card', () => {
-    expect(text(card)).toContain('Gleb Rosev (also spelled Rossev) is a Founding Engineer at YAGNI');
+  test('the hero identifies an independent engineer, with a direct route to research', () => {
+    for (const l of ['en', 'ru'] as const) {
+      expect(langText('hero-role', l)).not.toContain('YAGNI');
+      expect(cards[l]).toContain(l === 'en' ? 'href="/research/"' : 'href="/ru/research/"');
+      expect(langText('hero-bio', l)).toContain('YAGNI');
+    }
   });
 });
 
@@ -89,10 +93,11 @@ describe('the call to action says what the call is for', () => {
     expect(text(a![1])).toMatch(/30/);
   });
 
-  test('a micro-line under the CTAs says who it is for and when I reply', () => {
+  test('the invitation is specific and makes no response-time guarantee', () => {
     expect(pos(/class="[^"]*\bhero-cta-note\b/)).toBeGreaterThan(pos('data-track="cta_book"'));
-    expect(langText('hero-cta-note', 'en')).toMatch(/24\s?h/);
-    expect(langText('hero-cta-note', 'ru')).toMatch(/24/);
+    expect(langText('hero-cta-note', 'en')).toMatch(/evaluates agents/);
+    expect(langText('hero-cta-note', 'ru')).toMatch(/агентов/);
+    expect(text(card)).not.toMatch(/within 24h/i);
   });
 
   test('the CV downloads under the title the page uses', () => {

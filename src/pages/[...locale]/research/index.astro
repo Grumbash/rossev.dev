@@ -1,0 +1,97 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ResearchList from '../../../components/ResearchList.astro';
+import { areas, study } from '../../../data/research';
+import { localeOf, localePath, localeStaticPaths, SITE, t } from '../../../i18n';
+import '../../../styles/research.css';
+
+export const getStaticPaths = localeStaticPaths;
+const lang = localeOf(Astro.params.locale);
+const d = t(lang);
+const href = (path: string) => localePath(lang, path);
+const copy = {
+  en: {
+    title: 'Applied AI research',
+    intro: 'I build and evaluate production agents. Here I publish what I measured, how I tested it and where the evidence runs out.',
+    open: 'Read the study invitation',
+    planned: 'Planned',
+    native: 'Agent-Native Software',
+    idea: 'Would a tool designed for agents reduce the cost of getting a verifiable result? I plan to compare the same task through a graphical interface and a machine-readable one, tracking tool calls, tokens, errors and whether the result can be checked.',
+    examples: 'Engineering in practice',
+    voice: 'Voice agent failure and live demo',
+    agent: 'Routing and sandboxing coding agents',
+    code: 'How agents built this site',
+    repository: 'Source on GitHub'
+  },
+  ru: {
+    title: 'Прикладные исследования AI',
+    intro: 'Разрабатываю и проверяю агентов для продакшена. Здесь публикую результаты, методику и ограничения каждого эксперимента.',
+    open: 'Об исследовании и участии',
+    planned: 'В планах',
+    native: 'ПО для AI-агентов',
+    idea: 'Станет ли дешевле получить проверяемый результат, если проектировать инструмент сразу для агента? Планирую сравнить одну задачу в графическом и машиночитаемом интерфейсах. Буду считать вызовы инструментов, токены и ошибки, а также проверять, можно ли подтвердить результат.',
+    examples: 'Инженерная практика',
+    voice: 'Сбой голосового агента и демо в браузере',
+    agent: 'Маршрутизация и изоляция кодинг-агентов',
+    code: 'Как агенты собрали этот сайт',
+    repository: 'Код на GitHub'
+  }
+}[lang];
+const title = copy.title + ' — ' + d.meta.name;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title, description: copy.intro, inLanguage: lang,
+  url: SITE + href('/research/'), author: { '@id': SITE + '/#person' },
+  hasPart: areas.flatMap(a => a.items.map(item => ({ '@type': 'BlogPosting', '@id': SITE + href(item.href) + '#post' })))
+};
+---
+<Base title={title} description={copy.intro} jsonLd={jsonLd} ogImage="/og/research.png">
+  <div class="container research-page">
+    <header>
+      <span class="section-kicker">{d.meta.name} / {d.nav.research}</span>
+      <h1 class="section-title">{copy.title}</h1>
+      <p class="research-lead">{copy.intro}</p>
+    </header>
+
+    <section class="brutal-box study-callout">
+      <span class="research-status">{study.kind[lang]} · {study.status[lang]}</span>
+      <h2>{study.title[lang]}</h2>
+      <p>{study.question[lang]}</p>
+      <a class="brutal-btn brutal-btn-lime" href={href(study.path)}>{copy.open} →</a>
+    </section>
+
+    {areas.map((area, i) => (
+      <section class="research-group">
+        <h2><span class="research-number">0{i + 1}</span>{area.name[lang]}</h2>
+        <ResearchList items={area.items} lang={lang} />
+        {'studyPath' in area && area.studyPath && <a class="text-link" href={href(area.studyPath)}>{study.status[lang]} →</a>}
+      </section>
+    ))}
+
+    <section class="research-group">
+      <h2><span class="research-number">0{areas.length + 1}</span>{copy.native}</h2>
+      <div class="plan">
+        <span class="research-status">{copy.planned}</span>
+        <p>{copy.idea}</p>
+      </div>
+    </section>
+
+    <section class="research-group">
+      <h2>{copy.examples}</h2>
+      <div class="evidence-links">
+        <a class="text-link" href={href('/cases/sully/')}>{copy.voice} →</a>
+        <a class="text-link" href={href('/cases/yagni/')}>{copy.agent} →</a>
+        <a class="text-link" href={href('/how-its-built/')}>{copy.code} →</a>
+        <a class="text-link" href="https://github.com/Grumbash/rossev.dev">{copy.repository} ↗</a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .plan { border-top: 1px solid var(--border); padding-top: 18px; }
+  .plan .research-status { background: var(--yellow); }
+  .plan p { margin-top: 12px; max-width: 70ch; }
+  .evidence-links { display: grid; gap: 10px; justify-items: start; }
+</style>

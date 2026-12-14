@@ -4,7 +4,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [6 0 R 15 0 R] /Count 2 >>
+<< /Type /Pages /Kids [6 0 R 16 0 R] /Count 2 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
@@ -13,13 +13,13 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Title (Gleb Rosev „ Staff AI Engineer / Founding Engineer) /Author (Gleb Rosev) /Subject (I build distributed systems for production AI applications in TypeScript and Node.js. At YAGNI I work on orchestration, evaluation and reliability for agents that plan, implement and review code changes. At Sully.ai I led the engineering work behind a regional voice AI launch for healthcare. I have 8+ years in software engineering and have led teams of up to 12.) /Creator (rossev.dev) >>
+<< /Title (Gleb Rosev „ Staff AI Engineer | Production Systems & Agent Evaluation) /Author (Gleb Rosev) /Subject (I build distributed systems for voice and coding agents. At YAGNI, I built evaluation suites and traced failures across models, tools and orchestration. At Sully.ai, I led engineering for a regional voice AI launch in healthcare. I have 8+ years in software engineering and have led teams of up to 12.) /Creator (rossev.dev) >>
 endobj
 6 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R /Annots [8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R] >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R /Annots [8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R] >>
 endobj
 7 0 obj
-<< /Length 6404 >>
+<< /Length 6436 >>
 stream
 BT
 /F2 26.00 Tf
@@ -31,7 +31,7 @@ BT
 /F2 14.00 Tf
 0.020 0.320 0.470 rg
 46.00 770.89 Td
-(Staff AI Engineer / Founding Engineer) Tj
+(Staff AI Engineer | Production Systems & Agent Evaluation) Tj
 ET
 BT
 /F1 10.80 Tf
@@ -79,18 +79,30 @@ BT
 /F1 10.80 Tf
 0.020 0.320 0.470 rg
 113.22 733.89 Td
-(linkedin.com/in/rossev) Tj
+(Research) Tj
 ET
 BT
 /F1 10.80 Tf
 0.270 0.330 0.380 rg
-225.45 733.89 Td
+165.43 733.89 Td
 (·) Tj
 ET
 BT
 /F1 10.80 Tf
 0.020 0.320 0.470 rg
-234.45 733.89 Td
+174.44 733.89 Td
+(linkedin.com/in/rossev) Tj
+ET
+BT
+/F1 10.80 Tf
+0.270 0.330 0.380 rg
+286.66 733.89 Td
+(·) Tj
+ET
+BT
+/F1 10.80 Tf
+0.020 0.320 0.470 rg
+295.67 733.89 Td
 (github.com/Grumbash) Tj
 ET
 BT
@@ -106,279 +118,273 @@ BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
 46.00 679.89 Td
-(I build distributed systems for production AI applications in TypeScript and Node.js. At YAGNI I work on) Tj
+(I build distributed systems for voice and coding agents. At YAGNI, I built evaluation suites and traced) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
 46.00 664.89 Td
-(orchestration, evaluation and reliability for agents that plan, implement and review code changes. At) Tj
+(failures across models, tools and orchestration. At Sully.ai, I led engineering for a regional voice AI) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
 46.00 649.89 Td
-(Sully.ai I led the engineering work behind a regional voice AI launch for healthcare. I have 8+ years in) Tj
-ET
-BT
-/F1 10.80 Tf
-0.090 0.130 0.180 rg
-46.00 634.89 Td
-(software engineering and have led teams of up to 12.) Tj
+(launch in healthcare. I have 8+ years in software engineering and have led teams of up to 12.) Tj
 ET
 BT
 /F2 11.00 Tf
 0.020 0.320 0.470 rg
-46.00 603.89 Td
+46.00 618.89 Td
 (PROFESSIONAL EXPERIENCE) Tj
 ET
 0.60 w
 0.730 0.790 0.820 RG
-46.00 597.89 m 549.28 597.89 l S
+46.00 612.89 m 549.28 612.89 l S
 BT
 /F2 12.50 Tf
 0.090 0.130 0.180 rg
-46.00 579.89 Td
+46.00 594.89 Td
 (Founding Engineer, AI Agents) Tj
 ET
 BT
 /F2 10.80 Tf
 0.020 0.320 0.470 rg
-46.00 562.89 Td
+46.00 577.89 Td
 (YAGNI \(yagni.app\)) Tj
 ET
 BT
 /F1 10.80 Tf
 0.270 0.330 0.380 rg
-152.81 562.89 Td
-(Nov 2026 – Present) Tj
+152.81 577.89 Td
+(Nov 2026 – Dec 2026) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-47.00 541.89 Td
+47.00 556.89 Td
 (•) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 541.89 Td
+60.00 556.89 Td
 (Built evaluation suites for changes to prompts, models and the agent runtime. Compared eight models) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 526.89 Td
+60.00 541.89 Td
 (on five merged pull requests using the production review pipeline.) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-47.00 506.89 Td
+47.00 521.89 Td
 (•) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 506.89 Td
+60.00 521.89 Td
 (Found that the router silently substituted models and the parser discarded valid reviews. Added model) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 491.89 Td
+60.00 506.89 Td
 (identity checks. After we fixed the parser and clarified tool use, Opus and Sonnet completed every) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 476.89 Td
+60.00 491.89 Td
 (review in the rerun.) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-47.00 456.89 Td
+47.00 471.89 Td
 (•) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 456.89 Td
+60.00 471.89 Td
 (Enforced tenant isolation in database queries and sandboxed code execution for agents working from) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 441.89 Td
+60.00 456.89 Td
 (human-approved plans.) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-47.00 421.89 Td
+47.00 436.89 Td
 (•) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 421.89 Td
+60.00 436.89 Td
 (Fixed a routing bug that sent reviewers to the wrong issue when external trackers reused ticket keys.) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-47.00 401.89 Td
+47.00 416.89 Td
 (•) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 401.89 Td
+60.00 416.89 Td
 (Added automatic recovery when pagination stalled during large workspace imports, with progress) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 386.89 Td
+60.00 401.89 Td
 (tracking and limits on long-running syncs.) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-47.00 366.89 Td
+47.00 381.89 Td
 (•) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 366.89 Td
+60.00 381.89 Td
 (Built monitoring for stalled agent runs. Worked directly with pilot customers to debug live failures and) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 351.89 Td
+60.00 366.89 Td
 (turn recurring problems into engineering tasks.) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-47.00 331.89 Td
+47.00 346.89 Td
 (•) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 331.89 Td
+60.00 346.89 Td
 (Prototyped an agent that reads failed runs, identifies a likely cause and drafts a fix for human review.) Tj
 ET
 BT
 /F2 12.50 Tf
 0.090 0.130 0.180 rg
-46.00 302.89 Td
+46.00 317.89 Td
 (Staff Harness Engineer, AI Voice Systems) Tj
 ET
 BT
 /F2 10.80 Tf
 0.020 0.320 0.470 rg
-46.00 285.89 Td
+46.00 300.89 Td
 (Sully.ai) Tj
 ET
 BT
 /F1 10.80 Tf
 0.270 0.330 0.380 rg
-95.82 285.89 Td
-(Nov 2025 – Sep 2026) Tj
+95.82 300.89 Td
+(Nov 2025 – Oct 2026) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-47.00 264.89 Td
+47.00 279.89 Td
 (•) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 264.89 Td
+60.00 279.89 Td
 (Led core engineering for the Middle East launch of a healthcare voice agent, including UAE) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 249.89 Td
+60.00 264.89 Td
 (infrastructure, regional configuration and Azure Blob Storage support.) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-47.00 229.89 Td
+47.00 244.89 Td
 (•) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 229.89 Td
+60.00 244.89 Td
 (Designed fallback routing that kept speech recognition and synthesis within approved UAE providers) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 214.89 Td
+60.00 229.89 Td
 (when the primary service failed.) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-47.00 194.89 Td
+47.00 209.89 Td
 (•) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 194.89 Td
+60.00 209.89 Td
 (Eliminated roughly 15 seconds of silence at pickup on outbound calls. The voice agent had been) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 179.89 Td
+60.00 194.89 Td
 (greeting patients while their phones were still ringing.) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-47.00 159.89 Td
+47.00 174.89 Td
 (•) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 159.89 Td
+60.00 174.89 Td
 (Added retries and verification to LiveKit dispatch to prevent calls from starting with duplicate agents or) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 144.89 Td
+60.00 159.89 Td
 (no agent.) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-47.00 124.89 Td
+47.00 139.89 Td
 (•) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 124.89 Td
+60.00 139.89 Td
 (Built load tests with headless LiveKit participants. Used logs, metrics and runtime health checks to) Tj
 ET
 BT
 /F1 10.80 Tf
 0.090 0.130 0.180 rg
-60.00 109.89 Td
+60.00 124.89 Td
 (isolate and fix a memory failure under bursts of simultaneous calls.) Tj
 ET
 0.60 w
@@ -405,24 +411,27 @@ endobj
 << /Type /Annot /Subtype /Link /Rect [46.00 731.19 98.22 742.53] /Border [0 0 0] /A << /S /URI /URI (https://rossev.dev) >> >>
 endobj
 10 0 obj
-<< /Type /Annot /Subtype /Link /Rect [113.22 731.19 219.45 742.53] /Border [0 0 0] /A << /S /URI /URI (https://www.linkedin.com/in/rossev) >> >>
+<< /Type /Annot /Subtype /Link /Rect [113.22 731.19 159.43 742.53] /Border [0 0 0] /A << /S /URI /URI (https://rossev.dev/research/) >> >>
 endobj
 11 0 obj
-<< /Type /Annot /Subtype /Link /Rect [234.45 731.19 340.69 742.53] /Border [0 0 0] /A << /S /URI /URI (https://github.com/Grumbash) >> >>
+<< /Type /Annot /Subtype /Link /Rect [174.44 731.19 280.66 742.53] /Border [0 0 0] /A << /S /URI /URI (https://www.linkedin.com/in/rossev) >> >>
 endobj
 12 0 obj
-<< /Type /Annot /Subtype /Link /Rect [46.00 560.19 140.81 571.53] /Border [0 0 0] /A << /S /URI /URI (https://yagni.app) >> >>
+<< /Type /Annot /Subtype /Link /Rect [295.67 731.19 401.91 742.53] /Border [0 0 0] /A << /S /URI /URI (https://github.com/Grumbash) >> >>
 endobj
 13 0 obj
-<< /Type /Annot /Subtype /Link /Rect [46.00 283.19 83.82 294.53] /Border [0 0 0] /A << /S /URI /URI (https://www.sully.ai) >> >>
+<< /Type /Annot /Subtype /Link /Rect [46.00 575.19 140.81 586.53] /Border [0 0 0] /A << /S /URI /URI (https://yagni.app) >> >>
 endobj
 14 0 obj
-<< /Type /Annot /Subtype /Link /Rect [46.00 24.75 89.52 34.20] /Border [0 0 0] /A << /S /URI /URI (https://rossev.dev) >> >>
+<< /Type /Annot /Subtype /Link /Rect [46.00 298.19 83.82 309.53] /Border [0 0 0] /A << /S /URI /URI (https://www.sully.ai) >> >>
 endobj
 15 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R /Annots [17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R] >>
+<< /Type /Annot /Subtype /Link /Rect [46.00 24.75 89.52 34.20] /Border [0 0 0] /A << /S /URI /URI (https://rossev.dev) >> >>
 endobj
 16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R /Annots [18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R] >>
+endobj
+17 0 obj
 << /Length 5256 >>
 stream
 BT
@@ -456,7 +465,7 @@ BT
 /F1 10.80 Tf
 0.270 0.330 0.380 rg
 98.20 727.89 Td
-(Sep 2024 – Sep 2025) Tj
+(Sep 2024 – Nov 2025) Tj
 ET
 BT
 /F1 10.80 Tf
@@ -724,55 +733,56 @@ BT
 ET
 endstream
 endobj
-17 0 obj
+18 0 obj
 << /Type /Annot /Subtype /Link /Rect [46.00 725.19 86.20 736.53] /Border [0 0 0] /A << /S /URI /URI (https://kingpin.ai) >> >>
 endobj
-18 0 obj
+19 0 obj
 << /Type /Annot /Subtype /Link /Rect [46.00 623.19 94.62 634.53] /Border [0 0 0] /A << /S /URI /URI (https://kernelics.com) >> >>
 endobj
-19 0 obj
+20 0 obj
 << /Type /Annot /Subtype /Link /Rect [46.00 541.19 151.61 552.53] /Border [0 0 0] /A << /S /URI /URI (https://forgehub.com) >> >>
 endobj
-20 0 obj
+21 0 obj
 << /Type /Annot /Subtype /Link /Rect [46.00 397.19 255.47 408.53] /Border [0 0 0] /A << /S /URI /URI (https://rossev.dev/writing/benchmarking-review-models-on-our-own-prs/) >> >>
 endobj
-21 0 obj
+22 0 obj
 << /Type /Annot /Subtype /Link /Rect [46.00 343.19 266.85 354.53] /Border [0 0 0] /A << /S /URI /URI (https://rossev.dev/writing/what-one-pr-costs-us/) >> >>
 endobj
-22 0 obj
+23 0 obj
 << /Type /Annot /Subtype /Link /Rect [46.00 289.19 300.47 300.53] /Border [0 0 0] /A << /S /URI /URI (https://rossev.dev/writing/sleep-agent-learning-from-experience/) >> >>
 endobj
-23 0 obj
+24 0 obj
 << /Type /Annot /Subtype /Link /Rect [46.00 24.75 89.52 34.20] /Border [0 0 0] /A << /S /URI /URI (https://rossev.dev) >> >>
 endobj
 xref
-0 24
+0 25
 0000000000 65535 f
 0000000015 00000 n
 0000000064 00000 n
 0000000128 00000 n
 0000000225 00000 n
 0000000327 00000 n
-0000000827 00000 n
-0000001026 00000 n
-0000007482 00000 n
-0000007635 00000 n
-0000007777 00000 n
-0000007938 00000 n
-0000008092 00000 n
-0000008235 00000 n
-0000008380 00000 n
-0000008521 00000 n
-0000008724 00000 n
-0000014033 00000 n
-0000014176 00000 n
-0000014322 00000 n
-0000014468 00000 n
-0000014663 00000 n
-0000014837 00000 n
-0000015027 00000 n
+0000000784 00000 n
+0000000990 00000 n
+0000007478 00000 n
+0000007631 00000 n
+0000007773 00000 n
+0000007928 00000 n
+0000008089 00000 n
+0000008243 00000 n
+0000008386 00000 n
+0000008531 00000 n
+0000008672 00000 n
+0000008875 00000 n
+0000014184 00000 n
+0000014327 00000 n
+0000014473 00000 n
+0000014619 00000 n
+0000014814 00000 n
+0000014988 00000 n
+0000015178 00000 n
 trailer
-<< /Size 24 /Root 1 0 R /Info 5 0 R >>
+<< /Size 25 /Root 1 0 R /Info 5 0 R >>
 startxref
-15168
+15319
 %%EOF

@@ -3,7 +3,7 @@
 // when a post has one (then this page, not LinkedIn, is the original: see blogPostingLd).
 import { existsSync } from 'node:fs';
 import { BLOG_POSTS } from '../../../data/posts';
-import { blogPostingLd, postPath, readTimeLabel, type BlogPost } from '../../../data/profile';
+import { PROFILE, blogPostingLd, postPath, readTimeLabel, type BlogPost } from '../../../data/profile';
 import Base from '../../../layouts/Base.astro';
 import PostBrief from '../../../components/PostBrief.astro';
 import Creature from '../../../components/Creature.astro';
@@ -106,6 +106,9 @@ const jsonLd = {
             {post.takeaway[lang]}
           </p>
 
+          {post.published <= PROFILE.yagniEnd && post.body?.en.includes('YAGNI') && (
+            <aside class="fine-print">{d.reader.historical}</aside>
+          )}
           <PostBrief post={post} lang={lang} />
         </div>
       </article>

@@ -1,5 +1,5 @@
 ---
-import { PROFILE, CASE_STUDIES, EXPERIENCE, CAPABILITIES, SKILL_USAGE, latestPosts } from '../../data/profile';
+import { PROFILE, STUDY_PATH, CASE_STUDIES, EXPERIENCE, CAPABILITIES, SKILL_USAGE, latestPosts } from '../../data/profile';
 import { BLOG_POSTS } from '../../data/posts';
 import Base from '../../layouts/Base.astro';
 import BlogGrid from '../../components/BlogGrid.astro';
@@ -47,18 +47,13 @@ const jsonLd = {
       alternateName: ['Gleb Rossev', 'Глеб Росев'],
       url: SITE,
       image: ogImageUrl,
-      jobTitle: 'Founding Engineer, AI Agents',
-      worksFor: {
-        '@type': 'Organization',
-        '@id': 'https://yagni.app/#organization',
-        name: 'YAGNI',
-        url: 'https://yagni.app'
-      },
-      description:
-        'Founding Engineer at YAGNI (yagni.app) making AI agent teams dependable in production. Ex-Staff Harness Engineer at Sully.ai (healthcare voice AI).',
-      email: 'mailto:rossevgleb@gmail.com',
+      jobTitle: PROFILE.title,
+      description: PROFILE.summaryThirdPerson[lang],
+      email: `mailto:${PROFILE.email}`,
       knowsAbout: [
-        'Agent Teams & Harnesses',
+        'Agent orchestration',
+        'Engineering leadership',
+        'Engineering productivity',
         'Agent Evaluation & Benchmarks',
         'Self-Improving Loops',
         'Sandboxed Code Runners',
@@ -75,8 +70,7 @@ const jsonLd = {
         'PostgreSQL',
         'Kubernetes'
       ],
-      alumniOf: { '@type': 'CollegeOrUniversity', name: PROFILE.education.school },
-      sameAs: ['https://www.linkedin.com/in/rossev/', 'https://github.com/Grumbash']
+      sameAs: [PROFILE.linkedin, PROFILE.github]
     }
   ]
 };
@@ -104,41 +98,42 @@ const jsonLd = {
               {d.hero.firstName} <span class="hero-title-highlight">{d.hero.lastName}</span>
             </h1>
 
+            <div class="hero-role">
+              {PROFILE.tagline[lang]}
+            </div>
+
             <p class="hero-value">
               {PROFILE.valueLine[lang]}
               <a class="text-link hero-value-link" href={localePath(lang, '/cases/sully/')} data-track="case_click" data-track-id="sully" data-track-placement="hero">{d.hero.caseLink}</a>
             </p>
 
-            <div class="hero-role">
-              {PROFILE.tagline[lang]}
-            </div>
-
             <div class="hero-stats-grid">
               {PROFILE.heroStats.map((st) => (
-                <div class="stat-card">
+                <a class="stat-card" href={localePath(lang, st.href)}>
                   <span class="stat-val">{st.value[lang]}</span>
                   <div class="stat-lbl">
                     {st.label[lang]}
                   </div>
-                </div>
+                </a>
               ))}
             </div>
 
             <div class="hero-actions">
+              <a href={localePath(lang, '/research/')} class="brutal-btn brutal-btn-lime">{d.nav.research} →</a>
               <a
                 href={calUrl('hero', lang)}
                 data-track="cta_book"
                 data-track-placement="hero"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="brutal-btn brutal-btn-lime"
+                class="brutal-btn"
               >
                 {d.hero.bookIntro}
               </a>
               <a
                 href="/gleb-rosev-cv.pdf"
                 target="_blank"
-                download="Gleb_Rosev_Founding_Engineer_CV.pdf"
+                download="Gleb_Rosev_AI_Engineer_CV.pdf"
                 class="brutal-btn"
                 data-track="cv_download"
                 data-track-placement="hero"
@@ -155,9 +150,10 @@ const jsonLd = {
               {PROFILE.bioShort[lang]}
             </p>
 
-            <p class="hero-summary">
-              {PROFILE.summaryThirdPerson[lang]}
-            </p>
+            <div class="hero-study">
+              <p>{d.hero.study}</p>
+              <a class="text-link" href={localePath(lang, STUDY_PATH)}>{d.hero.join}</a>
+            </div>
 
             <dl class="contact-list">
               <div class="contact-row">
@@ -188,10 +184,6 @@ const jsonLd = {
               <span>{PROFILE.languages.map((l) => l[lang]).join(', ')}</span>
               <span aria-hidden="true">·</span>
               <span>{PROFILE.location[lang]} · {d.hero.remote} · {PROFILE.timezone}</span>
-            </div>
-
-            <div class="med-twist-box">
-              {PROFILE.medToAiStory[lang]}
             </div>
           </div>
 
@@ -529,7 +521,7 @@ const jsonLd = {
           </details>
 
           <ol class="timeline" id="experience-timeline">
-            {EXPERIENCE.map((exp, idx) => {
+            {EXPERIENCE.map((exp) => {
               const cs = CASE_STUDIES.find((c) => c.id === exp.caseId);
               const numbers = cs ? cs.metrics.filter((m) => /\d/.test(m.value.en)) : [];
               return (
@@ -543,11 +535,6 @@ const jsonLd = {
                           </a>
                         ) : (
                           <span>{exp.company}</span>
-                        )}
-                        {idx === 0 && (
-                          <span class="label label-now">
-                            {d.experience.now}
-                          </span>
                         )}
                       </div>
                       <h3 class="job-role">

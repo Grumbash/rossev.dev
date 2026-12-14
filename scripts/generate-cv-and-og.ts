@@ -1,7 +1,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { deflateSync } from 'node:zlib';
-import { PROFILE, EXPERIENCE, CAPABILITIES, CV, OFFERS, RETIRED_OFFERS, postPath } from '../src/data/profile';
+import { PROFILE, EXPERIENCE, CAPABILITIES, CV, TOPICS, postPath } from '../src/data/profile';
+import { study } from '../src/data/research';
 import { BLOG_POSTS } from '../src/data/posts';
 import { SIDE, creature } from '../src/data/creature';
 
@@ -30,34 +31,31 @@ const MODEL_NOTE = [
 // ============================================================================
 function generateLlmsTxt(): void {
   const lines: string[] = [
-    `# ${PROFILE.name.en} — Founding Engineer, AI Agents @ YAGNI (yagni.app)`,
+    `# ${PROFILE.name.en} — AI Engineer & Applied AI Research`,
     '',
     PROFILE.summaryThirdPerson.en,
     '',
-    '> Making AI agents dependable in production, not just impressive in a demo.',
-    '',
-    `- **Current Role**: ${EXPERIENCE[0].role.en} at ${EXPERIENCE[0].company} (\`https://yagni.app\`) — ${EXPERIENCE[0].period.en} (core team, working with the founders)`,
+    `- **Most recent role**: ${EXPERIENCE[0].role.en} at ${EXPERIENCE[0].company} (${EXPERIENCE[0].period.en}). Ended ${PROFILE.yagniEnd}.`,
     `- **Location**: ${PROFILE.location.en}`,
     `- **Experience**: 8+ years building production software systems, leading teams of 5–12 engineers`,
     `- **Email**: ${PROFILE.email}`,
     `- **GitHub**: ${PROFILE.github}`,
     `- **LinkedIn**: ${PROFILE.linkedin}`,
-    `- **Programmatic CV (PDF)**: /gleb-rosev-cv.pdf`,
+    `- **CV (PDF)**: https://rossev.dev/gleb-rosev-cv.pdf`,
     '',
     '## Executive Summary',
-    PROFILE.bio.en,
+    CV.summary,
     '',
-    PROFILE.medToAiStory.en,
+    '## Applied AI research (https://rossev.dev/research/)',
+    `- [${study.title.en}](https://rossev.dev${study.path}) — ${study.kind.en}. ${study.status.en}. ${study.question.en}`,
+    ...CV.publications.map(p => `- [${p.label}](https://rossev.dev/writing/${p.slug}/) — ${p.detail}`),
+    '- Agent-native software is a planned research direction.',
     '',
-    // What he can be brought in for, same source as /hire. No prices: the first step is a call.
     '## Work with me (https://rossev.dev/hire/)',
-    'Since November 2026 Gleb is all in on YAGNI and takes no side work: what he offers runs through YAGNI, and talks stay his own.',
-    ...OFFERS.map((o) => `- **${o.name.en}** (https://rossev.dev/hire/#${o.id}): ${o.forWho.en} ${o.youGet.en.join(' ')}`),
-    `- No longer offered: ${RETIRED_OFFERS.map((r) => `${r.was.en} (${r.now.en.replace(/\.$/, '')})`).join('; ')}.`,
-    `- First step for pilots and talks: a 30-minute call, ${PROFILE.calendar}`,
-    `- Engineering roles: ${PROFILE.opportunities.en}`,
+    ...TOPICS.map(topic => `- [${topic.name.en}](https://rossev.dev/hire/#${topic.id}) — ${topic.text.en}`),
+    `- Book a conversation: ${PROFILE.calendar}`,
     '',
-    '## Career Experience (Synchronized with src/data/profile.ts)',
+    '## Career Experience',
     ''
   ];
 
@@ -297,7 +295,7 @@ function generatePdfCv(): void {
     y += 16;
   };
   contacts([[PROFILE.location.en], [PROFILE.email, `mailto:${PROFILE.email}`], [PROFILE.phone]]);
-  contacts([['rossev.dev', 'https://rossev.dev'], [PROFILE.linkedinHandle, PROFILE.linkedin], [PROFILE.githubHandle, PROFILE.github]]);
+  contacts([['rossev.dev', 'https://rossev.dev'], ['Research', 'https://rossev.dev/research/'], [PROFILE.linkedinHandle, PROFILE.linkedin], [PROFILE.githubHandle, PROFILE.github]]);
   y += 14;
   section('Professional summary');
   paragraph(CV.summary);
@@ -530,30 +528,30 @@ function generateOgPng(): void {
   // 3. Top Kicker Badge (#C8FF00)
   fillRect(88, 86, 706, 44, 10, 10, 10);
   fillRect(92, 90, 698, 36, 200, 255, 0);
-  drawTextBitmap('FOUNDING ENGINEER @ YAGNI.APP', 108, 98, 3, 10, 10, 10);
+  drawTextBitmap('AI ENGINEER / APPLIED AI RESEARCH', 108, 98, 3, 10, 10, 10);
 
   // 4. Giant Name Title
   drawTextBitmap('GLEB ROSEV', 88, 156, 11, 10, 10, 10);
 
   // 5. Subtitle bar (#0A0A0A with Cyan text)
   fillRect(88, 258, 996, 46, 10, 10, 10);
-  drawTextBitmap('PRODUCTION AI AGENTS / EVALS / VOICE AI / ARCHITECTURE', 102, 271, 3, 0, 229, 255);
+  drawTextBitmap('PRODUCTION AI / ORCHESTRATION / EVALUATION', 102, 271, 3, 0, 229, 255);
 
   // 6. Three Brutalist Metric Blocks
-  // Block 1: YAGNI
+  // Block 1: Published code review benchmark
   fillRect(94, 340, 304, 118, 10, 10, 10);
   fillRect(88, 334, 304, 118, 200, 255, 0);
   fillRect(88, 334, 304, 6, 10, 10, 10);
-  drawTextBitmap('YAGNI.APP', 108, 356, 4, 10, 10, 10);
-  drawTextBitmap('AGENT TEAMS & SANDBOX', 108, 404, 2, 10, 10, 10);
-  drawTextBitmap('PROPOSAL -> MERGED PR', 108, 424, 2, 10, 10, 10);
+  drawTextBitmap('8 MODELS', 108, 356, 4, 10, 10, 10);
+  drawTextBitmap('CODE REVIEW BENCHMARK', 108, 404, 2, 10, 10, 10);
+  drawTextBitmap('5 MERGED PRS', 108, 424, 2, 10, 10, 10);
 
   // Block 2: SULLY.AI
   fillRect(424, 340, 304, 118, 10, 10, 10);
   fillRect(418, 334, 304, 118, 0, 229, 255);
   fillRect(418, 334, 304, 6, 10, 10, 10);
-  drawTextBitmap('15S -> 0S', 438, 356, 4, 10, 10, 10);
-  drawTextBitmap('DEAD AIR AT PICKUP', 438, 404, 2, 10, 10, 10);
+  drawTextBitmap('15 SECONDS', 438, 356, 4, 10, 10, 10);
+  drawTextBitmap('OF SILENCE REMOVED', 438, 404, 2, 10, 10, 10);
   drawTextBitmap('SULLY.AI VOICE AI', 438, 424, 2, 10, 10, 10);
 
   // Block 3: TRACK RECORD
@@ -561,12 +559,12 @@ function generateOgPng(): void {
   fillRect(748, 334, 314, 118, 255, 214, 0);
   fillRect(748, 334, 314, 6, 10, 10, 10);
   drawTextBitmap('8+ YEARS', 768, 356, 4, 10, 10, 10);
-  drawTextBitmap('5-12 ENGINEERS LED', 768, 404, 2, 10, 10, 10);
+  drawTextBitmap('LED TEAMS OF 5-12', 768, 404, 2, 10, 10, 10);
   drawTextBitmap('DISTRIBUTED SYSTEMS', 768, 424, 2, 10, 10, 10);
 
   // 7. Bottom Contact & Telemetry Bar
   fillRect(88, 486, 980, 44, 13, 14, 18);
-  drawTextBitmap('GITHUB.COM/GRUMBASH   |   LINKEDIN.COM/IN/ROSSEV   |   /LLMS.TXT', 108, 501, 2, 200, 255, 0);
+  drawTextBitmap('ROSSEV.DEV/RESEARCH   |   LINKEDIN.COM/IN/ROSSEV   |   GITHUB.COM/GRUMBASH', 108, 501, 2, 200, 255, 0);
 
   writeFileSync(resolve(PUBLIC_DIR, 'og-card.png'), png());
   console.log('✓ Generated public/og-card.png (1200x630 raster PNG)');
@@ -621,6 +619,31 @@ function generatePostOgPngs(): void {
   console.log(`✓ Generated public/og/<slug>.png for ${BLOG_POSTS.length} posts`);
 }
 
+function generateResearchCards(): void {
+  const cards = [
+    { file: 'research', badge: 'APPLIED AI RESEARCH', lines: ['AGENT EVALUATION', 'COSTS & RELIABILITY'], footer: 'BENCHMARKS / EXPERIMENTS / FIELD NOTES' },
+    { file: 'engineering-organizations', badge: 'EXPLORATORY STUDY', lines: ['ENGINEERING', 'ORGANIZATIONS IN', 'THE AGENTIC ERA'], footer: 'RECRUITING ENGINEERING LEADERS FOR INTERVIEWS' }
+  ];
+  const dir = resolve(PUBLIC_DIR, 'og');
+  mkdirSync(dir, { recursive: true });
+  for (const card of cards) {
+    const { fillRect, drawTextBitmap, png } = pixelCanvas(1200, 630);
+    fillRect(0, 0, 1200, 630, 13, 14, 18);
+    fillRect(58, 58, 1096, 526, 200, 255, 0);
+    fillRect(44, 44, 1096, 526, 10, 10, 10);
+    fillRect(50, 50, 1084, 514, 244, 240, 234);
+    fillRect(94, 88, 6 * 4 * card.badge.length + 32, 54, 0, 229, 255);
+    drawTextBitmap(card.badge, 110, 101, 4, 10, 10, 10);
+    drawTextBitmap('GLEB ROSEV', 850, 101, 4, 10, 10, 10);
+    const size = card.lines.length === 3 ? 10 : 8;
+    card.lines.forEach((line, i) => drawTextBitmap(line, 94, 306 + (i - card.lines.length / 2) * 96, size, 10, 10, 10));
+    fillRect(94, 466, 988, 58, 10, 10, 10);
+    drawTextBitmap(card.footer, 114, 485, 3, 200, 255, 0);
+    writeFileSync(resolve(dir, card.file + '.png'), png());
+  }
+}
+
+generateResearchCards();
 generateLlmsTxt();
 generatePdfCv();
 generateOgPng();
