@@ -43,11 +43,29 @@ describe('identity', () => {
     expect(person.url).toBe('https://rossev.dev/');
     expect(person.image).toMatch(/^https:\/\/rossev\.dev\//);
     expect(person.knowsAbout?.length).toBeGreaterThan(3);
-    expect(person.alumniOf?.name).toBe('Belarusian State University');
+    expect(person.jobTitle).toBe('AI Engineer');
+    expect(person.worksFor).toBeUndefined();
   });
 
-  test('the page says once, in plain words, who he is and how else his name is spelled', () => {
-    expect(visibleEn()).toMatch(/Gleb Rosev \(also spelled Rossev\) is a Founding Engineer at YAGNI/);
+  test('the profile and llms.txt agree without repeating a third-person bio in the hero', () => {
+    const summary = byType('Person').description;
+    expect(summary).toContain('Gleb Rosev (also spelled Rossev) is an AI engineer');
+    expect(llms).toContain(summary);
+  });
+
+  test('past roles stay in the past on all public profile surfaces', () => {
+    const read = (path: string) => readFileSync('dist/' + path, 'utf8');
+    for (const page of ['index.html', 'hire/index.html', 'booked/index.html', 'c/index.html', 'research/index.html']) {
+      for (const prefix of ['', 'ru/']) {
+        expect(read(prefix + page)).not.toMatch(/worksFor|label-now|Nov 2026 — Present|ноя 2026 — сейчас|I work at YAGNI|Now: Founding Engineer|Сейчас: Founding Engineer/);
+      }
+    }
+    for (const f of ['gleb-rosev.vcf', 'site.webmanifest', 'linkedin-banner.svg', 'og-card.svg']) {
+      expect(read(f)).not.toContain('YAGNI');
+    }
+    expect(read('gleb-rosev.vcf')).toContain('TITLE:AI Engineer');
+    expect(llms).toContain('2026-12-11');
+    expect(llms).not.toMatch(/Current Role|all in on YAGNI/);
   });
 
   test('llms.txt opens with the same third-person sentence', () => {
@@ -63,10 +81,18 @@ describe('facts agree everywhere', () => {
     expect(visibleEn()).toMatch(/-80%\s*Feedback analysis time/i);
   });
 
-  test('Sully dates agree in both locales and the machine-readable profile', () => {
-    expect(visibleEn()).toContain('Nov 2025 — Sep 2026');
-    expect(llms).toContain('Sully.ai (Nov 2025 — Sep 2026)');
-    expect(readFileSync('dist/ru/index.html', 'utf8')).toContain('ноя 2025 — сен 2026');
+  test('the timeline, case studies, print CV and machine-readable profile share the confirmed dates', () => {
+    for (const [company, en, ru] of [
+      ['kingpin', 'Sep 2024 — Nov 2025', 'сен 2024 — ноя 2025'],
+      ['sully', 'Nov 2025 — Oct 2026', 'ноя 2025 — окт 2026'],
+      ['yagni', 'Nov 2026 — Dec 2026', 'ноя 2026 — дек 2026']
+    ]) {
+      expect(llms).toContain(en);
+      for (const route of ['', 'hire/', 'cases/' + company + '/']) {
+        expect(readFileSync('dist/' + route + 'index.html', 'utf8')).toContain(en);
+        expect(readFileSync('dist/ru/' + route + 'index.html', 'utf8')).toContain(ru);
+      }
+    }
   });
 
   test('the first-week PR count does not imply a measured share of agent work', () => {

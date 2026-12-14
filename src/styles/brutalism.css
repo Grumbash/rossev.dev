@@ -179,12 +179,6 @@ a {
   color: var(--ink-muted);
 }
 
-.label-now {
-  background: var(--orange);
-  color: #0A0A0A;
-  padding: 1px 6px;
-}
-
 .brutal-tag {
   display: inline-block;
   font-family: var(--font-mono);
@@ -351,19 +345,26 @@ a {
   max-width: 60ch;
 }
 
-.hero-summary {
-  font-size: 0.85rem;
-  line-height: 1.5;
-  margin-bottom: 18px;
-  max-width: 60ch;
-  color: var(--ink-muted);
-}
-
-.med-twist-box {
+.hero-study {
   border-left: 4px solid var(--orange);
   padding: 4px 14px;
-  font-size: 0.92rem;
-  color: var(--ink-muted);
+  font-size: 0.96rem;
+  margin: 6px 0 18px;
+}
+
+.stat-card .stat-lbl {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.stat-card:hover .stat-val {
+  color: #0A0A0A;
+  background: var(--lime);
+}
+
+.hero-card .hero-actions .brutal-btn {
+  padding: 10px 12px;
+  font-size: 0.78rem;
 }
 
 .hero-actions {
@@ -382,7 +383,7 @@ a {
   margin: 10px 0 16px;
 }
 
-/* Who the call is for and when I reply: plain text, not a control */
+/* Topics for the intro call */
 .hero-cta-note {
   font-family: var(--font-mono);
   font-size: 0.76rem;
@@ -406,7 +407,7 @@ a {
 
 .stat-val {
   font-family: var(--font-mono);
-  font-size: 1.35rem;
+  font-size: clamp(1rem, 1.45vw, 1.22rem);
   font-weight: 800;
   line-height: 1.1;
   display: block;

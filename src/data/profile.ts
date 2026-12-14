@@ -132,20 +132,22 @@ export const HOME_POST_COUNT = 6;
 export const latestPosts = (posts: BlogPost[], n = HOME_POST_COUNT) =>
   [...posts].sort((a, b) => b.published.localeCompare(a.published)).slice(0, n);
 
+export const STUDY_PATH = '/research/engineering-organizations-in-the-agentic-era/';
 export const PROFILE = {
+  title: 'AI Engineer',
+  yagniEnd: '2026-12-11',
   opportunities: {
-    en: 'My focus is YAGNI. I’m open to the occasional conversation about a Staff, Principal or Founding Engineer role in AI. Email me a little about your team and the problem you want to solve.',
-    ru: 'Сейчас я сосредоточен на YAGNI. Готов обсудить особенно интересные роли Staff, Principal или Founding Engineer в AI. Напишите пару слов о команде и задаче.'
+    en: 'I’m open to Staff AI Engineer, Principal Engineer, AI Engineering Lead and Founding Engineer roles. Tell me about the team, the system and the decisions I would own.',
+    ru: 'Рассматриваю роли Staff AI Engineer, Principal Engineer, AI Engineering Lead и Founding Engineer. Расскажите о команде, системе и решениях, за которые мне предстоит отвечать.'
   },
   education: { school: 'Belarusian State University', study: 'Coursework in medicine', period: '2015 — 2019' },
   name: {
     en: 'Gleb Rosev',
     ru: 'Глеб Росев'
   },
-  // Version A (max 12 words):
   tagline: {
-    en: 'FOUNDING ENGINEER @ YAGNI.APP // PRODUCTION AI AGENTS',
-    ru: 'FOUNDING ENGINEER В YAGNI.APP // НАДЁЖНЫЕ AI-АГЕНТЫ'
+    en: 'AI ENGINEER // PRODUCTION SYSTEMS & APPLIED RESEARCH',
+    ru: 'AI-ИНЖЕНЕР // ПРОДАКШЕН И ПРИКЛАДНЫЕ ИССЛЕДОВАНИЯ'
   },
   location: {
     en: 'Tbilisi, Georgia',
@@ -163,157 +165,86 @@ export const PROFILE = {
     { en: 'Russian · native', ru: 'Русский · родной' }
   ],
   timezone: 'UTC+4',
-  // One third-person sentence: who he is, both spellings. Same text opens /llms.txt.
   summaryThirdPerson: {
-    en: 'Gleb Rosev (also spelled Rossev) is a Founding Engineer at YAGNI (yagni.app) in Tbilisi, building production AI agent teams; previously Staff Harness Engineer at Sully.ai; 8+ years in engineering.',
-    ru: 'Глеб Росев (латиницей также Rossev) — Founding Engineer в YAGNI (yagni.app), Тбилиси: строит команды AI-агентов для продакшена; ранее — Staff Harness Engineer в Sully.ai; 8+ лет в разработке.'
+    en: 'Gleb Rosev (also spelled Rossev) is an AI engineer in Tbilisi who builds production voice and coding agents and studies how engineering teams use them.',
+    ru: 'Глеб Росев (Gleb Rosev, также Rossev) — AI-инженер из Тбилиси. Разрабатывает голосовых и кодинг-агентов и исследует, как с ними работают инженерные команды.'
   },
-  // Value line under the name: what I solve + proof. Every number must already be a fact on the page.
   valueLine: {
-    en: 'I build AI agent teams at YAGNI. At Sully.ai, I fixed a bug in clinic calls: the voice agent greeted people while the phone was still ringing, so they heard 15 seconds of silence when they picked up.',
-    ru: 'Я строю команды AI-агентов в YAGNI. В Sully.ai исправил сбой в звонках клиник: голосовой агент здоровался, пока шли гудки, а человек брал трубку и слышал 15 секунд тишины.'
+    en: 'I build voice and coding agents and trace failures across models, tools and infrastructure. At Sully.ai, I tracked 15 seconds of silence on clinic calls to a greeting that played before anyone picked up.',
+    ru: 'Разрабатываю голосовых и кодинг-агентов. Разбираюсь, где произошёл сбой — в модели, инструментах или инфраструктуре. В Sully.ai нашёл причину 15 секунд тишины в звонках клиник. Агент здоровался ещё до ответа.'
   },
-  // Short bio for the hero only (max 40 words EN). The long `bio` below feeds the CV PDF and llms.txt.
   bioShort: {
-    en: 'Now: Founding Engineer at YAGNI, building AI agent teams (PM, Builder, Reviewer) that take work from proposal to merged PR under human-approved plans. Before: healthcare voice AI at Sully.ai. 8+ years in engineering.',
-    ru: 'Сейчас: Founding Engineer в YAGNI — команды AI-агентов (PM, Builder, Reviewer), которые доводят задачу от предложения до смерженного PR по утверждённому человеком плану. До этого: голосовой AI для медицины в Sully.ai. 8+ лет в разработке.'
-  },
-  // Version B (50-70 words, first person, concrete, no hype):
-  bio: {
-    en: 'I build software systems where reliability matters, and I make AI agent teams dependable in production, not just impressive in a demo. Now: Founding Engineer at YAGNI (yagni.app), working with the founders on AI agent teams (PM, Builder, Reviewer) that take work from a proposal to a merged GitHub PR under human-approved plans. Before that: Staff Harness Engineer on healthcare voice AI at Sully.ai. 8+ years across full-stack, mobile, cloud and engineering management.',
-    ru: 'Я строю системы, где важна надёжность, и добиваюсь, чтобы команды AI-агентов работали в продакшене, а не только на демо. Сейчас: Founding Engineer в YAGNI (yagni.app), вместе с фаундерами строю команды агентов (PM, Builder, Reviewer), которые доводят задачу от предложения до смерженного PR в GitHub по утверждённому человеком плану. До этого: Staff Harness Engineer в Sully.ai, голосовой AI для медицины. 8+ лет: full-stack, мобильная разработка, облака и управление командами.'
-  },
-  medToAiStory: {
-    en: 'How I work: I build with AI agents every day — I plan, delegate to agents, review their output with a second "judge" agent, and keep the human decision where it matters.',
-    ru: 'Как я работаю: каждый день строю системы с помощью AI-агентов — планирую, делегирую задачи агентам, проверяю результат через агента-судью и оставляю ключевые решения за человеком.'
+    en: 'As Founding Engineer at YAGNI, I built evaluations for coding agents. At Sully.ai, I led engineering for a regional voice AI launch. I also study how teams review and ship agent-written code.',
+    ru: 'В YAGNI я был Founding Engineer и разрабатывал тесты для кодинг-агентов. В Sully.ai отвечал за инженерную часть запуска голосового AI на Ближнем Востоке. Сейчас изучаю, как команды проверяют и выпускают код агентов.'
   },
   heroStats: [
     {
-      value: { en: '8+ YRS', ru: '8+ лет' },
-      label: { en: 'Production Systems', ru: 'Опыта в продакшене' },
-      color: 'var(--lime)'
+      value: { en: '8+ yrs', ru: '8+ лет' },
+      label: { en: 'Production engineering', ru: 'В продакшене' },
+      href: '/#experience'
     },
     {
-      value: { en: '-80%', ru: '−80%' },
-      label: { en: 'Feedback Analysis Time (Kingpin)', ru: 'Время анализа фидбека (Kingpin)' },
-      color: 'var(--cyan)'
+      value: { en: '8 models', ru: '8 моделей' },
+      label: { en: 'Code review benchmark', ru: 'Бенчмарк код-ревью' },
+      href: '/writing/benchmarking-review-models-on-our-own-prs/'
     },
     {
-      value: { en: '15s → 0s', ru: '15 с → 0' },
-      label: { en: 'Dead Air at Pickup (Sully.ai)', ru: 'Тишина после ответа (Sully.ai)' },
-      color: 'var(--yellow)'
+      value: { en: '950 PRs', ru: '950 PR' },
+      label: { en: 'Agent cost analysis', ru: 'Стоимость работы агентов' },
+      href: '/writing/what-one-pr-costs-us/'
     },
     {
       value: { en: '5–12', ru: '5–12' },
-      label: { en: 'Engineers Led', ru: 'Инженеров в командах' },
-      color: 'var(--orange)'
+      label: { en: 'Team sizes I led', ru: 'Человек в моих командах' },
+      href: '/cases/kingpin/'
     }
   ]
 };
 
-// Ways to work together, rendered on /hire, in its JSON-LD (Person.makesOffer) and in /llms.txt.
-// No prices: the first step is a call. Every proof link is a page or file already on the site.
-export interface Offer {
-  // Anchor on /hire (/hire/#pilot); never change a published one.
-  id: string;
-  // Who provides it: YAGNI the company, or Gleb himself (talks). JSON-LD puts each on its provider.
-  by: 'yagni' | 'gleb';
-  name: { en: string; ru: string };
-  forWho: { en: string; ru: string };
-  youGet: { en: string[]; ru: string[] };
-  // href is locale-free (/cases/yagni/) or a full https URL; the page prefixes local ones for /ru/.
-  proof: { href: string; label: { en: string; ru: string } }[];
-}
-
-// An offer /hire no longer makes (Gleb went all in on YAGNI in November 2026). The page shows it as a
-// diff: the old name struck out, then where it went. Its id stays a live anchor, so old links land.
-export interface RetiredOffer {
-  id: string;
-  was: { en: string; ru: string };
-  now: { en: string; ru: string };
-  // The offer that took it over, if any (an id in OFFERS).
-  to?: string;
-}
-
-export const OFFERS: Offer[] = [
+// Links on /hire are conversation topics, not commercial offers.
+export const TOPICS = [
   {
-    id: 'pilot',
-    by: 'yagni',
-    name: { en: 'YAGNI pilot on your repo', ru: 'Пилот YAGNI на вашем репозитории' },
-    forWho: {
-      en: 'Your team has a backlog and wants to see AI agents take real tickets to merged pull requests, not a demo.',
-      ru: 'У команды есть бэклог, и вы хотите увидеть, как AI-агенты доводят настоящие тикеты до смерженного PR, а не демо.'
-    },
-    youGet: {
-      en: [
-        'Agents with roles (PM, builder, reviewer) work your tickets under a plan a person approves. I set it up with you.',
-        'Every step on record, every run in a sandbox: you see what an agent planned, ran and changed.',
-        'Numbers from your own tickets: what merged, what review caught, what a PR cost.'
-      ],
-      ru: [
-        'Агенты с ролями (PM, Builder, Reviewer) берут ваши тикеты по плану, который утверждает человек. Настраиваю вместе с вами.',
-        'Каждый шаг записан, каждый запуск в песочнице: видно, что агент спланировал, запустил и поменял.',
-        'Цифры по вашим тикетам: что смержили, что поймало ревью, сколько стоил PR.'
-      ]
+    id: 'roles',
+    name: { en: 'Engineering leadership', ru: 'Техническое лидерство' },
+    text: PROFILE.opportunities,
+    proof: [
+      { href: '/gleb-rosev-cv.pdf', label: { en: 'CV (PDF)', ru: 'Резюме (PDF)' } },
+      { href: '/cases/sully/', label: { en: 'Voice AI in production', ru: 'Голосовой AI в продакшене' } },
+      { href: '/cases/yagni/', label: { en: 'Orchestrating coding agents', ru: 'Оркестрация кодинг-агентов' } }
+    ]
+  },
+  {
+    id: 'research',
+    name: { en: 'Research collaboration', ru: 'Совместные исследования' },
+    text: {
+      en: 'I’m looking for engineering leaders to interview about how work moves from a ticket to production when agents write code. I’d also like to compare methods for evaluating agents and measuring cost per change.',
+      ru: 'Ищу руководителей инженерных команд для интервью о том, как задача доходит до продакшена, когда код пишут агенты. Ещё мне интересно сравнить способы проверки агентов и оценки затрат на одно изменение.'
     },
     proof: [
-      { href: '/cases/yagni/', label: { en: 'How agent teams work at YAGNI', ru: 'Как устроены команды агентов в YAGNI' } },
-      { href: '/writing/what-one-pr-costs-us/', label: { en: 'What one pull request costs us', ru: 'Сколько нам стоит один PR' } },
-      { href: '/writing/benchmarking-review-models-on-our-own-prs/', label: { en: 'Benchmarking review models on our own PRs', ru: 'Бенчмарк моделей-ревьюеров на наших PR' } },
-      { href: 'https://yagni.app', label: { en: 'yagni.app', ru: 'yagni.app' } }
+      { href: STUDY_PATH, label: { en: 'Join the interview study', ru: 'Принять участие в интервью' } },
+      { href: '/research/', label: { en: 'Research and experiments', ru: 'Исследования и эксперименты' } }
     ]
   },
   {
     id: 'talks',
-    by: 'gleb',
     name: { en: 'Talks and workshops', ru: 'Доклады и воркшопы' },
-    forWho: {
-      en: 'Meetups, conferences and internal team sessions on AI agents in production.',
-      ru: 'Митапы, конференции и внутренние сессии для команд про AI-агентов в продакшене.'
-    },
-    youGet: {
-      en: [
-        'Topics: verification as the new bottleneck, red test first with agents, real-time voice AI.',
-        'A hands-on workshop on your own repo, or a talk built on the receipts from this site.',
-        'In English or Russian.'
-      ],
-      ru: [
-        'Темы: проверка как новое узкое место, сначала красный тест при работе с агентами, голосовой AI в реальном времени.',
-        'Практический воркшоп на вашем репозитории или доклад на доказательствах с этого сайта.',
-        'На русском или английском.'
-      ]
+    text: {
+      en: 'I speak in English or Russian about evaluating code review agents, debugging voice systems and deciding when a human needs to step in. Tell me who will be in the room and what they’re trying to build.',
+      ru: 'Выступаю на русском и английском. Могу разобрать, как проверять агентов для ревью кода, отлаживать голосовые системы и определять, где нужен человек. Расскажите об аудитории и её задачах.'
     },
     proof: [
-      { href: '/#experience', label: { en: '150+ lectures at TeachMeSkills', ru: '150+ лекций в TeachMeSkills' } },
-      { href: '/how-its-built/', label: { en: 'Receipts for every PR of this site', ru: 'Доказательства по каждому PR этого сайта' } }
+      { href: '/how-its-built/', label: { en: 'How agents built this site', ru: 'Как агенты собрали этот сайт' } }
     ]
   }
 ];
 
-export const RETIRED_OFFERS: RetiredOffer[] = [
-  {
-    id: 'audit',
-    was: { en: 'AI agent reliability audit', ru: 'Аудит надёжности AI-агентов' },
-    now: { en: 'Now part of a YAGNI pilot', ru: 'Теперь часть пилота YAGNI' },
-    to: 'pilot'
-  },
-  {
-    id: 'advisory',
-    was: { en: 'Advisory for engineering leaders', ru: 'Advisory для техлидов и CTO' },
-    now: {
-      en: 'Not on its own any more: agent architecture questions go into a YAGNI pilot',
-      ru: 'Отдельно больше не беру: вопросы по архитектуре агентов — в пилоте YAGNI'
-    },
-    to: 'pilot'
-  }
-];
-
-const sullyPeriod = { en: 'Nov 2025 — Sep 2026', ru: 'ноя 2025 — сен 2026' };
-const yagniPeriod = { en: 'Nov 2026 — Present', ru: 'ноя 2026 — сейчас' };
+const kingpinPeriod = { en: 'Sep 2024 — Nov 2025', ru: 'сен 2024 — ноя 2025' };
+const sullyPeriod = { en: 'Nov 2025 — Oct 2026', ru: 'ноя 2025 — окт 2026' };
+const yagniPeriod = { en: 'Nov 2026 — Dec 2026', ru: 'ноя 2026 — дек 2026' };
 
 export const CV = {
-  headline: 'Staff AI Engineer / Founding Engineer',
-  summary: 'I build distributed systems for production AI applications in TypeScript and Node.js. At YAGNI I work on orchestration, evaluation and reliability for agents that plan, implement and review code changes. At Sully.ai I led the engineering work behind a regional voice AI launch for healthcare. I have 8+ years in software engineering and have led teams of up to 12.',
+  headline: 'Staff AI Engineer | Production Systems & Agent Evaluation',
+  summary: 'I build distributed systems for voice and coding agents. At YAGNI, I built evaluation suites and traced failures across models, tools and orchestration. At Sully.ai, I led engineering for a regional voice AI launch in healthcare. I have 8+ years in software engineering and have led teams of up to 12.',
   skills: [
     'AI systems — LLM evaluation, multi-agent orchestration, tool calling, MCP, retrieval-augmented generation (RAG), LiveKit, Twilio, speech recognition and synthesis',
     'Software — TypeScript, Node.js, NestJS, PostgreSQL, Redis, React, Next.js, React Native',
@@ -363,7 +294,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         challenge: 'Making AI agent teams dependable in real customer codebases—where every action must be auditable, tenant data strictly isolated, external workspace syncs self-healing, and regressions caught before customers notice.',
         solution: 'Built tenant isolation and code-review agent routing, made external workspace backfills self-healing, streamlined single-command worktree/CI builds, and built realistic evaluation benchmarks with an early-warning risk radar.',
         outcomes: [
-          'Tenant isolation: tenant-scoped query guards and sandboxed code execution.',
+          'Scoped database queries by tenant and ran agent code in a sandbox.',
           'Improved code-review agent reliability and evaluation benchmarks: fixed ticket-key collisions across external trackers and built realistic task suites to measure agent changes.',
           'Made connector backfills self-healing (stuck-cursor recovery, progress tracking, hard caps) and built an early-warning risk radar for stalled customer runs.',
           'Developed an experimental self-improving loop where agents inspect failed runs and propose fixes, and streamlined the monorepo build chain to a single command for worktrees and CI.'
@@ -378,7 +309,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         challenge: 'Сделать команды AI-агентов надёжными в реальных кодовых базах клиентов: каждый шаг можно проверить, данные тенантов строго изолированы, синхронизация внешних воркспейсов восстанавливается сама, а регрессии ловятся раньше, чем их заметит клиент.',
         solution: 'Сделал изоляцию тенантов и маршрутизацию агента код-ревью, научил бэкфиллы внешних воркспейсов восстанавливаться самим, свёл сборку worktree и CI к одной команде и построил бенчмарки на реальных задачах с радаром рисков.',
         outcomes: [
-          'Изоляция тенантов: гарды запросов по тенанту и песочница для запуска кода.',
+          'Ограничил запросы к базе данных рамками одного тенанта и изолировал запуск кода агентов в песочнице.',
           'Сделал агента код-ревью надёжнее: убрал коллизии ключей тикетов между YAGNI и внешними трекерами. Собрал бенчмарки на реальных задачах, чтобы мерить изменения агентов.',
           'Бэкфиллы коннекторов восстанавливаются сами (зависшие курсоры, трекинг прогресса, жёсткие лимиты); построил радар рисков, который замечает зависшие прогоны клиентов.',
           'Собрал экспериментальный цикл самоулучшения: агенты разбирают упавшие прогоны и предлагают фиксы. Сборку монорепо для worktree и CI свёл к одной команде.'
@@ -446,7 +377,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'kingpin',
     company: 'Kingpin',
-    period: { en: '2024 — 2025', ru: '2024 — 2025' },
+    period: kingpinPeriod,
     location: { en: 'Dubai, UAE', ru: 'Дубай, ОАЭ' },
     color: 'var(--yellow)',
     badge: { en: 'MULTI-TENANT B2B SAAS', ru: 'B2B SAAS И AI' },
@@ -577,24 +508,24 @@ export const EXPERIENCE: ExperienceItem[] = [
     stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'Claude / OpenAI', 'GitHub', 'Agent Evals', 'Sandboxed Runners'],
     highlights: {
       en: [
-        'Tenant isolation: tenant-scoped query guards and sandboxed code execution.',
-        'Connector backfills made self-healing: stuck-cursor recovery, progress tracking and hard caps for long syncs of large workspaces.',
+        'Scoped database queries by tenant and ran agent code in a sandbox.',
+        'Added progress tracking, limits and automatic recovery when large workspace imports stalled.',
         'Code-review agent reliability: fixed ticket-key collisions between YAGNI and external trackers that sent the reviewer to the wrong issue.',
-        'Agent benchmarks: realistic engineering task suites that show whether a prompt, model or harness change makes agents better or worse.',
-        'Risk radar: flags stalled customer runs before the customer reports them.',
-        'Self-improving loop (experimental): a meta-agent reads failed runs, isolates the cause and drafts a fix for the team to review.',
+        'Built evaluation suites for changes to models, prompts and orchestration. Compared eight review models on five merged PRs.',
+        'Built monitoring to flag stalled agent runs.',
+        'Prototyped an agent that inspected failed runs and drafted fixes for human review.',
         'Monorepo build chain reduced to one command for fresh checkouts, worktrees and CI.',
-        'Technical point of contact for pilot customers: demos, debugging live runs, turning feedback into engineering work.'
+        'Ran demos for pilot customers, debugged live runs and turned feedback into engineering tasks.'
       ],
       ru: [
-        'Изоляция тенантов: гарды запросов по тенанту и песочница для запуска кода.',
-        'Самовосстанавливающиеся бэкфиллы коннекторов: восстановление зависших курсоров, трекинг прогресса и жёсткие лимиты для долгих синков больших воркспейсов.',
+        'Ограничил запросы к базе данных рамками одного тенанта и изолировал запуск кода агентов в песочнице.',
+        'Добавил отслеживание прогресса и лимиты для крупных импортов. Настроил автоматическое восстановление при зависании.',
         'Надёжность агента код-ревью: устранил коллизии ключей тикетов между YAGNI и внешними трекерами, из-за которых ревьюер шёл не в ту задачу.',
-        'Бенчмарки агентов: реалистичные инженерные задачи, которые показывают, стал ли агент лучше или хуже после смены промпта, модели или харнесса.',
-        'Радар рисков: замечает зависшие прогоны клиентов раньше, чем клиент о них сообщит.',
+        'Собрал тесты для проверки изменений в моделях, промптах и оркестрации. Сравнил восемь моделей на ревью пяти смерженных PR.',
+        'Настроил мониторинг зависших прогонов агентов.',
         'Цикл самоулучшения (эксперимент): мета-агент разбирает упавшие прогоны, находит причину и готовит фикс на ревью команде.',
         'Сборка монорепо одной командой — для чистого checkout, worktree и CI.',
-        'Технический контакт для пилотных клиентов: демо, отладка живых прогонов, фидбек клиентов превращаю в инженерные задачи.'
+        'Вёл демо для пилотных клиентов, отлаживал прогоны и превращал обратную связь в инженерные задачи.'
       ]
     }
   },
@@ -647,7 +578,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
     role: { en: 'Engineering Manager / Senior Full-Stack', ru: 'Engineering Manager / Senior Full-Stack' },
     company: 'Kingpin',
-    period: { en: 'Sep 2024 — Sep 2025', ru: 'сен 2024 — сен 2025' },
+    period: kingpinPeriod,
     location: { en: 'Dubai, UAE', ru: 'Дубай, ОАЭ' },
     domain: {
       en: 'AI-powered multi-tenant B2B SaaS platform for wholesale.',

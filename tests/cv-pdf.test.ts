@@ -91,6 +91,8 @@ describe('CV PDF layout', () => {
   });
 
   test('includes profile titles, employers, periods and the CV selection', () => {
+    expect(fullText).not.toMatch(/Present|I work at YAGNI|At YAGNI I work/);
+    expect(fullText).toContain('Nov 2026 – Dec 2026');
     const all = words(fullText);
     for (const exp of EXPERIENCE) {
       for (const s of [exp.role.en, exp.company, exp.period.en, ...exp.cvHighlights]) expect(all).toContain(words(s));
@@ -103,7 +105,7 @@ describe('CV PDF layout', () => {
   test('links the contact details and published articles with PDF annotations', () => {
     const raw = readFileSync('public/gleb-rosev-cv.pdf', 'latin1');
     const urls = [...raw.matchAll(/\/Subtype \/Link .*?\/URI \(([^)]+)\)/g)].map(m => m[1]);
-    for (const url of ['https://rossev.dev', PROFILE.linkedin, PROFILE.github, 'mailto:' + PROFILE.email]) expect(urls).toContain(url);
+    for (const url of ['https://rossev.dev', 'https://rossev.dev/research/', PROFILE.linkedin, PROFILE.github, 'mailto:' + PROFILE.email]) expect(urls).toContain(url);
     for (const item of CV.publications) {
       const post = BLOG_POSTS.find(p => p.slug === item.slug)!;
       expect(urls).toContain('https://rossev.dev' + postPath(post));

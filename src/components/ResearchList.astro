@@ -1,0 +1,32 @@
+---
+import { localePath, type Locale } from '../i18n';
+import type { ResearchItem } from '../data/research';
+
+const { items, lang } = Astro.props as { items: ResearchItem[]; lang: Locale };
+---
+<ul class="records">
+  {items.map((item) => (
+    <li>
+      <div class="record-meta">
+        <span>{item.kind[lang]}</span>
+        <time datetime={item.date}>{item.date}</time>
+      </div>
+      <div>
+        <a class="text-link" href={localePath(lang, item.href)}>{item.title[lang]} →</a>
+        <p>{item.note[lang]}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+<style>
+  .records { list-style: none; }
+  li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 14px; padding: 20px 0; border-top: 1px solid var(--border); }
+  .record-meta { font: 700 .8rem/1.6 var(--font-mono); text-transform: uppercase; }
+  time { display: block; color: var(--ink-muted); font-weight: 400; }
+  a { font-size: 1.14rem; font-weight: 700; line-height: 1.4; }
+  p { margin-top: 8px; max-width: 67ch; color: var(--ink-muted); }
+  @media (max-width: 660px) {
+    li { grid-template-columns: 1fr; gap: 5px; }
+    .record-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+  }
+</style>

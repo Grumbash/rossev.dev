@@ -402,7 +402,9 @@ describe('inline reader', () => {
 describe('grid cards are crawlable links that still open the inline reader', () => {
   for (const [name, html] of [['home', () => home], ['posts-all partial', () => grid]] as const) {
     test(name, () => {
-      const tags = controls(html());
+      // Hero links go straight to full posts. Only grid cards launch the inline reader.
+      const gridHtml = html();
+      const tags = controls(gridHtml.slice(gridHtml.indexOf('class="posts-grid"')));
       for (const p of latest) {
         const card = tags.find((t) => t.tag === 'a' && t.attrs.href === pagePath(p.slug));
         expect(card, `<a href="${pagePath(p.slug)}">`).toBeDefined();
