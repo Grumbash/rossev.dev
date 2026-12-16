@@ -25,8 +25,8 @@ const fileOf = (path: string) => `dist${path.replace(/[?#].*$/, '')}index.html`;
 const PERSON_ID = 'https://rossev.dev/#person';
 
 describe('/hire page', () => {
-  test('roles, research and speaking all have evidence and localized contact topics', () => {
-    expect(TOPICS.map(t => t.id)).toEqual(['roles', 'research', 'talks']);
+  test('roles, advisory, research and speaking all have evidence and localized contact topics', () => {
+    expect(TOPICS.map(t => t.id)).toEqual(['roles', 'advisory', 'research', 'talks']);
     for (const l of ['en', 'ru'] as const) {
       expect(html[l]).toContain(`<html lang="${l}"`);
       expect(html[l]).toContain(PROFILE.opportunities[l]);

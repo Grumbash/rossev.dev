@@ -85,12 +85,17 @@ function expectReaderFooter(html: string, i: number) {
   expect(copy, 'copy-link button carrying the post page url').toBeDefined();
 
   const cal = tags.filter((t) => t.attrs.href?.includes('cal.com'));
-  expect(cal.length).toBe(1);
-  const u = new URL(cal[0].attrs.href);
-  expect(u.searchParams.get('utm_content')).toBe('reader');
-  expect(u.searchParams.get('utm_source')).toBe('rossev.dev');
-  expect(cal[0].attrs['data-track']).toBe('cta_book');
-  expect(cal[0].attrs['data-track-placement']).toBe('reader');
+  if (['what-one-pr-costs-us', 'benchmarking-review-models-on-our-own-prs'].includes(post.slug)) {
+    expect(cal).toHaveLength(0);
+    expect(tags.some(t => t.attrs.href === '/advisory/')).toBe(true);
+  } else {
+    expect(cal.length).toBe(1);
+    const u = new URL(cal[0].attrs.href);
+    expect(u.searchParams.get('utm_content')).toBe('reader');
+    expect(u.searchParams.get('utm_source')).toBe('rossev.dev');
+    expect(cal[0].attrs['data-track']).toBe('cta_book');
+    expect(cal[0].attrs['data-track-placement']).toBe('reader');
+  }
 
   const follow = tags.find((t) => t.attrs.href === PROFILE.linkedin);
   expect(follow?.attrs['data-track']).toBe('linkedin_click');
