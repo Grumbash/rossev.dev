@@ -5,7 +5,7 @@ Gleb Rosev (also spelled Rossev) is an AI engineer in Tbilisi who builds product
 - **Most recent role**: Founding Engineer, AI Agents at YAGNI (yagni.app) (Nov 2026 — Dec 2026). Ended 2026-12-11.
 - **Location**: Tbilisi, Georgia
 - **Experience**: 8+ years building production software systems, leading teams of 5–12 engineers
-- **Email**: rossevgleb@gmail.com
+- **Email**: gleb@rossev.dev
 - **GitHub**: https://github.com/Grumbash
 - **LinkedIn**: https://www.linkedin.com/in/rossev
 - **CV (PDF)**: https://rossev.dev/gleb-rosev-cv.pdf
