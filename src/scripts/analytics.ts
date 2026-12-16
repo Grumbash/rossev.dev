@@ -8,9 +8,9 @@ export const EVENTS = {
   // cal.com link clicked. placement: nav|hero|footer|reader|build-story|hire; lang: page language at click time
   // (`case`, the QR card at /c, loads no site JS: its bookings are attributed by utm_content alone)
   cta_book: ['placement', 'lang'],
-  // "copy email" button. placement: hero|footer
+  // "copy email" button. placement: hero|footer|advisory
   email_copy: ['placement'],
-  // mailto: link. placement: hero|footer|hire
+  // mailto: link. placement: hero|footer|hire|advisory-call|advisory-diagnostics
   email_click: ['placement'],
   // CV link clicks: open the PDF from the hero or download it from the footer.
   cv_open: ['placement'],

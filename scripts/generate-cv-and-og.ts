@@ -53,7 +53,8 @@ function generateLlmsTxt(): void {
     '',
     '## Work with me (https://rossev.dev/hire/)',
     ...TOPICS.map(topic => `- [${topic.name.en}](https://rossev.dev/hire/#${topic.id}) — ${topic.text.en}`),
-    `- Book a conversation: ${PROFILE.calendar}`,
+    '- Paid sessions and pricing: https://rossev.dev/advisory/',
+    `- Book an introductory conversation: ${PROFILE.calendar}`,
     '',
     '## Career Experience',
     ''
@@ -619,8 +620,9 @@ function generatePostOgPngs(): void {
   console.log(`✓ Generated public/og/<slug>.png for ${BLOG_POSTS.length} posts`);
 }
 
-function generateResearchCards(): void {
+function generateSectionCards(): void {
   const cards = [
+    { file: 'advisory', badge: 'TECHNICAL ADVISORY', lines: ['PRODUCTION VOICE AI', 'CODING AGENTS'], footer: 'EXPERT CALLS / TECHNICAL DIAGNOSTICS' },
     { file: 'research', badge: 'APPLIED AI RESEARCH', lines: ['AGENT EVALUATION', 'COSTS & RELIABILITY'], footer: 'BENCHMARKS / EXPERIMENTS / FIELD NOTES' },
     { file: 'engineering-organizations', badge: 'EXPLORATORY STUDY', lines: ['ENGINEERING', 'ORGANIZATIONS IN', 'THE AGENTIC ERA'], footer: 'RECRUITING ENGINEERING LEADERS FOR INTERVIEWS' }
   ];
@@ -643,7 +645,7 @@ function generateResearchCards(): void {
   }
 }
 
-generateResearchCards();
+generateSectionCards();
 generateLlmsTxt();
 generatePdfCv();
 generateOgPng();

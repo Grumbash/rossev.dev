@@ -116,7 +116,8 @@ To track a new control, declare the event and its props (max 2) in `EVENTS` in `
 | Event | Props | Fires on |
 | --- | --- | --- |
 | `cta_book` | `placement` (nav, hero, footer, reader, build-story), `lang` | cal.com link |
-| `email_copy` / `email_click` | `placement` (hero, footer) | copy-email button / mailto link |
+| `email_copy` | `placement` (hero, footer, advisory) | copy-email button |
+| `email_click` | `placement` (hero, footer, hire, advisory-call, advisory-diagnostics) | mailto link |
 | `cv_open` | `placement` (hero) | Click to open the CV PDF in a new tab |
 | `cv_download` | `placement` (footer) | Click to download the CV PDF |
 | `linkedin_click` | `placement` (hero, writing, footer) | LinkedIn profile link |

@@ -21,10 +21,11 @@ export const en = {
       'Every merged PR of rossev.dev with its receipts: the test committed red first (all but the first PR), what was caught before merge, what Gleb decided, and links to the commits.',
     buildHeadline: 'How this site was built',
     hireTitle: 'Work with Gleb Rosev — Engineering and research',
-    hireDescription: 'Contact Gleb Rosev about engineering leadership, applied AI research, technical talks and workshops.',
+    hireDescription: 'Contact Gleb Rosev about engineering roles, technical advisory, applied AI research and workshops.',
     caseDescription: (company: string, period: string, summary: string) => `Architecture breakdown, ${company} (${period}): ${summary}`
   },
   nav: {
+    advisory: 'Advisory',
     research: 'Research',
     sections: 'Sections',
     experience: 'Experience',
@@ -63,12 +64,13 @@ export const en = {
     copiedDefault: 'COPIED TO CLIPBOARD'
   },
   hero: {
+    advisory: 'Paid technical consultations',
     firstName: 'GLEB',
     lastName: 'ROSEV',
     bookIntro: '30-MIN INTRO CALL ↗',
     viewCv: 'VIEW CV ↗',
     viewCvLabel: 'View CV (PDF, opens in a new tab)',
-    ctaNote: 'Let’s compare how your team evaluates agents or discuss a system you’re building.',
+    ctaNote: 'On a free intro call, we can discuss a role or how your team evaluates agents.',
     study: 'Where does work queue up when agents write the code?',
     join: 'Join the interview study →',
     copy: 'copy',
@@ -358,6 +360,8 @@ export const en = {
     engineers: 'ENGINEERS'
   },
   reader: {
+    costReview: 'Estimate the cost of a merged PR with me',
+    reviewBenchmark: 'Review your agent’s findings with me',
     historical: 'I wrote this while working at YAGNI. My role there ended on December 11, 2026.',
     header: '// ENGINEERING NOTE BRIEF //',
     close: 'CLOSE ×',
@@ -384,13 +388,52 @@ export const en = {
     yagni: 'How I built agent workflows at YAGNI →',
     reply: 'Reply to the invite with what your team is working on — I’ll come prepared.'
   },
+  advisory: {
+    title: 'Technical advisory',
+    description: 'Work with Gleb Rosev on a production voice issue or a coding agent workflow. Compare a live consultation with a written diagnostic review.',
+    intro: 'I help teams find out why a voice agent goes silent, why a review bot adds work, or where the cost of a pull request comes from.',
+    sample: 'Sully.ai / Voice AI',
+    metric: 'Silence after pickup',
+    finding: 'The agent played its greeting while the phone was still ringing.',
+    sampleLink: 'See how I traced it',
+    formats: 'Ways to work together',
+    call: {
+      title: 'Expert Call',
+      label: '60 minutes · Live',
+      scope: 'Bring one issue and share your screen. We’ll walk through a trace, a PR or an architecture decision together.',
+      result: 'We’ll agree on what to test next and how to tell if it worked.',
+      action: 'Request a call by email',
+      body: 'Hi Gleb,\r\n\r\nWhat we expected: \r\nWhat happened instead: \r\nWhat we tried: \r\nMy time zone and availability: '
+    },
+    diagnostics: {
+      title: 'Technical Diagnostics',
+      label: 'Analysis + 60-minute call',
+      scope: 'I review up to three redacted call traces or one coding workflow, then walk your team through the findings. One issue, up to six hours of my time in total.',
+      result: 'Within 48 hours of our call, you get a written report with evidence, likely causes in order of priority and a test to verify the fix.',
+      action: 'Request diagnostics by email',
+      body: 'Hi Gleb,\r\n\r\nThe issue we want to investigate: \r\nHow often it happens: \r\nImpact on customers or reviewers: \r\nTypes of redacted evidence available: '
+    },
+    process: 'A short description is enough. I’ll confirm the scope and timing by email. Your team implements the changes.',
+    privacy: 'Keep customer data, recordings and credentials out of the first email.',
+    examples: 'Problems I work on',
+    voice: 'Production voice AI',
+    voiceDetail: 'For delays, cut-off greetings or interruptions, I compare the call events with what the caller actually heard. That helps isolate a timing issue before you change models or providers.',
+    coding: 'Coding agents',
+    codingDetail: 'For slow reviews or rising model bills, I follow a change from ticket to merge and separate model spend, retries and time spent checking the agent’s suggestions.',
+    voiceProof: 'Voice AI at Sully',
+    codingProof: 'Agent workflows at YAGNI',
+    benchmark: '8 review models on 5 PRs',
+    cost: 'Cost analysis of 950 PRs',
+    voiceLink: 'Get help tracing a voice agent failure',
+    codingLink: 'Get a review of your coding workflow'
+  },
   hire: {
     home: '← Home',
     kicker: 'Work with me',
     title: 'Engineering and research',
     lead: 'I work on production AI systems and study what changes when teams delegate part of their work to agents.',
     cta: 'BOOK A 30-MIN CALL ↗',
-    ctaLead: 'Send me a little context or book a conversation.',
+    ctaLead: 'For hiring, research or speaking, book a free introduction or send me a note.',
     qrCaption: 'On a laptop? Scan with your phone to save my contact or book from there.',
     qrLabel: 'QR code: rossev.dev/c, my contact card'
   },

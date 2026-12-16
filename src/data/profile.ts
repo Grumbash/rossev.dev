@@ -201,7 +201,7 @@ export const PROFILE = {
   ]
 };
 
-// Links on /hire are conversation topics, not commercial offers.
+// /hire introduces each topic. Paid formats and prices live on /advisory.
 export const TOPICS = [
   {
     id: 'roles',
@@ -211,6 +211,17 @@ export const TOPICS = [
       { href: '/gleb-rosev-cv.pdf', label: { en: 'CV (PDF)', ru: 'Резюме (PDF)' } },
       { href: '/cases/sully/', label: { en: 'Voice AI in production', ru: 'Голосовой AI в продакшене' } },
       { href: '/cases/yagni/', label: { en: 'Orchestrating coding agents', ru: 'Оркестрация кодинг-агентов' } }
+    ]
+  },
+  {
+    id: 'advisory',
+    name: { en: 'Technical advisory', ru: 'Технические консультации' },
+    text: {
+      en: 'I help teams trace failures in production voice calls and measure the time and cost of reviewing agent-written code.',
+      ru: 'Помогаю командам разобраться в сбоях голосовых агентов и оценить, сколько времени и денег уходит на проверку кода от агентов.'
+    },
+    proof: [
+      { href: '/advisory/', label: { en: 'Formats and pricing', ru: 'Форматы и цены' } }
     ]
   },
   {

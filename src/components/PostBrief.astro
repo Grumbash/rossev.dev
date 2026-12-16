@@ -19,6 +19,9 @@ interface Props {
 const { post, lang, inline = false } = Astro.props;
 const d = t(lang).reader;
 const dd = t(lang).depth;
+const advisoryLink = post.slug === 'what-one-pr-costs-us'
+  ? d.costReview
+  : post.slug === 'benchmarking-review-models-on-our-own-prs' ? d.reviewBenchmark : null;
 const next = BLOG_POSTS[(BLOG_POSTS.indexOf(post) + 1) % BLOG_POSTS.length];
 const pageUrl = new URL(localePath(lang, postPath(post)), SITE).toString();
 const linkedin = linkedinLabel(post);
@@ -120,14 +123,18 @@ const nextInline = inline
     </a>
   </div>
 
-  <a
-    class="text-link"
-    href={calUrl('reader', lang)}
-    target="_blank"
-    rel="noopener noreferrer"
-    data-track="cta_book"
-    data-track-placement="reader"
-  >
-    {d.cta}
-  </a>
+  {advisoryLink ? (
+    <a class="text-link" href={localePath(lang, '/advisory/')}>{advisoryLink} →</a>
+  ) : (
+    <a
+      class="text-link"
+      href={calUrl('reader', lang)}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-track="cta_book"
+      data-track-placement="reader"
+    >
+      {d.cta}
+    </a>
+  )}
 </div>

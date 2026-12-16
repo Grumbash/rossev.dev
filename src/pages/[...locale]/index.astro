@@ -144,7 +144,8 @@ const jsonLd = {
             </div>
 
             <p class="hero-cta-note">
-              {d.hero.ctaNote}
+              {d.hero.ctaNote}{' '}
+              <a class="text-link" href={localePath(lang, '/advisory/')}>{d.hero.advisory} →</a>
             </p>
 
             <p class="hero-bio">

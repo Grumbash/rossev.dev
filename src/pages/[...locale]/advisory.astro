@@ -1,0 +1,187 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CASE_STUDIES, PROFILE } from '../../data/profile';
+import { localeOf, localePath, localeStaticPaths, SITE, t } from '../../i18n';
+
+export const getStaticPaths = localeStaticPaths;
+const lang = localeOf(Astro.params.locale);
+const d = t(lang).advisory;
+const local = (path: string) => localePath(lang, path);
+const url = new URL(local('/advisory/'), SITE).href;
+const title = d.title + ' — ' + PROFILE.name[lang];
+const silence = CASE_STUDIES.find(study => study.id === 'sully')!.metrics[0].value[lang];
+const offers = [
+  { key: 'call', price: 300, copy: d.call },
+  { key: 'diagnostics', price: 1200, copy: d.diagnostics }
+];
+const dollars = (price: number) => '$' + price.toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US');
+const request = (subject: string, body: string) =>
+  'mailto:' + PROFILE.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: d.title,
+  url,
+  description: d.description,
+  provider: { '@type': 'Person', '@id': SITE + '/#person', name: PROFILE.name[lang] },
+  offers: offers.map(({ key, price, copy }) => ({
+    '@type': 'Offer',
+    name: copy.title,
+    description: copy.scope + ' ' + copy.result,
+    price, priceCurrency: 'USD', url: url + '#' + key
+  }))
+};
+---
+
+<Base title={title} description={d.description} ogImage="/og/advisory.png" jsonLd={jsonLd} cta={false}>
+  <div class="container advisory">
+    <header class="intro">
+      <div>
+        <span class="section-kicker">{PROFILE.name[lang]} / {t(lang).nav.advisory}</span>
+        <h1 class="section-title">{d.title}</h1>
+        <p>{d.intro}</p>
+      </div>
+      <aside class="brutal-box sample">
+        <span class="label">{d.sample}</span>
+        <div class="metric"><strong>{silence}</strong> {d.metric}</div>
+        <p>{d.finding}</p>
+        <a class="text-link" href={local('/cases/sully/')}>{d.sampleLink} →</a>
+      </aside>
+    </header>
+
+    <section aria-label={d.formats}>
+      <div class="offers">
+        {offers.map(({ key, price, copy }) => (
+          <article class="brutal-box offer" id={key}>
+            <span class="label">{copy.label}</span>
+            <div class="heading">
+              <h2>{copy.title}</h2>
+              <strong>{dollars(price)}</strong>
+            </div>
+            <p>{copy.scope}</p>
+            <p>{copy.result}</p>
+            <a class:list={['brutal-btn', { 'brutal-btn-lime': key === 'call' }]}
+              href={request(copy.title + ' · ' + dollars(price), copy.body)}
+              data-track="email_click" data-track-placement={'advisory-' + key}>
+              {copy.action} ↗
+            </a>
+          </article>
+        ))}
+      </div>
+      <div class="terms">
+        <div>
+          <p>{d.process}</p>
+          <p>{d.privacy}</p>
+        </div>
+        <button type="button" class="brutal-btn brutal-btn-sm" data-action="copy" data-copy={PROFILE.email}
+          data-track="email_copy" data-track-placement="advisory" aria-label={t(lang).footer.copyEmail + ' ' + PROFILE.email}>
+          {PROFILE.email} <span aria-hidden="true">⧉</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="examples">
+      <h2 class="section-title">{d.examples}</h2>
+      <div class="example">
+        <h3>{d.voice}</h3>
+        <div>
+          <p>{d.voiceDetail}</p>
+          <a class="text-link" href={local('/cases/sully/')}>{d.voiceProof} →</a>
+        </div>
+      </div>
+      <div class="example">
+        <h3>{d.coding}</h3>
+        <div>
+          <p>{d.codingDetail}</p>
+          <div class="references">
+            <a class="text-link" href={local('/cases/yagni/')}>{d.codingProof} →</a>
+            <a class="text-link" href={local('/writing/benchmarking-review-models-on-our-own-prs/')}>{d.benchmark} →</a>
+            <a class="text-link" href={local('/writing/what-one-pr-costs-us/')}>{d.cost} →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .advisory {
+    max-width: 1140px;
+    padding-block: clamp(24px, 4vw, 56px);
+    overflow-wrap: anywhere;
+  }
+  .intro, .offers, .example {
+    display: grid;
+    gap: 24px;
+  }
+  .intro {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    margin-bottom: 36px;
+  }
+  h1.section-title {
+    font-size: clamp(2rem, 5.3vw, 4.2rem);
+    line-height: 1;
+    max-width: 12ch;
+    margin-bottom: 18px;
+    letter-spacing: -0.045em;
+  }
+  .intro > div p { font-size: 1.12rem; max-width: 52ch; }
+  .sample { padding: 20px 24px; border-left: 8px solid var(--cyan); }
+  .sample p, .example p { margin-bottom: 10px; }
+  .metric, .heading, .references, .terms {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+  .metric {
+    margin: 10px 0;
+    font: 700 .85rem var(--font-mono);
+  }
+  .metric strong {
+    color: #0a0a0a;
+    background: var(--cyan);
+    font-size: 1.4rem;
+    padding: 2px 8px;
+  }
+  .offers { grid-template-columns: 1fr 1fr; }
+  .offer {
+    padding: clamp(18px, 2.4vw, 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scroll-margin-top: 120px;
+  }
+  .heading {
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--border);
+  }
+  .heading h2, h3 { font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.1; }
+  .heading strong { font: 800 1.65rem var(--font-mono); letter-spacing: -.05em; }
+  .offer p:last-of-type { padding-bottom: 10px; }
+  .brutal-btn { align-self: flex-start; max-width: 100%; }
+  .offer a { margin-top: auto; }
+  .terms {
+    justify-content: space-between;
+    margin: 22px 0 54px;
+    color: var(--ink-muted);
+    font-size: .92rem;
+  }
+  .terms button { text-transform: none; font-size: .85rem; align-self: center; }
+  .examples h2 { margin-bottom: 20px; font-size: 1.65rem; }
+  .example {
+    grid-template-columns: 1fr 2fr;
+    padding: 22px 0;
+    border-top: 2px solid var(--border);
+  }
+  @media (max-width: 800px) {
+    .intro, .offers, .example { grid-template-columns: 1fr; gap: 16px; }
+    .intro { margin-bottom: 16px; }
+    .intro > div p { font-size: 1rem; }
+    .sample { padding: 12px 16px; }
+    .terms { gap: 16px; margin-bottom: 36px; }
+    .heading strong { font-size: 1.35rem; }
+  }
+</style>
