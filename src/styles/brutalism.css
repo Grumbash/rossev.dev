@@ -383,13 +383,12 @@ a {
   margin: 10px 0 16px;
 }
 
-/* Topics for the intro call */
+/* Secondary destinations below the hiring actions. */
 .hero-cta-note {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  line-height: 1.45;
-  color: var(--ink-muted);
-  max-width: 60ch;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font: .8rem/1.5 var(--font-mono);
   margin-bottom: 20px;
 }
 

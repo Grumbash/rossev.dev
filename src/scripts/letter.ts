@@ -45,7 +45,7 @@ export function initLetter() {
     }
     const card = id ? document.getElementById(id) : null;
     const topic = card?.matches('.hire-card') ? card : null;
-    const offer = topic?.querySelector('h2')?.textContent?.trim() || null;
+    const offer = topic?.querySelector('h2, [data-topic-name]')?.textContent?.trim() || null;
     const w = { hello: d.letterHello, readOne: d.letterReadOne, readMany: d.letterReadMany, and: d.letterAnd, open: d.letterOpen, close: d.letterClose, offer: d.letterOffer } as Words;
     const l = letter({ store, titles: Object.fromEntries(posts.map((p) => [p.slug, p.title[lang]])), offer, w });
     // Rebuilt from the plain link: the language morph swaps the subject in with the other words.

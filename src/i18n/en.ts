@@ -20,7 +20,7 @@ export const en = {
     buildDescription:
       'Every merged PR of rossev.dev with its receipts: the test committed red first (all but the first PR), what was caught before merge, what Gleb decided, and links to the commits.',
     buildHeadline: 'How this site was built',
-    hireTitle: 'Work with Gleb Rosev — Engineering and research',
+    hireTitle: 'Hire Gleb Rosev — AI engineering',
     hireDescription: 'Contact Gleb Rosev about engineering roles, technical advisory, applied AI research and workshops.',
     caseDescription: (company: string, period: string, summary: string) => `Architecture breakdown, ${company} (${period}): ${summary}`
   },
@@ -31,7 +31,7 @@ export const en = {
     experience: 'Experience',
     writing: 'Writing',
     contact: 'Contact',
-    hire: 'Work with me',
+    hire: 'Hire me',
     // The theme button names the mode it is in; AUTO follows the system (scripts/theme.ts).
     themeAuto: 'THEME: AUTO',
     themeLight: 'THEME: LIGHT',
@@ -64,13 +64,12 @@ export const en = {
     copiedDefault: 'COPIED TO CLIPBOARD'
   },
   hero: {
-    advisory: 'Paid technical consultations',
+    advisory: 'Technical advisory',
     firstName: 'GLEB',
     lastName: 'ROSEV',
-    bookIntro: '20-MIN INTRO CALL ↗',
+    hire: 'HIRE ME',
     viewCv: 'VIEW CV ↗',
     viewCvLabel: 'View CV (PDF, opens in a new tab)',
-    ctaNote: 'We can discuss a role, collaboration or how your team evaluates agents. No live debugging on this free call.',
     study: 'Where does work queue up when agents write the code?',
     join: 'Join the interview study →',
     copy: 'copy',
@@ -514,11 +513,12 @@ export const en = {
   },
   hire: {
     home: '← Home',
-    kicker: 'Work with me',
-    title: 'Engineering and research',
-    lead: 'I work on production AI systems and study what changes when teams delegate part of their work to agents.',
-    cta: 'Book an engineering interview ↗',
-    ctaLead: 'Hiring for an engineering role? Choose a time to interview me. For other inquiries, select a topic above or email me.',
+    title: 'Interested in hiring me?',
+    cta: 'Book a 30-minute interview ↗',
+    format: 'Free · Google Meet',
+    email: 'Email me',
+    other: 'Other ways to work together',
+    ctaLead: 'Select a topic above to start an email about a consultation, a research project or a talk.',
     qrCaption: 'On a laptop? Scan with your phone to save my contact or book from there.',
     qrLabel: 'QR code: rossev.dev/c, my contact card'
   },

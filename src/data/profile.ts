@@ -137,8 +137,8 @@ export const PROFILE = {
   title: 'AI Engineer',
   yagniEnd: '2026-12-11',
   opportunities: {
-    en: 'I’m open to Staff AI Engineer, Principal Engineer, AI Engineering Lead and Founding Engineer roles. Tell me about the team, the system and the decisions I would own.',
-    ru: 'Рассматриваю роли Staff AI Engineer, Principal Engineer, AI Engineering Lead и Founding Engineer. Расскажите о команде, системе и решениях, за которые мне предстоит отвечать.'
+    en: 'I’m open to Staff AI Engineer, Principal Engineer, AI Engineering Lead and Founding Engineer roles. Let’s discuss your team, what you’re building and the decisions I’d own.',
+    ru: 'Рассматриваю роли Staff AI Engineer, Principal Engineer, AI Engineering Lead и Founding Engineer. Обсудим вашу команду, продукт и решения, за которые мне предстоит отвечать.'
   },
   education: { school: 'Belarusian State University', study: 'Coursework in medicine', period: '2015 — 2019' },
   name: {
@@ -220,7 +220,6 @@ export const TOPICS = [
     name: { en: 'Engineering leadership', ru: 'Техническое лидерство' },
     text: PROFILE.opportunities,
     proof: [
-      { href: '/gleb-rosev-cv.pdf', label: { en: 'CV (PDF)', ru: 'Резюме (PDF)' } },
       { href: '/cases/sully/', label: { en: 'Voice AI in production', ru: 'Голосовой AI в продакшене' } },
       { href: '/cases/yagni/', label: { en: 'Orchestrating coding agents', ru: 'Оркестрация кодинг-агентов' } }
     ]

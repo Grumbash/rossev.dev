@@ -10,9 +10,11 @@ export const EVENTS = {
   cta_book: ['placement', 'lang'],
   // "copy email" button. placement: hero|footer|advisory
   email_copy: ['placement'],
-  // mailto: link. placement: hero|footer|hire|advisory-call|advisory-diagnostics
+  // mailto: link. placement: hero|footer|hire|roles|advisory-call|advisory-diagnostics
   email_click: ['placement'],
-  // CV link clicks: open the PDF from the hero or download it from the footer.
+  // Internal navigation to the hiring page. A booking click is tracked separately there.
+  hire_click: ['placement'],
+  // CV link clicks: open the PDF from the hero or hiring page, or download it from the footer.
   cv_open: ['placement'],
   cv_download: ['placement'],
   // LinkedIn profile link. placement: hero|writing|footer|reader

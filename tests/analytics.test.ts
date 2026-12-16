@@ -280,7 +280,7 @@ describe('built markup', () => {
 
   test('every cal.com link carries UTM and a matching cta_book placement', () => {
     const cal = page.filter((t) => t.attrs.href?.includes('cal.com'));
-    expect(cal.length).toBe(3);
+    expect(cal.length).toBe(2);
     for (const t of cal) {
       const u = new URL(t.attrs.href);
       expect(u.searchParams.get('utm_source')).toBe('rossev.dev');
@@ -288,7 +288,9 @@ describe('built markup', () => {
       expect(t.attrs['data-track']).toBe('cta_book');
       expect(u.searchParams.get('utm_content')).toBe(t.attrs['data-track-placement']);
     }
-    expect(values(cal, 'placement')).toEqual(['footer', 'hero', 'nav']);
+    expect(values(cal, 'placement')).toEqual(['footer', 'nav']);
+    expect(cal.every(t => new URL(t.attrs.href).pathname === '/rossev/intro')).toBe(true);
+    expect(values(tracked(page, 'hire_click'), 'placement')).toEqual(['hero']);
   });
 
   test('contact controls are tracked with their placement', () => {
