@@ -20,10 +20,18 @@ for (const prefix of ['/', '/ru/']) {
       expect(readFileSync('dist/sitemap-0.xml', 'utf8')).toContain('https://rossev.dev' + route);
     });
 
+    test('a shared link previews the advisory offer', () => {
+      const html = page(route);
+      expect(html).toContain('property="og:image" content="https://rossev.dev/og/advisory.png"');
+      expect(html).toContain('name="twitter:image" content="https://rossev.dev/og/advisory.png"');
+      const png = readFileSync('dist/og/advisory.png');
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+    });
+
     test('two individually priced email requests, separate from the intro calendar', () => {
       const html = page(route);
       expect(html).not.toContain('href="https://cal.com/');
-      const main = html.split(/<main\b/)[1].split('</main>')[0];
+      const main = html.split(/<main\b/)[1].split('<footer')[0];
       const requests = links(main).filter(h => h.startsWith('mailto:')).map(h => new URL(h));
       expect(requests.length).toBe(2);
       expect(new Set(requests.map(u => u.searchParams.get('subject'))).size).toBe(2);
