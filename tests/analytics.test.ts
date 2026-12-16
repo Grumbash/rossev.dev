@@ -3,7 +3,7 @@
 // Unit part checks the helper; markup part checks the built output, not the source.
 import { afterEach, beforeAll, describe, expect, setDefaultTimeout, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { EVENTS, calUrl, eventFromDataset, track, trackOnce } from '../src/scripts/analytics';
+import { EVENTS, PLACEMENTS, calUrl, eventFromDataset, track, trackOnce } from '../src/scripts/analytics';
 import { buildSite } from './fixtures/build';
 
 setDefaultTimeout(120_000);
@@ -66,6 +66,14 @@ describe('helper', () => {
     expect(eventFromDataset({ track: 'toolbox_copy' })).toEqual({ name: 'toolbox_copy', props: undefined });
     expect(eventFromDataset({ track: 'cta_bok', trackPlacement: 'nav' })).toBeNull();
     expect(eventFromDataset({})).toBeNull();
+  });
+
+  test('every booking placement uses a specific work calendar', () => {
+    for (const placement of PLACEMENTS) {
+      const path = placement === 'hire' ? 'engineering-interview' : placement === 'research' ? 'research-interview' : 'intro';
+      expect(new URL(calUrl(placement)).pathname).toBe('/rossev/' + path);
+    }
+    expect(readFileSync('dist/llms.txt', 'utf8')).toContain('https://cal.com/rossev/intro');
   });
 
   test('calUrl adds UTM with the placement', () => {

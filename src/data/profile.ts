@@ -159,7 +159,6 @@ export const PROFILE = {
   linkedinHandle: 'linkedin.com/in/rossev',
   github: 'https://github.com/Grumbash',
   githubHandle: 'github.com/Grumbash',
-  calendar: 'https://cal.com/rossev',
   languages: [
     { en: 'English · C1', ru: 'Английский · C1' },
     { en: 'Russian · native', ru: 'Русский · родной' }
@@ -207,9 +206,11 @@ export const TOPIC_EMAILS = {
 };
 
 // Only public booking paths belong here. Send paid links privately after qualification.
+const cal = 'https://cal.com/rossev';
 export const CALENDARS = {
-  hire: PROFILE.calendar + '/engineering-interview',
-  research: PROFILE.calendar + '/research-interview'
+  intro: cal + '/intro',
+  hire: cal + '/engineering-interview',
+  research: cal + '/research-interview'
 };
 
 // /hire introduces each topic. Paid formats and prices live on /advisory.

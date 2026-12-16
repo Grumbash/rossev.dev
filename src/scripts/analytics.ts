@@ -1,7 +1,7 @@
 // Funnel analytics: Umami Cloud custom events (Vercel Hobby has pageviews only).
 // Markup opts in with data-track="<event>" plus data-track-<prop>="<value>";
 // one delegated listener sends them, so HTMX-swapped partials work too.
-import { CALENDARS, PROFILE } from '../data/profile';
+import { CALENDARS } from '../data/profile';
 
 // Every event and its props (max 2). Add a control here before tagging it.
 export const EVENTS = {
@@ -113,7 +113,7 @@ export function eventFromDataset(dataset: Record<string, string | undefined>): {
 // `lang`: the page's locale, when not English. cal.com forwards it to /booked/, which sends the
 // visitor on to the confirmation page in their language (/ru/booked/).
 export function calUrl(placement: Placement, lang = 'en'): string {
-  const url = new URL(placement === 'hire' || placement === 'research' ? CALENDARS[placement] : PROFILE.calendar);
+  const url = new URL(placement === 'hire' || placement === 'research' ? CALENDARS[placement] : CALENDARS.intro);
   url.searchParams.set('utm_source', 'rossev.dev');
   url.searchParams.set('utm_medium', 'site');
   url.searchParams.set('utm_content', placement);

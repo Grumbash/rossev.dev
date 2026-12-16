@@ -29,7 +29,7 @@ I build distributed systems for voice and coding agents. At YAGNI, I built evalu
 - Research interviews: https://cal.com/rossev/research-interview · research@rossev.dev
 - Technical Debugging Session ($300) and Technical Diagnostics ($1,200): https://rossev.dev/advisory/ · advisory@rossev.dev
 - For the $300 session, agree on a measurable outcome in writing before booking. A full refund applies if that outcome is missed.
-- Book an introductory conversation: https://cal.com/rossev
+- Free 20-minute introduction (no technical investigation): https://cal.com/rossev/intro
 
 ## Career Experience
 

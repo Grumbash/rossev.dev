@@ -152,7 +152,7 @@ const source = [`src/pages${Astro.routePattern}.astro`, `src/pages${Astro.routeP
     {/* TOP NAV: text links scroll, buttons act */}
     <header class="top-nav">
       <div class="nav-inner">
-        <a href={home ? '#top' : homePath} class="brand-logo">
+        <a href={home ? '#top' : homePath} class="brand-logo" aria-label={PROFILE.name[lang]}>
           <span class="brand-badge">GR</span>
           <span>GLEB ROSEV</span>
         </a>

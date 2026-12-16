@@ -84,13 +84,14 @@ describe('hero says what, proves it, then asks', () => {
 });
 
 describe('the call to action says what the call is for', () => {
-  test('primary CTA reads "30-min intro call" and keeps its tracking and UTM', () => {
+  test('primary CTA reads "20-min intro call" and keeps its tracking and UTM', () => {
     const a = card.match(/<a\b[^>]*data-track="cta_book"[^>]*>([\s\S]*?)<\/a>/);
     expect(a).not.toBeNull();
     expect(a![0]).toContain('utm_content=hero');
     expect(a![0]).toContain('data-track-placement="hero"');
-    expect(text(a![1])).toMatch(/30-MIN INTRO CALL/i);
-    expect(text(a![1])).toMatch(/30/);
+    expect(text(a![1])).toMatch(/20-MIN INTRO CALL/i);
+    expect(a![0]).toContain('https://cal.com/rossev/intro?');
+    expect(cards.ru).toContain('20 МИН');
   });
 
   test('the invitation is specific and makes no response-time guarantee', () => {
