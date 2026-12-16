@@ -29,6 +29,19 @@ const visibleEn = () =>
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ');
 describe('identity', () => {
+  test('the public contact is the work inbox and the intro calendar stays on Cal.com', () => {
+    const inbox = 'gleb@rossev.dev';
+    expect(byType('Person').email).toBe('mailto:' + inbox);
+    expect(llms).toContain('**Email**: ' + inbox);
+    expect(readFileSync('dist/gleb-rosev.vcf', 'utf8')).toContain('EMAIL;TYPE=INTERNET:' + inbox);
+    for (const prefix of ['', 'ru/']) {
+      const home = readFileSync('dist/' + prefix + 'index.html', 'utf8');
+      expect(home).toContain(`href="mailto:${inbox}"`);
+      expect(home).toContain(`data-copy="${inbox}"`);
+      expect(home).toContain('href="https://cal.com/rossev?');
+    }
+  });
+
   test('JSON-LD is a graph: ProfilePage about a Person with a stable @id', () => {
     const person = byType('Person');
     const page = byType('ProfilePage');
