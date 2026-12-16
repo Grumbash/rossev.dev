@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { CASE_STUDIES, PROFILE } from '../../data/profile';
+import { CASE_STUDIES, PROFILE, TOPIC_EMAILS } from '../../data/profile';
 import { localeOf, localePath, localeStaticPaths, SITE, t } from '../../i18n';
 
 export const getStaticPaths = localeStaticPaths;
@@ -16,7 +16,7 @@ const offers = [
 ];
 const dollars = (price: number) => '$' + price.toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US');
 const request = (subject: string, body: string) =>
-  'mailto:' + PROFILE.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  'mailto:' + TOPIC_EMAILS.advisory + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -73,9 +73,9 @@ const jsonLd = {
           <p>{d.process}</p>
           <p>{d.privacy}</p>
         </div>
-        <button type="button" class="brutal-btn brutal-btn-sm" data-action="copy" data-copy={PROFILE.email}
-          data-track="email_copy" data-track-placement="advisory" aria-label={t(lang).footer.copyEmail + ' ' + PROFILE.email}>
-          {PROFILE.email} <span aria-hidden="true">⧉</span>
+        <button type="button" class="brutal-btn brutal-btn-sm" data-action="copy" data-copy={TOPIC_EMAILS.advisory}
+          data-track="email_copy" data-track-placement="advisory" aria-label={t(lang).footer.copyEmail + ' ' + TOPIC_EMAILS.advisory}>
+          {TOPIC_EMAILS.advisory} <span aria-hidden="true">⧉</span>
         </button>
       </div>
     </section>

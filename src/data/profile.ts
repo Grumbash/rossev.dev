@@ -154,7 +154,7 @@ export const PROFILE = {
     ru: 'Тбилиси, Грузия'
   },
   phone: '+995 591 90 81 80',
-  email: 'rossevgleb@gmail.com',
+  email: 'gleb@rossev.dev',
   linkedin: 'https://www.linkedin.com/in/rossev',
   linkedinHandle: 'linkedin.com/in/rossev',
   github: 'https://github.com/Grumbash',
@@ -199,6 +199,12 @@ export const PROFILE = {
       href: '/cases/kingpin/'
     }
   ]
+};
+
+// Switch each address only after confirming delivery to its Workspace alias.
+export const TOPIC_EMAILS = {
+  advisory: PROFILE.email, // advisory@rossev.dev
+  research: PROFILE.email  // research@rossev.dev
 };
 
 // /hire introduces each topic. Paid formats and prices live on /advisory.

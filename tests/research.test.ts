@@ -1,6 +1,6 @@
 import { beforeAll, expect, setDefaultTimeout, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
-import { PROFILE } from '../src/data/profile';
+import { TOPIC_EMAILS } from '../src/data/profile';
 import { buildSite } from './fixtures/build';
 
 setDefaultTimeout(120_000);
@@ -34,7 +34,8 @@ for (const prefix of ['', 'ru/']) {
   test(path(study) + ' has a direct invitation, limits, metadata and a working local link graph', () => {
     const html = page(study);
     expect(html).toContain(prefix ? 'Ищу участников' : 'Recruiting participants');
-    expect(html).toContain('mailto:' + PROFILE.email + '?subject=');
+    expect(html).toContain('mailto:' + TOPIC_EMAILS.research + '?subject=');
+    expect(html).toContain('>' + TOPIC_EMAILS.research + '</a>');
     expect(html).toMatch(prefix ? /обезличенн/i : /anonymized/i);
     expect(html).toMatch(prefix ? /CTO/ : /VPs of Engineering/);
     expect(html).not.toMatch(/"@type":"(?:ScholarlyArticle|Dataset)"/);

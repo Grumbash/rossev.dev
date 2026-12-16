@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, setDefaultTimeout, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { PROFILE } from '../src/data/profile';
+import { TOPIC_EMAILS } from '../src/data/profile';
 import { buildSite } from './fixtures/build';
 
 setDefaultTimeout(120_000);
@@ -36,14 +36,15 @@ for (const prefix of ['/', '/ru/']) {
       expect(requests.length).toBe(2);
       expect(new Set(requests.map(u => u.searchParams.get('subject'))).size).toBe(2);
       for (const u of requests) {
-        expect(u.pathname).toBe(PROFILE.email);
+        expect(u.pathname).toBe(TOPIC_EMAILS.advisory);
         expect(u.searchParams.get('body')).toBeTruthy();
       }
       expect(main).toContain('$300');
       expect(main).toMatch(/\$1[,\s\u00a0]200/);
       expect(main).toMatch(/60 (?:min|мин)/);
       expect(main).toMatch(/48 (?:hours|час)/);
-      expect(main).toContain(PROFILE.email);
+      expect(main).toContain('data-copy="' + TOPIC_EMAILS.advisory + '"');
+      expect(main).toContain(TOPIC_EMAILS.advisory);
     });
 
     test('four sources of evidence, with links back from the relevant cases and articles', () => {

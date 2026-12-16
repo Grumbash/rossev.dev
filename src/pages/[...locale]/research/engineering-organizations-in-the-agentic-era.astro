@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import ResearchList from '../../../components/ResearchList.astro';
 import { background, study } from '../../../data/research';
-import { PROFILE } from '../../../data/profile';
+import { PROFILE, TOPIC_EMAILS } from '../../../data/profile';
 import { localeOf, localePath, localeStaticPaths, SITE, t } from '../../../i18n';
 import '../../../styles/research.css';
 
@@ -23,7 +23,7 @@ const copy = {
     subject: 'Интервью об инженерных командах и AI-агентах'
   }
 }[lang];
-const email = 'mailto:' + PROFILE.email + '?subject=' + encodeURIComponent(copy.subject);
+const email = 'mailto:' + TOPIC_EMAILS.research + '?subject=' + encodeURIComponent(copy.subject);
 const title = study.title[lang] + ' — ' + d.meta.name;
 const description = study.status[lang] + '. ' + study.question[lang];
 const jsonLd = {
@@ -65,7 +65,7 @@ const jsonLd = {
     </section>
     <div class="invite">
       <p>{copy.contact}</p>
-      <a class="text-link" href={email}>{PROFILE.email}</a>
+      <a class="text-link" href={email}>{TOPIC_EMAILS.research}</a>
     </div>
     <section class="research-group">
       <h2>{copy.prior}</h2>
