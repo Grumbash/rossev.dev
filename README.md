@@ -115,7 +115,7 @@ To track a new control, declare the event and its props (max 2) in `EVENTS` in `
 
 | Event | Props | Fires on |
 | --- | --- | --- |
-| `cta_book` | `placement` (nav, hero, footer, reader, build-story), `lang` | cal.com link |
+| `cta_book` | `placement` (nav, hero, footer, reader, build-story, hire, research, advisory), `lang` | cal.com link |
 | `email_copy` | `placement` (hero, footer, advisory) | copy-email button |
 | `email_click` | `placement` (hero, footer, hire, advisory-call, advisory-diagnostics) | mailto link |
 | `cv_open` | `placement` (hero) | Click to open the CV PDF in a new tab |
@@ -136,6 +136,8 @@ To track a new control, declare the event and its props (max 2) in `EVENTS` in `
 | `booking_confirmed` | `source` (nav, hero, footer, reader, build-story, unknown) | `/booked` after a cal.com redirect carrying a booking `uid`, once per booking |
 
 `section_view` also fires for sections passed on the way: a nav jump to `#contact` smooth-scrolls past Experience and Writing, so they count too.
+
+The hire CTA opens the engineering interview, the study opens the research interview, and the other scheduling links are for introductions. Keep the paid URL out of the site. Send it privately after agreeing on the outcome and success criteria by email.
 
 Every cal.com link carries `?utm_source=rossev.dev&utm_medium=site&utm_content=<placement>`, built by `calUrl()`.
 

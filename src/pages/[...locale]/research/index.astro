@@ -46,7 +46,7 @@ const jsonLd = {
   hasPart: areas.flatMap(a => a.items.map(item => ({ '@type': 'BlogPosting', '@id': SITE + href(item.href) + '#post' })))
 };
 ---
-<Base title={title} description={copy.intro} jsonLd={jsonLd} ogImage="/og/research.png">
+<Base cta={false} title={title} description={copy.intro} jsonLd={jsonLd} ogImage="/og/research.png">
   <div class="container research-page">
     <header>
       <span class="section-kicker">{d.meta.name} / {d.nav.research}</span>

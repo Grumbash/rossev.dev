@@ -146,8 +146,8 @@ export const PROFILE = {
     ru: 'Глеб Росев'
   },
   tagline: {
-    en: 'AI ENGINEER // PRODUCTION SYSTEMS & APPLIED RESEARCH',
-    ru: 'AI-ИНЖЕНЕР // ПРОДАКШЕН И ПРИКЛАДНЫЕ ИССЛЕДОВАНИЯ'
+    en: 'STAFF AI ENGINEER // APPLIED AI RESEARCHER',
+    ru: 'STAFF AI ENGINEER // ПРИКЛАДНЫЕ ИССЛЕДОВАНИЯ AI'
   },
   location: {
     en: 'Tbilisi, Georgia',
@@ -201,10 +201,15 @@ export const PROFILE = {
   ]
 };
 
-// Switch each address only after confirming delivery to its Workspace alias.
 export const TOPIC_EMAILS = {
-  advisory: PROFILE.email, // advisory@rossev.dev
-  research: PROFILE.email  // research@rossev.dev
+  advisory: 'advisory@rossev.dev',
+  research: 'research@rossev.dev'
+};
+
+// Only public booking paths belong here. Send paid links privately after qualification.
+export const CALENDARS = {
+  hire: PROFILE.calendar + '/engineering-interview',
+  research: PROFILE.calendar + '/research-interview'
 };
 
 // /hire introduces each topic. Paid formats and prices live on /advisory.

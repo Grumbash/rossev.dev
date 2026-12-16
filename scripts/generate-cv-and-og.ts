@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { deflateSync } from 'node:zlib';
-import { PROFILE, EXPERIENCE, CAPABILITIES, CV, TOPICS, postPath } from '../src/data/profile';
+import { PROFILE, EXPERIENCE, CAPABILITIES, CV, TOPICS, TOPIC_EMAILS, CALENDARS, postPath } from '../src/data/profile';
 import { study } from '../src/data/research';
 import { BLOG_POSTS } from '../src/data/posts';
 import { SIDE, creature } from '../src/data/creature';
@@ -53,7 +53,10 @@ function generateLlmsTxt(): void {
     '',
     '## Work with me (https://rossev.dev/hire/)',
     ...TOPICS.map(topic => `- [${topic.name.en}](https://rossev.dev/hire/#${topic.id}) — ${topic.text.en}`),
-    '- Paid sessions and pricing: https://rossev.dev/advisory/',
+    `- Engineering interviews: ${CALENDARS.hire}`,
+    `- Research interviews: ${CALENDARS.research} · ${TOPIC_EMAILS.research}`,
+    `- Technical Debugging Session ($300) and Technical Diagnostics ($1,200): https://rossev.dev/advisory/ · ${TOPIC_EMAILS.advisory}`,
+    '- For the $300 session, agree on a measurable outcome in writing before booking. A full refund applies if that outcome is missed.',
     `- Book an introductory conversation: ${PROFILE.calendar}`,
     '',
     '## Career Experience',
@@ -622,7 +625,7 @@ function generatePostOgPngs(): void {
 
 function generateSectionCards(): void {
   const cards = [
-    { file: 'advisory', badge: 'TECHNICAL ADVISORY', lines: ['PRODUCTION VOICE AI', 'CODING AGENTS'], footer: 'EXPERT CALLS / TECHNICAL DIAGNOSTICS' },
+    { file: 'advisory', badge: 'TECHNICAL ADVISORY', lines: ['PRODUCTION VOICE AI', 'CODING AGENTS'], footer: 'DEBUGGING SESSIONS / TECHNICAL DIAGNOSTICS' },
     { file: 'research', badge: 'APPLIED AI RESEARCH', lines: ['AGENT EVALUATION', 'COSTS & RELIABILITY'], footer: 'BENCHMARKS / EXPERIMENTS / FIELD NOTES' },
     { file: 'engineering-organizations', badge: 'EXPLORATORY STUDY', lines: ['ENGINEERING', 'ORGANIZATIONS IN', 'THE AGENTIC ERA'], footer: 'RECRUITING ENGINEERING LEADERS FOR INTERVIEWS' }
   ];

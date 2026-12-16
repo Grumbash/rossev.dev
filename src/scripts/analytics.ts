@@ -1,11 +1,11 @@
 // Funnel analytics: Umami Cloud custom events (Vercel Hobby has pageviews only).
 // Markup opts in with data-track="<event>" plus data-track-<prop>="<value>";
 // one delegated listener sends them, so HTMX-swapped partials work too.
-import { PROFILE } from '../data/profile';
+import { CALENDARS, PROFILE } from '../data/profile';
 
 // Every event and its props (max 2). Add a control here before tagging it.
 export const EVENTS = {
-  // cal.com link clicked. placement: nav|hero|footer|reader|build-story|hire; lang: page language at click time
+  // cal.com link clicked. placement: nav|hero|footer|reader|build-story|hire|research|advisory; lang: page language at click time
   // (`case`, the QR card at /c, loads no site JS: its bookings are attributed by utm_content alone)
   cta_book: ['placement', 'lang'],
   // "copy email" button. placement: hero|footer|advisory
@@ -62,12 +62,12 @@ export const EVENTS = {
   // (every page renders the #contact footer; only home reports, see data-page in Base.astro)
   section_view: ['section'],
   // A call booked on cal.com: fires once on /booked after a redirect that carries a uid.
-  // source: nav|hero|footer|reader|build-story|hire (the cal.com link's utm_content) | unknown
+  // source: nav|hero|footer|reader|build-story|hire|research|advisory (the cal.com link's utm_content) | unknown
   booking_confirmed: ['source'],
 } as const;
 
 // Where a cal.com link sits. calUrl() tags links with it; /booked reads it back.
-export const PLACEMENTS = ['nav', 'hero', 'footer', 'reader', 'build-story', 'hire', 'case'] as const;
+export const PLACEMENTS = ['nav', 'hero', 'footer', 'reader', 'build-story', 'hire', 'case', 'research', 'advisory'] as const;
 export type Placement = (typeof PLACEMENTS)[number];
 
 export type EventName = keyof typeof EVENTS;
@@ -113,7 +113,7 @@ export function eventFromDataset(dataset: Record<string, string | undefined>): {
 // `lang`: the page's locale, when not English. cal.com forwards it to /booked/, which sends the
 // visitor on to the confirmation page in their language (/ru/booked/).
 export function calUrl(placement: Placement, lang = 'en'): string {
-  const url = new URL(PROFILE.calendar);
+  const url = new URL(placement === 'hire' || placement === 'research' ? CALENDARS[placement] : PROFILE.calendar);
   url.searchParams.set('utm_source', 'rossev.dev');
   url.searchParams.set('utm_medium', 'site');
   url.searchParams.set('utm_content', placement);
