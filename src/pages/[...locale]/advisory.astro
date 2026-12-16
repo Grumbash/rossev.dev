@@ -64,7 +64,6 @@ const jsonLd = {
         <div class="columns">
           <div class="request">
             <p>{copy.scope}</p>
-            <p><strong>{copy.start}</strong></p>
             <details class="intake">
               <summary class:list={['brutal-btn', { 'brutal-btn-lime': key === 'call' }]}>{copy.action}</summary>
               <form method="post" action="/api/submit-form" data-intake
@@ -95,6 +94,7 @@ const jsonLd = {
             </details>
             <a class="text-link" href={request(copy.title + ' · ' + dollars(price), copy.body)}
               data-track="email_click" data-track-placement={'advisory-' + key}>{d.sendEmail} ↗</a>
+            <p><strong>{copy.start}</strong></p>
             <p class="note">{d.reply}</p>
             {key === 'call' && <p class="note">{d.call.time}</p>}
           </div>

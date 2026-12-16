@@ -67,7 +67,8 @@ test('one plain text receipt even after a retry, with the correct reply address 
   expect(sent.length).toBe(1);
   expect(sent[0].to).toBe('advisory@rossev.dev');
   expect(sent[0].subject).toContain('[Preview] Technical Debugging Session');
-  expect(sent[0].replyTo).toBe(email);
+  expect(sent[0].noReply).toBe(true);
+  expect(sent[0].body.split('\n')[0]).toContain(email);
   expect(sent[0].body).toContain('Голос');
 });
 

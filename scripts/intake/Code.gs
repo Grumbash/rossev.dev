@@ -58,16 +58,18 @@ function doPost(e) {
       const labels = data.service === 'call' ? ['Issue', 'Expected', 'Tried', 'Goal', 'Evidence'] : ['Question', 'Frequency', 'Impact', 'Evidence'];
       const body = data.answers.map((a, i) => labels[i] + '\n' + (a || '—')).join('\n\n');
       MailApp.sendEmail({
-        to: 'advisory@rossev.dev', replyTo: data.email,
+        // Sending from the account to its own alias skips the inbox. Workspace's
+        // generic sender ignores Reply-To, so show the applicant's address first.
+        to: 'advisory@rossev.dev', noReply: true, name: 'rossev.dev · Advisory',
         subject: (env === 'preview' ? '[Preview] ' : '') + name + ' · ' + data.id.slice(0, 8),
-        body: data.email + ' · ' + data.lang + '\n\n' + body
+        body: 'Reply to the applicant at ' + data.email + '\nLanguage: ' + data.lang + '\n\n' + body
       });
       notified = true;
     } catch (_) { /* The saved request remains available even if the mail quota is exhausted. */ }
     try {
       const n = write.updates.updatedRange.match(/A(\d+):/)[1];
       values.update({ values: [[notified ? 'Sent' : 'Failed']] }, book, 'Requests!K' + n, { valueInputOption: 'RAW' });
-    } catch (_) { /* Pending rows can be reconciled with the Sent folder by request ID. */ }
+    } catch (_) { /* Pending rows can be reconciled with the Inbox by request ID. */ }
     return response({ saved: true, notified, id: data.id });
   } finally {
     lock.releaseLock();
