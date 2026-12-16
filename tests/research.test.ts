@@ -34,6 +34,8 @@ for (const prefix of ['', 'ru/']) {
   test(path(study) + ' has a direct invitation, limits, metadata and a working local link graph', () => {
     const html = page(study);
     expect(html).toContain(prefix ? 'Ищу участников' : 'Recruiting participants');
+    expect(TOPIC_EMAILS.research).toBe('research@rossev.dev');
+    expect(html).toContain('href="https://cal.com/rossev/research-interview?');
     expect(html).toContain('mailto:' + TOPIC_EMAILS.research + '?subject=');
     expect(html).toContain('>' + TOPIC_EMAILS.research + '</a>');
     expect(html).toMatch(prefix ? /обезличенн/i : /anonymized/i);

@@ -30,7 +30,10 @@ for (const prefix of ['/', '/ru/']) {
 
     test('two individually priced email requests, separate from the intro calendar', () => {
       const html = page(route);
-      expect(html).not.toContain('href="https://cal.com/');
+      const calendars = links(html).filter(h => h.startsWith('https://cal.com/'));
+      expect(calendars.map(h => new URL(h).pathname)).toEqual(['/rossev']);
+      expect(html).not.toContain('expert-advisory-call');
+      expect(html).not.toMatch(/Expert (Advisory )?Call/i);
       const main = html.split(/<main\b/)[1].split('<footer')[0];
       const requests = links(main).filter(h => h.startsWith('mailto:')).map(h => new URL(h));
       expect(requests.length).toBe(2);
@@ -39,12 +42,45 @@ for (const prefix of ['/', '/ru/']) {
         expect(u.pathname).toBe(TOPIC_EMAILS.advisory);
         expect(u.searchParams.get('body')).toBeTruthy();
       }
+      const ru = prefix === '/ru/';
+      const body = requests[0].searchParams.get('body')!;
+      const prompts = ru ? [
+        'Что происходит?', 'Чего вы ожидали?', 'Что уже пробовали?',
+        'Какой результат сделал бы сессию полезной для вас?', 'Какие технические данные есть для проверки?'
+      ] : [
+        'What is happening?', 'What did you expect to happen?', 'What have you already tried?',
+        'What outcome would make this session valuable?', 'What technical evidence is available?'
+      ];
+      expect(body.split(/\r?\n/).filter(Boolean)).toEqual(prompts);
+      expect(TOPIC_EMAILS.advisory).toBe('advisory@rossev.dev');
+      expect(main).toContain(ru ? 'Описать проблему' : 'Submit your problem');
+      expect(main).toContain(ru ? 'Запросить техническое расследование' : 'Request a technical investigation');
       expect(main).toContain('$300');
       expect(main).toMatch(/\$1[,\s\u00a0]200/);
       expect(main).toMatch(/60 (?:min|мин)/);
       expect(main).toMatch(/48 (?:hours|час)/);
       expect(main).toContain('data-copy="' + TOPIC_EMAILS.advisory + '"');
       expect(main).toContain(TOPIC_EMAILS.advisory);
+    });
+
+    test('the outcome guarantee is confined to one session, with two documented examples', () => {
+      const html = page(route);
+      const session = html.split('id="call"')[1].split('id="diagnostics"')[0];
+      const diagnostics = html.split('id="diagnostics"')[1].split('</article>')[0];
+      expect(session).toMatch(/15 (?:min|мин)/);
+      expect(session).toMatch(/90 (?:min|мин)/);
+      expect(session).toMatch(/in writing|письменно/i);
+      expect(session).toMatch(/full refund|верну все|верну всю/i);
+      expect(session).toMatch(/<details\b/);
+      expect(session).toMatch(/15s → 0s|15 с → 0/);
+      expect(session).toContain('Sully.ai');
+      expect(session).toContain('Opus');
+      expect(session).toContain('Sonnet');
+      expect(diagnostics).toMatch(/six hours|шести часов/i);
+      expect(diagnostics).toMatch(/48 (?:hours|час)/);
+      expect(diagnostics).not.toMatch(/full refund|верну всю|верну все/i);
+      const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+      expect(ld.offers.map((o: any) => [o.price, o.priceCurrency])).toEqual([[300, 'USD'], [1200, 'USD']]);
     });
 
     test('four sources of evidence, with links back from the relevant cases and articles', () => {

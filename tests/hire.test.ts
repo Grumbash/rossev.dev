@@ -51,7 +51,10 @@ describe('/hire page', () => {
       const cal = [...html[l].matchAll(/<a[^>]+href="(https:\/\/cal\.com[^"]+)"[^>]*>/g)];
       expect(cal.length).toBeGreaterThan(0);
       for (const [tag, href] of cal) {
-        expect(new URL(href.replace(/&amp;/g, '&')).searchParams.get('utm_content')).toBe('hire');
+        const link = new URL(href.replace(/&amp;/g, '&'));
+        expect(link.searchParams.get('utm_content')).toBe('hire');
+        expect(link.pathname).toBe('/rossev/engineering-interview');
+        expect(PROFILE.email).toBe('gleb@rossev.dev');
         expect(tag).toContain('data-track-placement="hire"');
       }
     }

@@ -99,6 +99,7 @@ describe.skipIf(!hasChrome())('in the browser', () => {
     const body = decodeURIComponent(new URL(r.href).searchParams.get('body') ?? '');
     expect(body).toContain(`«${one.title.ru}» и «${two.title.ru}»`);
     expect(body).toContain('Интересует: совместные исследования.');
+    expect(new URL(r.href).pathname).toBe('research@rossev.dev');
     expect(new URL(r.href).searchParams.get('subject')).toBe(ru.letter.subject);
     expect(r.preview).toContain(one.title.ru);
     expect(r.preview).toContain(ru.letter.note);
