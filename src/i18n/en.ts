@@ -391,15 +391,16 @@ export const en = {
   advisory: {
     title: 'Technical advisory',
     description: 'Investigate one production issue with Gleb Rosev for $300 and get a written action plan, or request a $1,200 independent investigation with a detailed report.',
-    intro: 'I help teams debug voice agents in production and measure how coding agents affect review time, quality and cost.',
+    intro: 'I debug voice agents in production and measure the cost and quality of AI code review.',
     formats: 'Choose a format',
+    other: 'Diagnostics',
     call: {
       title: 'Technical Debugging Session',
       label: '60-minute working session · One technical problem · Written action plan',
       scope: 'Bring a production issue your team is stuck on. We’ll trace what happened, narrow down the likely causes and decide what to test first.',
       result: 'I’ll send a short written action plan your team can use immediately.',
       action: 'Submit your problem',
-      start: 'The fit check is free. We agree on the outcome in writing before you pay.',
+      start: 'I’ll assess the issue for free. We’ll agree on the outcome in writing before you pay.',
       body: 'What is happening?\r\n\r\nWhat did you expect to happen?\r\n\r\nWhat have you already tried?\r\n\r\nWhat outcome would make this session valuable?\r\n\r\nWhat technical evidence is available?',
       time: 'Up to 90 minutes of my time, including up to 15 minutes of preparation, 60 minutes together on Google Meet and the written plan.',
       before: 'Before the session',
@@ -424,13 +425,13 @@ export const en = {
       ],
       guarantee: 'Outcome guarantee',
       refund: 'If we miss the outcome agreed in writing before payment, you’ll receive a full refund of $300.',
-      limit: 'One possible outcome is a test plan that tells you whether the delay starts in speech synthesis or in call handling. I can’t promise to find the root cause or fix every bug. Your team implements and deploys changes.',
+      limit: 'For example, we might agree to specify which timestamps to log and what result would rule out speech synthesis as the source of a delay. I can’t promise to find the root cause or fix every bug. Your team implements and deploys changes.',
       cancellation: 'This guarantee applies only to the debugging session. Booking cancellations follow a separate policy.'
     },
     example: 'See an example deliverable',
     voice: {
       title: 'Voice AI production debugging',
-      source: 'Illustration from my production work at Sully.ai. This was a production project. No paid advisory session was involved.',
+      source: 'This example comes from an incident I investigated at Sully.ai. No paid consultation was involved.',
       entries: [
         ['Reported issue', 'Patients heard up to 15 seconds of silence after answering an outbound call.'],
         ['Initial hypothesis', 'Speech synthesis (TTS) or the language model (LLM) was taking too long.'],
@@ -444,7 +445,7 @@ export const en = {
     },
     review: {
       title: 'AI code review evaluation',
-      source: 'Illustration from my YAGNI benchmark of eight models on five merged PRs. These are evaluation results from that study.',
+      source: 'This example comes from my benchmark of eight models on five merged PRs at YAGNI.',
       entries: [
         ['Reported issue', 'The pipeline discarded reviews as parse errors, affecting the model rankings.'],
         ['Evidence', 'Opus returned valid JSON after prose containing { db }. The parser started at the wrong brace. Sonnet received instructions to call tools in a pass with no tools.'],
@@ -463,7 +464,7 @@ export const en = {
       body: 'What should I investigate?\r\n\r\nHow often does it happen?\r\n\r\nWho is affected and how?\r\n\r\nWhich redacted traces or workflow details can you share?'
     },
     free: 'Free introduction',
-    fit: 'Let’s meet, discuss a potential collaboration and check whether my experience fits your problem. We’ll leave technical investigation for a paid engagement.',
+    fit: 'We can get to know each other, discuss working together and check whether my experience fits your problem. This call excludes technical investigation.',
     book: 'Book an introduction',
     privacy: 'Describe the evidence first. Please keep customer data, call recordings and credentials out of email.',
     related: 'Related work',
