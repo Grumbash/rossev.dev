@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CaseQr from '../../components/CaseQr.astro';
 import PrintCv from '../../components/PrintCv.astro';
-import { PROFILE, TOPICS } from '../../data/profile';
+import { PROFILE, TOPICS, TOPIC_EMAILS } from '../../data/profile';
 import { calUrl } from '../../scripts/analytics';
 import { localeOf, localePath, localeStaticPaths, t } from '../../i18n';
 
@@ -56,7 +56,8 @@ const jsonLd = {
 
       <div class="hire-offers">
         {TOPICS.map((topic) => (
-          <article class="brutal-box hire-card" id={topic.id}>
+          <article class="brutal-box hire-card" id={topic.id}
+            data-email={topic.id === 'advisory' || topic.id === 'research' ? TOPIC_EMAILS[topic.id] : PROFILE.email}>
             <h2 class="hire-card-title">{topic.name[lang]}</h2>
             <p>{topic.text[lang]}</p>
             <div class="hire-proof">
@@ -87,6 +88,7 @@ const jsonLd = {
               href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(d.letter.subject)}`}
               class="brutal-btn"
               data-letter
+              data-default-email={PROFILE.email}
               data-track="email_click"
               data-track-placement="hire"
               {...Object.fromEntries(Object.entries(d.letter).map(([k, v]) => [`data-letter-${k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}`, v]))}

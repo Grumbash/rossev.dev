@@ -25,8 +25,8 @@ const fileOf = (path: string) => `dist${path.replace(/[?#].*$/, '')}index.html`;
 const PERSON_ID = 'https://rossev.dev/#person';
 
 describe('/hire page', () => {
-  test('roles, research and speaking all have evidence and localized contact topics', () => {
-    expect(TOPICS.map(t => t.id)).toEqual(['roles', 'research', 'talks']);
+  test('roles, advisory, research and speaking all have evidence and localized contact topics', () => {
+    expect(TOPICS.map(t => t.id)).toEqual(['roles', 'advisory', 'research', 'talks']);
     for (const l of ['en', 'ru'] as const) {
       expect(html[l]).toContain(`<html lang="${l}"`);
       expect(html[l]).toContain(PROFILE.opportunities[l]);
@@ -51,7 +51,10 @@ describe('/hire page', () => {
       const cal = [...html[l].matchAll(/<a[^>]+href="(https:\/\/cal\.com[^"]+)"[^>]*>/g)];
       expect(cal.length).toBeGreaterThan(0);
       for (const [tag, href] of cal) {
-        expect(new URL(href.replace(/&amp;/g, '&')).searchParams.get('utm_content')).toBe('hire');
+        const link = new URL(href.replace(/&amp;/g, '&'));
+        expect(link.searchParams.get('utm_content')).toBe('hire');
+        expect(link.pathname).toBe('/rossev/engineering-interview');
+        expect(PROFILE.email).toBe('gleb@rossev.dev');
         expect(tag).toContain('data-track-placement="hire"');
       }
     }

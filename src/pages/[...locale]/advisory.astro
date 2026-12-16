@@ -1,0 +1,259 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CASE_STUDIES, PROFILE, TOPIC_EMAILS } from '../../data/profile';
+import { localeOf, localePath, localeStaticPaths, SITE, t } from '../../i18n';
+import { calUrl } from '../../scripts/analytics';
+
+export const getStaticPaths = localeStaticPaths;
+const lang = localeOf(Astro.params.locale);
+const d = t(lang).advisory;
+const local = (path: string) => localePath(lang, path);
+const url = new URL(local('/advisory/'), SITE).href;
+const title = d.title + ' — ' + PROFILE.name[lang];
+const silence = CASE_STUDIES.find(study => study.id === 'sully')!.metrics[0].value[lang];
+const diagnostics = { key: 'diagnostics', price: 1200, copy: d.diagnostics };
+const offers = [{ key: 'call', price: 300, copy: d.call }, diagnostics];
+const dollars = (price: number) => '$' + price.toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US');
+const request = (subject: string, body: string) =>
+  'mailto:' + TOPIC_EMAILS.advisory + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+const examples = [
+  { copy: d.voice, href: '/cases/sully/' },
+  { copy: d.review, href: '/writing/benchmarking-review-models-on-our-own-prs/' }
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: d.title,
+  url,
+  description: d.description,
+  provider: { '@type': 'Person', '@id': SITE + '/#person', name: PROFILE.name[lang] },
+  offers: offers.map(({ key, price, copy }) => ({
+    '@type': 'Offer',
+    name: copy.title,
+    description: copy.scope + ' ' + copy.result,
+    price, priceCurrency: 'USD', url: url + '#' + key
+  }))
+};
+---
+
+<Base title={title} description={d.description} ogImage="/og/advisory.png" jsonLd={jsonLd} cta={false}>
+  <div class="container advisory">
+    <header class="intro">
+      <div>
+        <span class="section-kicker">{PROFILE.name[lang]} / {t(lang).nav.advisory}</span>
+        <h1 class="section-title">{d.title}</h1>
+        <p>{d.intro}</p>
+      </div>
+      <nav aria-label={d.formats}>
+        <a class="text-link" href="#diagnostics">{d.other} · {dollars(diagnostics.price)} ↓</a>
+        <a class="text-link" href="#intro">{d.free} ↓</a>
+      </nav>
+    </header>
+
+    {offers.map(({ key, price, copy }) => (
+      <article class="brutal-box offer" id={key}>
+        <header class="heading">
+          <h2>{copy.title}</h2>
+          <strong>{dollars(price)}</strong>
+        </header>
+        <p class="scope">{copy.label}</p>
+        <div class="columns">
+          <div class="request">
+            <p>{copy.scope}</p>
+            <p>{key === 'call' ? <strong>{d.call.start}</strong> : copy.result}</p>
+            <a class:list={['brutal-btn', { 'brutal-btn-lime': key === 'call' }]}
+              href={request(copy.title + ' · ' + dollars(price), copy.body)}
+              data-track="email_click" data-track-placement={'advisory-' + key}>
+              {copy.action} ↗
+            </a>
+            {key === 'call' && <p class="note">{d.call.time}</p>}
+          </div>
+          {key === 'call' && (
+            <section class="plan">
+              <h3>{d.call.plan}</h3>
+              <p>{copy.result}</p>
+              <ul>{d.call.items.map(item => <li>{item}</li>)}</ul>
+            </section>
+          )}
+        </div>
+        {key === 'call' && (
+          <>
+            <section class="guarantee">
+              <h3>{d.call.guarantee}</h3>
+              <p><strong>{d.call.refund}</strong></p>
+              <p>{d.call.limit}</p>
+              <p class="note">{d.call.cancellation}</p>
+            </section>
+
+            <details>
+              <summary>{d.example}</summary>
+              {examples.map(({ copy: example, href }) => (
+                <section class="document">
+                  <h3>{example.title}</h3>
+                  <p class="note">{example.source}</p>
+                  <dl>
+                    {example.entries.map(([label, content]) => (
+                      <div><dt>{label}</dt><dd>{content}</dd></div>
+                    ))}
+                    {'metric' in example && (
+                      <div>
+                        <dt>{example.outcome}</dt>
+                        <dd><strong class="metric">{silence}</strong> {example.metric}</dd>
+                      </div>
+                    )}
+                  </dl>
+                  <a class="text-link" href={local(href)}>{example.link} →</a>
+                </section>
+              ))}
+            </details>
+
+            <div class="columns process">
+              <section>
+                <h3>{d.call.before}</h3>
+                <ol>{d.call.steps.map(step => <li>{step}</li>)}</ol>
+              </section>
+              <section>
+                <h3>{d.call.during}</h3>
+                <ul>{d.call.work.map(item => <li>{item}</li>)}</ul>
+              </section>
+            </div>
+          </>
+        )}
+      </article>
+    ))}
+
+    <div class="terms">
+      <p>{d.privacy}</p>
+      <button type="button" class="brutal-btn brutal-btn-sm" data-action="copy" data-copy={TOPIC_EMAILS.advisory}
+        data-track="email_copy" data-track-placement="advisory" aria-label={t(lang).footer.copyEmail + ' ' + TOPIC_EMAILS.advisory}>
+        {TOPIC_EMAILS.advisory} <span aria-hidden="true">⧉</span>
+      </button>
+    </div>
+
+    <section class="free" id="intro">
+      <div>
+        <h2>{d.free}</h2>
+        <p>{d.fit}</p>
+      </div>
+      <a class="text-link" href={calUrl('advisory', lang)} data-track="cta_book"
+        data-track-placement="advisory" target="_blank" rel="noopener noreferrer">{d.book} ↗</a>
+    </section>
+    <div class="references">
+      <span class="label">{d.related}</span>
+      <a class="text-link" href={local('/cases/yagni/')}>{d.codingProof} →</a>
+      <a class="text-link" href={local('/writing/what-one-pr-costs-us/')}>{d.cost} →</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .advisory {
+    --pad: clamp(18px, 2.6vw, 32px);
+    max-width: 1140px;
+    padding-block: clamp(24px, 4vw, 52px);
+    overflow-wrap: anywhere;
+  }
+  .intro, .heading, .free, .references, .terms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+  }
+  .intro { align-items: end; }
+  .intro > div { flex: 1 1 34rem; }
+  .intro p, .free p, .terms p { max-width: 68ch; }
+  .intro p { font-size: 1.1rem; }
+  .intro nav { display: grid; gap: 8px; justify-items: start; }
+  h1.section-title {
+    font-size: clamp(1.85rem, 4.4vw, 3.5rem);
+    margin-bottom: 12px;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  .offer, .free { margin-top: var(--pad); scroll-margin-top: 112px; }
+  .offer { padding: var(--pad); }
+  h2, h3 { line-height: 1.14; text-wrap: balance; }
+  h2 { font-size: clamp(1.45rem, 3vw, 2.15rem); letter-spacing: -.03em; }
+  h3, .free h2 { font-size: 1.3rem; margin-bottom: 10px; }
+  .heading strong, .metric {
+    font: 800 clamp(1.18rem, 2.3vw, 1.7rem) var(--font-mono);
+    white-space: nowrap;
+    letter-spacing: -.05em;
+  }
+  #call .heading strong, .metric { padding: 1px 9px; background: var(--cyan); color: #0a0a0a; }
+  .scope {
+    margin: 10px 0 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+    font: 700 .88rem/1.55 var(--font-mono);
+  }
+  .columns { display: grid; gap: var(--pad); }
+  #call .columns { grid-template-columns: 1fr 1fr; }
+  #diagnostics .request { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--pad); }
+  #diagnostics .brutal-btn { justify-self: start; grid-column: 1 / -1; }
+  .request { display: flex; flex-direction: column; align-items: start; gap: 16px; }
+  .request p { max-width: 75ch; font-size: 1.08rem; }
+  .brutal-btn { max-width: 100%; }
+  .note, .request .note, .terms { color: var(--ink-muted); font-size: .92rem; }
+  ul, ol { padding-left: 1.3em; }
+  ul { list-style: square; }
+  li + li { margin-top: 6px; }
+  ol li::marker { font-family: var(--font-mono); font-weight: 700; }
+  .plan { border-left: 2px solid var(--border); padding-left: var(--pad); }
+  .plan ul { margin-top: 10px; }
+  .guarantee {
+    margin-block: var(--pad);
+    border-left: 6px solid var(--cyan);
+    padding: 18px 22px;
+    background: var(--surface-alt);
+  }
+  .guarantee p + p { margin-top: 6px; }
+  details { border-block: 2px solid var(--border); }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 4px;
+    font: 700 .98rem/1.45 var(--font-mono);
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 1.45rem; line-height: 1; }
+  details[open] summary::after { content: '−'; }
+  summary:hover { color: #0a0a0a; background: var(--lime); }
+  summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .document { border-top: 1px solid var(--border); padding-block: var(--pad); }
+  dl { margin-block: 16px; }
+  dl > div {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 5px 22px;
+    border-bottom: 1px solid var(--surface-alt);
+    padding: 12px 0;
+  }
+  dt { font: 700 .86rem/1.5 var(--font-mono); }
+  .metric { font-size: 1rem; }
+  .process { padding-top: var(--pad); }
+  .terms { margin-top: 20px; }
+  .terms button { text-transform: none; font-size: .85rem; }
+  .free { border-block: 2px solid var(--border); padding-block: var(--pad); }
+  .references { justify-content: flex-start; margin-top: 22px; }
+  @media (max-width: 760px) {
+    .advisory { padding-inline: 16px; }
+    .intro nav { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: .85rem; }
+    .intro .section-kicker { display: none; }
+    .request { gap: 12px; }
+    .request p { font-size: 1rem; }
+    .intro p { font-size: 1rem; }
+    #call .columns, #diagnostics .request, dl > div { grid-template-columns: 1fr; }
+    .heading { gap: 8px 12px; }
+    .heading h2 { font-size: clamp(1.28rem, 5vw, 1.55rem); }
+    .scope { font-size: .8rem; margin: 8px 0 14px; padding-bottom: 12px; }
+    .plan { border: 0; border-top: 1px solid var(--border); padding: 18px 0 0; }
+    .guarantee { padding: 14px; }
+    .references { align-items: start; flex-direction: column; }
+  }
+</style>

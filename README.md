@@ -115,8 +115,9 @@ To track a new control, declare the event and its props (max 2) in `EVENTS` in `
 
 | Event | Props | Fires on |
 | --- | --- | --- |
-| `cta_book` | `placement` (nav, hero, footer, reader, build-story), `lang` | cal.com link |
-| `email_copy` / `email_click` | `placement` (hero, footer) | copy-email button / mailto link |
+| `cta_book` | `placement` (nav, hero, footer, reader, build-story, hire, research, advisory), `lang` | cal.com link |
+| `email_copy` | `placement` (hero, footer, advisory) | copy-email button |
+| `email_click` | `placement` (hero, footer, hire, advisory-call, advisory-diagnostics) | mailto link |
 | `cv_open` | `placement` (hero) | Click to open the CV PDF in a new tab |
 | `cv_download` | `placement` (footer) | Click to download the CV PDF |
 | `linkedin_click` | `placement` (hero, writing, footer) | LinkedIn profile link |
@@ -132,15 +133,17 @@ To track a new control, declare the event and its props (max 2) in `EVENTS` in `
 | `depth_switch` | `to` | Depth dial on a technical post: `plain` (for people) or `engineers` |
 | `quote_share` | `kind` | A passage selected on a post page shared as a `card` (image) or a `link` to it |
 | `section_view` | `section` (experience, writing, contact) | section top past 60% of the viewport, once per view |
-| `booking_confirmed` | `source` (nav, hero, footer, reader, build-story, unknown) | `/booked` after a cal.com redirect carrying a booking `uid`, once per booking |
+| `booking_confirmed` | `source` (nav, hero, footer, reader, build-story, hire, research, advisory, case, unknown) | `/booked` after a cal.com redirect carrying a booking `uid`, once per booking |
 
 `section_view` also fires for sections passed on the way: a nav jump to `#contact` smooth-scrolls past Experience and Writing, so they count too.
+
+The hire CTA opens the engineering interview, the study opens the research interview, and the other scheduling links are for introductions. Keep the paid URL out of the site. Send it privately after agreeing on the outcome and success criteria by email.
 
 Every cal.com link carries `?utm_source=rossev.dev&utm_medium=site&utm_content=<placement>`, built by `calUrl()`.
 
 ### Bookings
 
-cal.com sends visitors to `/booked` after they book: event type → Advanced → Redirect on booking → `https://rossev.dev/booked/`, with "Forward parameters" on. Without forwarding there is no `uid` and no `utm_content`, so no `booking_confirmed` is sent. The forwarded query also carries the booking (email, name, phone, guests...). A classic inline script in the page's `<head>` keeps only whether a `uid` is present and the `utm_content` placement (`bookingSource()`), then strips the whole query before the deferred Umami and Vercel scripts read the URL. Vercel's server logs still see the full redirect URL. Reschedules are not counted: cal.com forwards the booking page's `rescheduleUid`, and a non-empty one means no event.
+For links with a post-booking redirect, the destination is `https://rossev.dev/booked/` with "Forward parameters" enabled. Without forwarding there is no `uid` and no `utm_content`, so no `booking_confirmed` is sent. The forwarded query also carries the booking (email, name, phone, guests...). A classic inline script in the page's `<head>` keeps only whether a `uid` is present and the `utm_content` placement (`bookingSource()`), then strips the whole query before the deferred Umami and Vercel scripts read the URL. Vercel's server logs still see the full redirect URL. Reschedules are not counted: cal.com forwards the booking page's `rescheduleUid`, and a non-empty one means no event.
 
 Umami funnel: `cta_book` (event) → `booking_confirmed` (event). Use the event, not the `/booked` path: a reload re-counts the pageview, but the stripped URL has no `uid` to send the event again. `reader` and `build-story` bookings start on `/writing/*` and `/how-its-built/` (and their `/ru/` twins), so a `/` (path) first step makes it a home-only funnel; prepend it only for that. A booking made from a `/ru/` page carries `lang=ru` (`calUrl`); `/booked/` forwards it to `/ru/booked/` before anything is tracked.
 

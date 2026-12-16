@@ -21,10 +21,11 @@ export const en = {
       'Every merged PR of rossev.dev with its receipts: the test committed red first (all but the first PR), what was caught before merge, what Gleb decided, and links to the commits.',
     buildHeadline: 'How this site was built',
     hireTitle: 'Work with Gleb Rosev — Engineering and research',
-    hireDescription: 'Contact Gleb Rosev about engineering leadership, applied AI research, technical talks and workshops.',
+    hireDescription: 'Contact Gleb Rosev about engineering roles, technical advisory, applied AI research and workshops.',
     caseDescription: (company: string, period: string, summary: string) => `Architecture breakdown, ${company} (${period}): ${summary}`
   },
   nav: {
+    advisory: 'Advisory',
     research: 'Research',
     sections: 'Sections',
     experience: 'Experience',
@@ -63,12 +64,13 @@ export const en = {
     copiedDefault: 'COPIED TO CLIPBOARD'
   },
   hero: {
+    advisory: 'Paid technical consultations',
     firstName: 'GLEB',
     lastName: 'ROSEV',
     bookIntro: '30-MIN INTRO CALL ↗',
     viewCv: 'VIEW CV ↗',
     viewCvLabel: 'View CV (PDF, opens in a new tab)',
-    ctaNote: 'Let’s compare how your team evaluates agents or discuss a system you’re building.',
+    ctaNote: 'On a free intro call, we can discuss a role or how your team evaluates agents.',
     study: 'Where does work queue up when agents write the code?',
     join: 'Join the interview study →',
     copy: 'copy',
@@ -358,6 +360,8 @@ export const en = {
     engineers: 'ENGINEERS'
   },
   reader: {
+    costReview: 'Estimate the cost of a merged PR with me',
+    reviewBenchmark: 'Review your agent’s findings with me',
     historical: 'I wrote this while working at YAGNI. My role there ended on December 11, 2026.',
     header: '// ENGINEERING NOTE BRIEF //',
     close: 'CLOSE ×',
@@ -384,13 +388,98 @@ export const en = {
     yagni: 'How I built agent workflows at YAGNI →',
     reply: 'Reply to the invite with what your team is working on — I’ll come prepared.'
   },
+  advisory: {
+    title: 'Technical advisory',
+    description: 'Investigate one production issue with Gleb Rosev for $300 and get a written action plan, or request a $1,200 independent investigation with a detailed report.',
+    intro: 'I debug voice agents in production and measure the cost and quality of AI code review.',
+    formats: 'Choose a format',
+    other: 'Diagnostics',
+    call: {
+      title: 'Technical Debugging Session',
+      label: '60-minute working session · One technical problem · Written action plan',
+      scope: 'Bring a production issue your team is stuck on. We’ll trace what happened, narrow down the likely causes and decide what to test first.',
+      result: 'I’ll send a short written action plan your team can use immediately.',
+      action: 'Submit your problem',
+      start: 'I’ll assess the issue for free. We’ll agree on the outcome in writing before you pay.',
+      body: 'What is happening?\r\n\r\nWhat did you expect to happen?\r\n\r\nWhat have you already tried?\r\n\r\nWhat outcome would make this session valuable?\r\n\r\nWhat technical evidence is available?',
+      time: 'Up to 90 minutes of my time, including up to 15 minutes of preparation, 60 minutes together on Google Meet and the written plan.',
+      before: 'Before the session',
+      steps: [
+        'Email a short description, what you’ve tried and what redacted evidence you have. I’ll check the fit for free and tell you upfront if it needs a deeper investigation.',
+        'We’ll agree in writing on one measurable technical outcome and the criteria for success. Only then will I send a private link to book and pay. I confirm each booking manually.'
+      ],
+      during: 'During the session',
+      work: [
+        'Walk through your architecture, traces, logs or code.',
+        'Test assumptions and rule out unlikely causes.',
+        'Compare potential fixes and engineering trade-offs.',
+        'Design an experiment to verify the proposed change.'
+      ],
+      plan: 'What you receive',
+      items: [
+        'Key findings and the evidence behind them',
+        'Root-cause hypotheses in priority order',
+        'Recommended technical changes',
+        'Verification steps and success criteria',
+        'Risks and possible regressions'
+      ],
+      guarantee: 'Outcome guarantee',
+      refund: 'If we miss the outcome agreed in writing before payment, you’ll receive a full refund of $300.',
+      limit: 'For example, we might agree to specify which timestamps to log and what result would rule out speech synthesis as the source of a delay. I can’t promise to find the root cause or fix every bug. Your team implements and deploys changes.',
+      cancellation: 'This guarantee applies only to the debugging session. Booking cancellations follow a separate policy.'
+    },
+    example: 'See an example deliverable',
+    voice: {
+      title: 'Voice AI production debugging',
+      source: 'This example comes from an incident I investigated at Sully.ai. No paid consultation was involved.',
+      entries: [
+        ['Reported issue', 'Patients heard up to 15 seconds of silence after answering an outbound call.'],
+        ['Initial hypothesis', 'Speech synthesis (TTS) or the language model (LLM) was taking too long.'],
+        ['Root cause', 'The agent started playing the greeting while the phone was still ringing. The patient missed it.'],
+        ['Recommended action', 'Wait for the call provider to confirm the answer before starting playback.'],
+        ['Verification plan', 'Vary the pickup delay. For each test call, compare the answer timestamp with playback start. Check that the full greeting plays once, after pickup.']
+      ],
+      outcome: 'Actual production outcome',
+      metric: 'of silence after pickup',
+      link: 'Read the Sully.ai case study'
+    },
+    review: {
+      title: 'AI code review evaluation',
+      source: 'This example comes from my benchmark of eight models on five merged PRs at YAGNI.',
+      entries: [
+        ['Reported issue', 'The pipeline discarded reviews as parse errors, affecting the model rankings.'],
+        ['Evidence', 'Opus returned valid JSON after prose containing { db }. The parser started at the wrong brace. Sonnet received instructions to call tools in a pass with no tools.'],
+        ['Changes', 'Check the full response and alternative JSON boundaries before falling back to the last fenced block. Tell single-pass reviewers explicitly when no tools are available.'],
+        ['Verification', 'Replay the same PRs with the model pinned. Track failed reviews separately from precision and recall.'],
+        ['Measured result', 'Failed reviews fell from 3/15 to 0/15 for Opus and from 2/15 to 0/15 for Sonnet. These counts measure pipeline failures. Review accuracy needs a separate evaluation.']
+      ],
+      link: 'Read the benchmark'
+    },
+    diagnostics: {
+      title: 'Technical Diagnostics',
+      label: 'Independent investigation · Up to six hours total',
+      scope: 'I investigate one issue independently using up to three redacted call traces or one engineering workflow. The six hours include analysis, a 60-minute meeting with your team and writing the report.',
+      result: 'Within 48 hours of the meeting, I’ll send a detailed report with evidence, prioritized recommendations and steps to verify the changes.',
+      action: 'Request a technical investigation',
+      body: 'What should I investigate?\r\n\r\nHow often does it happen?\r\n\r\nWho is affected and how?\r\n\r\nWhich redacted traces or workflow details can you share?'
+    },
+    free: 'Free introduction',
+    fit: 'We can get to know each other, discuss working together and check whether my experience fits your problem. This call excludes technical investigation.',
+    book: 'Book an introduction',
+    privacy: 'Describe the evidence first. Please keep customer data, call recordings and credentials out of email.',
+    related: 'Related work',
+    codingProof: 'Agent workflows at YAGNI',
+    cost: 'Cost analysis of 950 PRs',
+    voiceLink: 'Get help tracing a voice agent failure',
+    codingLink: 'Investigate your coding workflow'
+  },
   hire: {
     home: '← Home',
     kicker: 'Work with me',
     title: 'Engineering and research',
     lead: 'I work on production AI systems and study what changes when teams delegate part of their work to agents.',
-    cta: 'BOOK A 30-MIN CALL ↗',
-    ctaLead: 'Send me a little context or book a conversation.',
+    cta: 'Book an engineering interview ↗',
+    ctaLead: 'Hiring for an engineering role? Choose a time to interview me. For other inquiries, select a topic above or email me.',
     qrCaption: 'On a laptop? Scan with your phone to save my contact or book from there.',
     qrLabel: 'QR code: rossev.dev/c, my contact card'
   },

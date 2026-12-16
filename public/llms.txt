@@ -22,9 +22,14 @@ I build distributed systems for voice and coding agents. At YAGNI, I built evalu
 
 ## Work with me (https://rossev.dev/hire/)
 - [Engineering leadership](https://rossev.dev/hire/#roles) — I’m open to Staff AI Engineer, Principal Engineer, AI Engineering Lead and Founding Engineer roles. Tell me about the team, the system and the decisions I would own.
+- [Technical advisory](https://rossev.dev/hire/#advisory) — I help teams trace failures in production voice calls and measure the time and cost of reviewing agent-written code.
 - [Research collaboration](https://rossev.dev/hire/#research) — I’m looking for engineering leaders to interview about how work moves from a ticket to production when agents write code. I’d also like to compare methods for evaluating agents and measuring cost per change.
 - [Talks and workshops](https://rossev.dev/hire/#talks) — I speak in English or Russian about evaluating code review agents, debugging voice systems and deciding when a human needs to step in. Tell me who will be in the room and what they’re trying to build.
-- Book a conversation: https://cal.com/rossev
+- Engineering interviews: https://cal.com/rossev/engineering-interview
+- Research interviews: https://cal.com/rossev/research-interview · research@rossev.dev
+- Technical Debugging Session ($300) and Technical Diagnostics ($1,200): https://rossev.dev/advisory/ · advisory@rossev.dev
+- For the $300 session, agree on a measurable outcome in writing before booking. A full refund applies if that outcome is missed.
+- Book an introductory conversation: https://cal.com/rossev
 
 ## Career Experience
 

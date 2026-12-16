@@ -146,8 +146,8 @@ export const PROFILE = {
     ru: 'Глеб Росев'
   },
   tagline: {
-    en: 'AI ENGINEER // PRODUCTION SYSTEMS & APPLIED RESEARCH',
-    ru: 'AI-ИНЖЕНЕР // ПРОДАКШЕН И ПРИКЛАДНЫЕ ИССЛЕДОВАНИЯ'
+    en: 'STAFF AI ENGINEER // APPLIED AI RESEARCHER',
+    ru: 'STAFF AI ENGINEER // ПРИКЛАДНЫЕ ИССЛЕДОВАНИЯ AI'
   },
   location: {
     en: 'Tbilisi, Georgia',
@@ -201,7 +201,18 @@ export const PROFILE = {
   ]
 };
 
-// Links on /hire are conversation topics, not commercial offers.
+export const TOPIC_EMAILS = {
+  advisory: 'advisory@rossev.dev',
+  research: 'research@rossev.dev'
+};
+
+// Only public booking paths belong here. Send paid links privately after qualification.
+export const CALENDARS = {
+  hire: PROFILE.calendar + '/engineering-interview',
+  research: PROFILE.calendar + '/research-interview'
+};
+
+// /hire introduces each topic. Paid formats and prices live on /advisory.
 export const TOPICS = [
   {
     id: 'roles',
@@ -211,6 +222,17 @@ export const TOPICS = [
       { href: '/gleb-rosev-cv.pdf', label: { en: 'CV (PDF)', ru: 'Резюме (PDF)' } },
       { href: '/cases/sully/', label: { en: 'Voice AI in production', ru: 'Голосовой AI в продакшене' } },
       { href: '/cases/yagni/', label: { en: 'Orchestrating coding agents', ru: 'Оркестрация кодинг-агентов' } }
+    ]
+  },
+  {
+    id: 'advisory',
+    name: { en: 'Technical advisory', ru: 'Технические консультации' },
+    text: {
+      en: 'I help teams trace failures in production voice calls and measure the time and cost of reviewing agent-written code.',
+      ru: 'Помогаю командам разобраться в сбоях голосовых агентов и оценить, сколько времени и денег уходит на проверку кода от агентов.'
+    },
+    proof: [
+      { href: '/advisory/', label: { en: 'Formats and pricing', ru: 'Форматы и цены' } }
     ]
   },
   {
