@@ -84,6 +84,7 @@ const jsonLd = {
                     <textarea name={'answer' + i} required={i === 0} maxlength="1500" rows={i === 0 ? 3 : 2}></textarea>
                   </label>
                 ))}
+                <p class="note storage">{d.storage}</p>
                 <button class="brutal-btn brutal-btn-lime" type="submit">{d.send} →</button>
                 <p class="status" role="status" aria-live="polite"></p>
                 <div hidden data-recovery>
@@ -258,6 +259,7 @@ const jsonLd = {
     resize: vertical;
   }
   form :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .storage { margin-bottom: 14px; }
   form button:disabled { opacity: .6; cursor: wait; }
   .status:not(:empty), [data-recovery] { margin-top: 12px; }
   [data-draft] { background: none; border: 0; cursor: pointer; color: inherit; }

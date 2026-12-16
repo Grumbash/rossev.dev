@@ -38,7 +38,7 @@ describe('identity', () => {
       const home = readFileSync('dist/' + prefix + 'index.html', 'utf8');
       expect(home).toContain(`href="mailto:${inbox}"`);
       expect(home).toContain(`data-copy="${inbox}"`);
-      expect(home).toContain('href="https://cal.com/rossev?');
+      expect(home).toContain('href="https://cal.com/rossev/intro?');
     }
   });
 

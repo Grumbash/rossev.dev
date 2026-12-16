@@ -396,6 +396,7 @@ export const en = {
     reviewProof: 'YAGNI · Tested eight review models on five merged PRs',
     reply: 'I’ll reply within one business day. I work from Tbilisi (UTC+4).',
     sendEmail: 'Use email instead',
+    storage: 'Your email and answers will be saved in my private Google Workspace so I can assess your request and reply.',
     requestTitle: 'Tell me about the issue',
     address: 'Your work email',
     optional: 'optional',
