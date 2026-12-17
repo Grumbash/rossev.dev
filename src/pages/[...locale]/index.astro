@@ -93,9 +93,12 @@ const jsonLd = {
       <section class="hero-section container">
         <div class="hero-grid">
           <div class="brutal-box hero-card">
-            <h1 class="hero-title">
-              {d.hero.firstName} <span class="hero-title-highlight">{d.hero.lastName}</span>
-            </h1>
+            <div class="hero-identity">
+              <h1 class="hero-title">
+                {d.hero.firstName} <span class="hero-title-highlight">{d.hero.lastName}</span>
+              </h1>
+              <img class="hero-portrait" src="/gleb-rosev-portrait.webp" width="384" height="384" alt="" />
+            </div>
 
             <div class="hero-role">
               {PROFILE.tagline[lang]}
