@@ -203,12 +203,11 @@ export const en = {
     regrowing: "Couldn't heal this one — regrowing from a single cell."
   },
   vad: {
-    kicker: 'TRY IT // VOICE ACTIVITY DETECTION',
+    kicker: 'BROWSER DEMO // VOICE ACTIVITY DETECTION',
     lead:
-      'At Sully the agent greeted callers while the line was still ringing, so they picked up to ~15 s of silence. The fix: wait until the person speaks, then greet. Here is that building block, running in your browser: Silero VAD v6, a 0.5 MB model that hears speech in 32 ms frames.',
-    beforeValue: '~15 s',
-    before: 'Sully, before the fix: dead air at pickup',
-    afterLabel: 'This model, on your device: time to notice your voice',
+      'How quickly can a model tell when you start speaking? Say “hello” to measure how long Silero VAD v6 takes to detect speech in your browser.',
+    frameLabel: 'Duration of one audio frame',
+    latencyLabel: 'Time to detect speech',
     start: 'Say hello',
     privacy: 'Audio stays on your device; nothing is recorded or sent.',
     asking: 'Allow the microphone to start.',
@@ -216,7 +215,7 @@ export const en = {
     calibrating: 'Measuring the room for a moment. Stay quiet…',
     listening: 'Listening. Say hello.',
     detected: 'Heard you after',
-    quiet: "Didn't hear anything for 15 s: about as long as a Sully caller waited. Try again closer to the mic.",
+    quiet: 'No speech detected in 15 seconds. Try again closer to the mic.',
     denied: 'Microphone access was blocked. Nothing was recorded. Allow it in the site settings to try.',
     nomic: 'No microphone found.',
     unsupported: "This browser can't run the demo: it needs microphone access and AudioWorklet.",
@@ -225,7 +224,7 @@ export const en = {
     ms: 'ms',
     compute: 'ms of compute for that frame on this device.',
     how:
-      'Measured from the 32 ms frame where your voice rose above the room to the model’s decision, plus the compute time. Your voice can start anywhere in that first frame, so it may read up to 32 ms high; the look-back stops at about a second. Mic and OS buffering before the page gets the audio are not counted. At Sully the win was not a faster model but the agent waiting for a voice instead of a ringing line.'
+      'The timer counts audio frames from the first rise above background noise through the frame where the model detects speech, then adds processing time for that last frame. It looks back up to one second. Frame boundaries can add up to 32 ms. The estimate excludes microphone and operating system buffering.'
   },
   writing: {
     beyond: 'Beyond the CV',
@@ -452,7 +451,7 @@ export const en = {
         ['Reported issue', 'Patients heard up to 15 seconds of silence after answering an outbound call.'],
         ['Evidence', 'Playback began while the phone was still ringing. A patient who picked up late missed the greeting.'],
         ['Ranked hypotheses', '1. Playback starts before answer. Check event order first. 2. Speech synthesis or the language model is slow. Check generation time if playback starts late.'],
-        ['Root cause', 'The agent could play the greeting before the provider confirmed the call was answered.'],
+        ['Root cause', 'When the agent started before the SIP participant joined the LiveKit room, it skipped the check for a confirmed answer.'],
         ['Recommended change', 'Wait for a confirmed answer. Play the greeting once per call and ignore duplicate answer events.'],
         ['Risks', 'A missing answer event could leave the agent waiting. Flag that state and cancel pending playback on hangup.']
       ],

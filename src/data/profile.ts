@@ -367,10 +367,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     stack: ['LiveKit', 'Twilio', 'Speechmatics', 'OpenAI / Claude / Gemini', 'TypeScript', 'Node.js', 'Agent Evals'],
     architecture: {
       en: {
-        challenge: 'Enterprise healthcare launches demand low-latency multilingual voice over live telephony and immediate root-cause visibility.',
-        solution: 'Engineered end-to-end voice & harness reliability layers spanning Twilio/LiveKit ingress, ASR/LLM orchestration, deterministic evals, and trace telemetry.',
+        challenge: 'Patients answered calls from the clinic and heard up to 15 seconds of silence. The agent had already played its greeting while the phone was still ringing.',
+        solution: 'I traced the problem to a race condition. If the agent started before the SIP participant joined the LiveKit room, it skipped the answer check. I changed the startup sequence so the agent waits for the participant to join and the call status to become “active” before greeting the patient.',
         outcomes: [
-          'Removed ~15 s of dead air at pickup on outbound calls: the agent was greeting the caller while the line was still ringing.',
+          'Silence after pickup fell from 15 seconds to zero. Patients heard the full greeting even when they answered late.',
           'Made agent dispatch reliable on LiveKit: retry-and-verify, no duplicate agents in one call, no silent calls.',
           'Designed UAE audio-residency guardrails so TTS and STT fallbacks stay within approved regional providers.'
         ],
@@ -381,10 +381,10 @@ export const CASE_STUDIES: CaseStudy[] = [
         ]
       },
       ru: {
-        challenge: 'Запуски у крупных медицинских клиентов требуют голоса на нескольких языках с минимальной задержкой по живой телефонии и мгновенного поиска причины любого сбоя.',
-        solution: 'Построил слой надёжности голосовых агентов и харнесса: от входа через Twilio/LiveKit и ASR (Speechmatics) до оркестрации LLM, детерминированных эвалов и трассировки.',
+        challenge: 'Иногда пациенты брали трубку и до 15 секунд слышали только тишину. Агент уже успевал произнести приветствие, пока шли гудки.',
+        solution: 'Причиной оказалась гонка при запуске. Если агент стартовал до подключения SIP-участника к комнате LiveKit, он пропускал проверку ответа. Я изменил порядок запуска. Сначала агент ждёт подключения участника, затем проверяет статус звонка и при переходе в «active» произносит приветствие.',
         outcomes: [
-          'Убрал ~15 с тишины после ответа на исходящих звонках: агент здоровался, пока ещё шли гудки.',
+          'Пауза после ответа сократилась с 15 секунд до нуля. Даже если пациент долго не брал трубку, он слышал приветствие целиком.',
           'Сделал диспетчеризацию агентов в LiveKit надёжной: retry-and-verify, без двойных агентов в звонке и без «немых» звонков.',
           'Спроектировал гардрейлы резидентности аудио в ОАЭ: фолбэки TTS и STT не уходят за пределы одобренных региональных провайдеров.'
         ],
