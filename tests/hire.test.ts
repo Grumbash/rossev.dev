@@ -40,6 +40,22 @@ describe('/hire page', () => {
     }
   });
 
+  test('the first section offers an interview, CV and direct email before the other topics', () => {
+    for (const l of ['en', 'ru'] as const) {
+      const main = html[l].split(/<main\b/)[1].split('</main>')[0];
+      const first = main.split('id="advisory"')[0].split('class="hire-jump"')[0];
+      expect(first).toContain('id="roles"');
+      expect(first).toContain(PROFILE.opportunities[l]);
+      expect(first).toContain(l === 'en' ? 'Book a 30-minute interview' : 'Собеседование на 30 минут');
+      expect(first).toContain('Google Meet');
+      expect(first).toContain('https://cal.com/rossev/engineering-interview?');
+      expect(first).toMatch(/<a\b[^>]*href="\/gleb-rosev-cv\.pdf"[^>]*target="_blank"/);
+      expect(first).toContain('href="mailto:gleb@rossev.dev"');
+      expect(first).not.toContain('data-letter=');
+      expect(first).not.toContain('expert-advisory-call');
+    }
+  });
+
   test('shows no prices: the first step is a call', () => {
     // The print-only CV (tests/print.test.ts) is a CV, not an offer: its "$10M+ in investment" is no price.
     for (const l of ['en', 'ru'] as const) expect(html[l].replace(/<section[^>]*class="print-cv"[\s\S]*?<\/section>/, '')).not.toMatch(/[$€₽]\s?\d|\d\s?(?:USD|EUR)/);

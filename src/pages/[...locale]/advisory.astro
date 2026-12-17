@@ -43,6 +43,10 @@ const jsonLd = {
         <span class="section-kicker">{PROFILE.name[lang]} / {t(lang).nav.advisory}</span>
         <h1 class="section-title">{d.title}</h1>
         <p>{d.intro}</p>
+        <div class="proof">
+          <a class="text-link" href={local(examples[0].href)}>{d.voiceProof} →</a>
+          <a class="text-link" href={local(examples[1].href)}>{d.reviewProof} →</a>
+        </div>
       </div>
       <nav aria-label={d.formats}>
         <a class="text-link" href="#diagnostics">{d.other} · {dollars(diagnostics.price)} ↓</a>
@@ -60,21 +64,45 @@ const jsonLd = {
         <div class="columns">
           <div class="request">
             <p>{copy.scope}</p>
-            <p>{key === 'call' ? <strong>{d.call.start}</strong> : copy.result}</p>
-            <a class:list={['brutal-btn', { 'brutal-btn-lime': key === 'call' }]}
-              href={request(copy.title + ' · ' + dollars(price), copy.body)}
-              data-track="email_click" data-track-placement={'advisory-' + key}>
-              {copy.action} ↗
-            </a>
+            <details class="intake">
+              <summary class:list={['brutal-btn', { 'brutal-btn-lime': key === 'call' }]}>{copy.action}</summary>
+              <form method="post" action="/api/submit-form" data-intake
+                data-pending={d.pending} data-success={d.success} data-failure={d.failure}
+                data-copied={d.copied} data-copy-fail={d.copyFail}>
+                <input type="hidden" name="service" value={key} />
+                <input type="hidden" name="lang" value={lang} />
+                <input type="text" name="website" hidden tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <h3>{d.requestTitle}</h3>
+                <p class="note">{d.privacy}</p>
+                <label>{d.address}
+                  <input type="email" name="email" autocomplete="email" required maxlength="254" />
+                </label>
+                {copy.body.split(/\r?\n\r?\n/).map((question, i) => (
+                  <label>
+                    <span>{question}</span>{i > 0 && <small> ({d.optional})</small>}
+                    <textarea name={'answer' + i} required={i === 0} maxlength="1500" rows={i === 0 ? 3 : 2}></textarea>
+                  </label>
+                ))}
+                <p class="note storage">{d.storage}</p>
+                <button class="brutal-btn brutal-btn-lime" type="submit">{d.send} →</button>
+                <p class="status" role="status" aria-live="polite"></p>
+                <div hidden data-recovery>
+                  <button class="text-link" type="button" data-draft>{d.copy}</button>
+                  <textarea readonly hidden aria-label={d.copy} rows="5"></textarea>
+                </div>
+              </form>
+            </details>
+            <a class="text-link" href={request(copy.title + ' · ' + dollars(price), copy.body)}
+              data-track="email_click" data-track-placement={'advisory-' + key}>{d.sendEmail} ↗</a>
+            <p><strong>{copy.start}</strong></p>
+            <p class="note">{d.reply}</p>
             {key === 'call' && <p class="note">{d.call.time}</p>}
           </div>
-          {key === 'call' && (
-            <section class="plan">
-              <h3>{d.call.plan}</h3>
-              <p>{copy.result}</p>
-              <ul>{d.call.items.map(item => <li>{item}</li>)}</ul>
-            </section>
-          )}
+          <section class="plan">
+            <h3>{copy.plan}</h3>
+            <p>{copy.result}</p>
+            <ul>{copy.items.map(item => <li>{item}</li>)}</ul>
+          </section>
         </div>
         {key === 'call' && (
           <>
@@ -85,23 +113,26 @@ const jsonLd = {
               <p class="note">{d.call.cancellation}</p>
             </section>
 
-            <details>
+            <details id="examples">
               <summary>{d.example}</summary>
-              {examples.map(({ copy: example, href }) => (
+              {examples.map(({ copy: example, href }, i) => (
                 <section class="document">
+                  <span class="section-kicker">{d.record} / 0{i + 1}</span>
                   <h3>{example.title}</h3>
                   <p class="note">{example.source}</p>
                   <dl>
                     {example.entries.map(([label, content]) => (
                       <div><dt>{label}</dt><dd>{content}</dd></div>
                     ))}
-                    {'metric' in example && (
-                      <div>
-                        <dt>{example.outcome}</dt>
-                        <dd><strong class="metric">{silence}</strong> {example.metric}</dd>
-                      </div>
-                    )}
                   </dl>
+                  <table>
+                    <thead><tr>{d.checks.map(label => <th scope="col">{label}</th>)}</tr></thead>
+                    <tbody>{example.tests.map(row => <tr>{row.map(cell => <td>{cell}</td>)}</tr>)}</tbody>
+                  </table>
+                  <div class="outcome">
+                    <strong>{example.outcome}</strong>
+                    <p>{i === 0 && <strong class="metric">{silence}</strong>} {example.metric}</p>
+                  </div>
                   <a class="text-link" href={local(href)}>{example.link} →</a>
                 </section>
               ))}
@@ -146,6 +177,10 @@ const jsonLd = {
   </div>
 </Base>
 
+<script>
+  import '../../scripts/advisory-form';
+</script>
+
 <style>
   .advisory {
     --pad: clamp(18px, 2.6vw, 32px);
@@ -188,10 +223,8 @@ const jsonLd = {
     border-bottom: 2px solid var(--border);
     font: 700 .88rem/1.55 var(--font-mono);
   }
-  .columns { display: grid; gap: var(--pad); }
-  #call .columns { grid-template-columns: 1fr 1fr; }
-  #diagnostics .request { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--pad); }
-  #diagnostics .brutal-btn { justify-self: start; grid-column: 1 / -1; }
+  .proof { display: grid; justify-items: start; gap: 6px; margin-top: 14px; font-size: .9rem; }
+  .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pad); }
   .request { display: flex; flex-direction: column; align-items: start; gap: 16px; }
   .request p { max-width: 75ch; font-size: 1.08rem; }
   .brutal-btn { max-width: 100%; }
@@ -209,7 +242,29 @@ const jsonLd = {
     background: var(--surface-alt);
   }
   .guarantee p + p { margin-top: 6px; }
-  details { border-block: 2px solid var(--border); }
+  .intake { width: 100%; }
+  .intake summary { width: fit-content; white-space: normal; text-align: left; }
+  form { margin-top: 18px; padding: 18px; background: var(--surface-alt); border: 2px solid var(--border); }
+  label { display: block; margin-block: 14px; font-weight: 700; }
+  small { color: var(--ink-muted); font-weight: 400; }
+  form input:not([hidden]), textarea:not([hidden]) {
+    display: block;
+    margin-top: 6px;
+    padding: 10px;
+    width: 100%;
+    font: 400 1rem/1.45 var(--font-display);
+    color: var(--ink);
+    background: var(--surface);
+    border: 2px solid var(--border);
+    resize: vertical;
+  }
+  form :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .storage { margin-bottom: 14px; }
+  form button:disabled { opacity: .6; cursor: wait; }
+  .status:not(:empty), [data-recovery] { margin-top: 12px; }
+  [data-draft] { background: none; border: 0; cursor: pointer; color: inherit; }
+  .guarantee p { max-width: 78ch; }
+  #examples { border-block: 2px solid var(--border); }
   summary {
     display: flex;
     justify-content: space-between;
@@ -235,6 +290,12 @@ const jsonLd = {
     padding: 12px 0;
   }
   dt { font: 700 .86rem/1.5 var(--font-mono); }
+  table { border-collapse: collapse; font-size: .94rem; line-height: 1.45; width: 100%; }
+  th, td { border: 1px solid var(--border); padding: 10px; vertical-align: top; text-align: left; }
+  th { font: 700 .86rem/1.45 var(--font-mono); background: var(--surface-alt); }
+  th:first-child { width: 38%; }
+  .outcome { padding: 14px; margin: 16px 0; border-left: 4px solid var(--cyan); background: var(--surface-alt); }
+  .outcome p { margin-top: 6px; }
   .metric { font-size: 1rem; }
   .process { padding-top: var(--pad); }
   .terms { margin-top: 20px; }
@@ -248,12 +309,13 @@ const jsonLd = {
     .request { gap: 12px; }
     .request p { font-size: 1rem; }
     .intro p { font-size: 1rem; }
-    #call .columns, #diagnostics .request, dl > div { grid-template-columns: 1fr; }
+    .columns, dl > div { grid-template-columns: 1fr; }
     .heading { gap: 8px 12px; }
     .heading h2 { font-size: clamp(1.28rem, 5vw, 1.55rem); }
     .scope { font-size: .8rem; margin: 8px 0 14px; padding-bottom: 12px; }
     .plan { border: 0; border-top: 1px solid var(--border); padding: 18px 0 0; }
-    .guarantee { padding: 14px; }
+    .guarantee, form { padding: 14px; }
+    th, td { padding: 7px; font-size: .84rem; }
     .references { align-items: start; flex-direction: column; }
   }
 </style>

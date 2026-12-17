@@ -20,6 +20,32 @@ for (const prefix of ['/', '/ru/']) {
       expect(readFileSync('dist/sitemap-0.xml', 'utf8')).toContain('https://rossev.dev' + route);
     });
 
+    test('shows experience before the offer, two scoped plans and an inline application for each format', () => {
+      const html = page(route);
+      const lead = html.split('id="call"')[0];
+      expect(lead).toContain('Sully.ai');
+      expect(lead).toContain('YAGNI');
+      const report = html.split('id="diagnostics"')[1].split('</article>')[0];
+      expect(report).toMatch(/one stage|один этап/i);
+      expect(report).toMatch(/60[- ](minute|минут)/);
+      expect(html).toMatch(/24 hours|24 часов/);
+      const samples = html.split('id="examples"')[1].split('</summary>')[1].split('</details>')[0].split('<h3').slice(1);
+      expect(samples.length).toBe(2);
+      for (const sample of samples) {
+        expect(sample).toMatch(/risks|риски/i);
+        expect(sample).toMatch(/hypotheses|гипотезы/i);
+        expect(sample).toMatch(/pass criteria|критерии проверки/i);
+      }
+      const forms = html.match(/<form\b[\s\S]*?<\/form>/g) || [];
+      expect(forms.length).toBe(2);
+      for (const form of forms) {
+        expect(form).toContain('method="post"');
+        expect(form).toContain('action="/api/submit-form"');
+        expect(form).toContain('type="email"');
+        expect(form).not.toContain('type="file"');
+      }
+    });
+
     test('a shared link previews the advisory offer', () => {
       const html = page(route);
       expect(html).toContain('property="og:image" content="https://rossev.dev/og/advisory.png"');
@@ -31,7 +57,7 @@ for (const prefix of ['/', '/ru/']) {
     test('two individually priced email requests, separate from the intro calendar', () => {
       const html = page(route);
       const calendars = links(html).filter(h => h.startsWith('https://cal.com/'));
-      expect(calendars.map(h => new URL(h).pathname)).toEqual(['/rossev']);
+      expect(calendars.map(h => new URL(h).pathname)).toEqual(['/rossev/intro']);
       expect(html).not.toContain('expert-advisory-call');
       expect(html).not.toMatch(/Expert (Advisory )?Call/i);
       const main = html.split(/<main\b/)[1].split('<footer')[0];

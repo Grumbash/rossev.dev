@@ -57,7 +57,7 @@ function generateLlmsTxt(): void {
     `- Research interviews: ${CALENDARS.research} · ${TOPIC_EMAILS.research}`,
     `- Technical Debugging Session ($300) and Technical Diagnostics ($1,200): https://rossev.dev/advisory/ · ${TOPIC_EMAILS.advisory}`,
     '- For the $300 session, agree on a measurable outcome in writing before booking. A full refund applies if that outcome is missed.',
-    `- Book an introductory conversation: ${PROFILE.calendar}`,
+    `- Free 20-minute introduction (no technical investigation): ${CALENDARS.intro}`,
     '',
     '## Career Experience',
     ''

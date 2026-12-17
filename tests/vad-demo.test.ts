@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { EVENTS } from '../src/scripts/analytics';
 import { t } from '../src/i18n';
 import { WEIGHTS_BYTES } from '../src/scripts/vad/model';
+import { FRAME_MS } from '../src/scripts/vad/onset';
 import { withChrome } from './fixtures/cdp';
 import { hasChrome } from './fixtures/probe';
 import { buildSite } from './fixtures/build';
@@ -55,10 +56,28 @@ describe('voice demo markup', () => {
         expect(html).toContain('data-vad-start');
         expect(html).toContain(d.start);
         expect(html).toContain(d.privacy);
-        expect(html).toContain(d.before);
+        expect(html).toContain(d.frameLabel);
+        expect(html).toContain(d.latencyLabel);
         // Every state has its copy in the page language, so the lazy chunk carries no strings.
         for (const phase of ['asking', 'loading', 'calibrating', 'listening', 'detected', 'quiet', 'denied', 'nomic', 'unsupported', 'savedata', 'error'])
           expect(html).toContain(`data-vad-msg="${phase}"`);
+      }
+    });
+
+    test(`the SIP answer check and the browser speech demo are separate in ${lang}`, () => {
+      const d = t(lang).vad;
+      for (const p of PAGES[lang]) {
+        const html = decode(read(p));
+        const demoStart = html.indexOf('<div class="vad-demo"');
+        expect(demoStart).toBeGreaterThan(0);
+        const incident = html.slice(0, demoStart);
+        expect(incident).toContain('SIP');
+        expect(incident).toContain(lang === 'en' ? 'answer check' : 'проверку ответа');
+        expect(incident).not.toContain('Silero');
+        const demo = html.slice(demoStart, html.indexOf(d.how, demoStart) + d.how.length);
+        expect(demo).toContain('Silero VAD');
+        expect(demo).toContain(`${FRAME_MS} ${d.ms}`);
+        expect(demo).not.toMatch(/Sully|SIP|LiveKit|~15/);
       }
     });
   }

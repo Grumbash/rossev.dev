@@ -20,7 +20,7 @@ export const en = {
     buildDescription:
       'Every merged PR of rossev.dev with its receipts: the test committed red first (all but the first PR), what was caught before merge, what Gleb decided, and links to the commits.',
     buildHeadline: 'How this site was built',
-    hireTitle: 'Work with Gleb Rosev — Engineering and research',
+    hireTitle: 'Hire Gleb Rosev — AI engineering',
     hireDescription: 'Contact Gleb Rosev about engineering roles, technical advisory, applied AI research and workshops.',
     caseDescription: (company: string, period: string, summary: string) => `Architecture breakdown, ${company} (${period}): ${summary}`
   },
@@ -31,13 +31,13 @@ export const en = {
     experience: 'Experience',
     writing: 'Writing',
     contact: 'Contact',
-    hire: 'Work with me',
+    hire: 'Hire me',
     // The theme button names the mode it is in; AUTO follows the system (scripts/theme.ts).
     themeAuto: 'THEME: AUTO',
     themeLight: 'THEME: LIGHT',
     themeDark: 'THEME: DARK',
     themeTitle: 'Theme: auto (as your system), light or dark',
-    bookCall: 'BOOK A CALL ↗',
+    bookCall: '20-MIN INTRO ↗',
     // Label of a link to this language, in this language (the switch on every other locale's pages).
     readIn: 'Read in English',
     current: 'Current language: English'
@@ -46,7 +46,7 @@ export const en = {
     kicker: 'Contact',
     title: 'Let’s talk',
     lead: 'Always happy to connect with founders, engineering leaders, and builders working on production AI agents and distributed systems.',
-    bookCall: 'BOOK A 30-MIN CALL ↗',
+    bookCall: 'BOOK A 20-MIN INTRO ↗',
     copyEmail: 'COPY EMAIL',
     cv: 'CV (PDF) ↓',
     howBuilt: 'How this site was built',
@@ -64,13 +64,12 @@ export const en = {
     copiedDefault: 'COPIED TO CLIPBOARD'
   },
   hero: {
-    advisory: 'Paid technical consultations',
+    advisory: 'Technical advisory',
     firstName: 'GLEB',
     lastName: 'ROSEV',
-    bookIntro: '30-MIN INTRO CALL ↗',
+    hire: 'HIRE ME',
     viewCv: 'VIEW CV ↗',
     viewCvLabel: 'View CV (PDF, opens in a new tab)',
-    ctaNote: 'On a free intro call, we can discuss a role or how your team evaluates agents.',
     study: 'Where does work queue up when agents write the code?',
     join: 'Join the interview study →',
     copy: 'copy',
@@ -204,12 +203,11 @@ export const en = {
     regrowing: "Couldn't heal this one — regrowing from a single cell."
   },
   vad: {
-    kicker: 'TRY IT // VOICE ACTIVITY DETECTION',
+    kicker: 'BROWSER DEMO // VOICE ACTIVITY DETECTION',
     lead:
-      'At Sully the agent greeted callers while the line was still ringing, so they picked up to ~15 s of silence. The fix: wait until the person speaks, then greet. Here is that building block, running in your browser: Silero VAD v6, a 0.5 MB model that hears speech in 32 ms frames.',
-    beforeValue: '~15 s',
-    before: 'Sully, before the fix: dead air at pickup',
-    afterLabel: 'This model, on your device: time to notice your voice',
+      'How quickly can a model tell when you start speaking? Say “hello” to measure how long Silero VAD v6 takes to detect speech in your browser.',
+    frameLabel: 'Duration of one audio frame',
+    latencyLabel: 'Time to detect speech',
     start: 'Say hello',
     privacy: 'Audio stays on your device; nothing is recorded or sent.',
     asking: 'Allow the microphone to start.',
@@ -217,7 +215,7 @@ export const en = {
     calibrating: 'Measuring the room for a moment. Stay quiet…',
     listening: 'Listening. Say hello.',
     detected: 'Heard you after',
-    quiet: "Didn't hear anything for 15 s: about as long as a Sully caller waited. Try again closer to the mic.",
+    quiet: 'No speech detected in 15 seconds. Try again closer to the mic.',
     denied: 'Microphone access was blocked. Nothing was recorded. Allow it in the site settings to try.',
     nomic: 'No microphone found.',
     unsupported: "This browser can't run the demo: it needs microphone access and AudioWorklet.",
@@ -226,7 +224,7 @@ export const en = {
     ms: 'ms',
     compute: 'ms of compute for that frame on this device.',
     how:
-      'Measured from the 32 ms frame where your voice rose above the room to the model’s decision, plus the compute time. Your voice can start anywhere in that first frame, so it may read up to 32 ms high; the look-back stops at about a second. Mic and OS buffering before the page gets the audio are not counted. At Sully the win was not a faster model but the agent waiting for a voice instead of a ringing line.'
+      'The timer counts audio frames from the first rise above background noise through the frame where the model detects speech, then adds processing time for that last frame. It looks back up to one second. Frame boundaries can add up to 32 ms. The estimate excludes microphone and operating system buffering.'
   },
   writing: {
     beyond: 'Beyond the CV',
@@ -368,7 +366,7 @@ export const en = {
     next: 'NEXT:',
     copyLink: 'COPY LINK',
     follow: 'Follow on LinkedIn ↗',
-    cta: 'Building agents that need to work in prod? 30-min intro call →'
+    cta: 'Building agents that need to work in prod? 20-min intro call →'
   },
   blueprint: {
     header: 'SYSTEM ARCHITECTURE //',
@@ -391,21 +389,38 @@ export const en = {
   advisory: {
     title: 'Technical advisory',
     description: 'Investigate one production issue with Gleb Rosev for $300 and get a written action plan, or request a $1,200 independent investigation with a detailed report.',
-    intro: 'I debug voice agents in production and measure the cost and quality of AI code review.',
+    intro: 'I help teams investigate production voice failures and unreliable AI code reviews.',
+    voiceProof: 'Sully.ai · Traced a 15-second silence to a greeting that played before pickup',
+    reviewProof: 'YAGNI · Tested eight review models on five merged PRs',
+    reply: 'I’ll reply within one business day. I work from Tbilisi (UTC+4).',
+    sendEmail: 'Use email instead',
+    storage: 'Your email and answers will be saved in my private Google Workspace so I can assess your request and reply.',
+    requestTitle: 'Tell me about the issue',
+    address: 'Your work email',
+    optional: 'optional',
+    send: 'Send request',
+    pending: 'Sending…',
+    success: 'Request received. I’ll reply to your email within one business day.',
+    failure: 'I couldn’t confirm delivery. Your text is still here. Try again or send it by email.',
+    copy: 'Copy request',
+    copied: 'Request copied',
+    copyFail: 'Select the text below and copy it into your email.',
+    record: 'Example action plan',
+    checks: ['Test', 'Pass criteria'],
     formats: 'Choose a format',
     other: 'Diagnostics',
     call: {
       title: 'Technical Debugging Session',
       label: '60-minute working session · One technical problem · Written action plan',
-      scope: 'Bring a production issue your team is stuck on. We’ll trace what happened, narrow down the likely causes and decide what to test first.',
-      result: 'I’ll send a short written action plan your team can use immediately.',
+      scope: 'Bring one symptom and a redacted trace, log or code sample. We’ll use it to rank likely causes and design a test that tells your team what to change next.',
+      result: 'Within 24 hours of the session, I’ll send a one-page action plan your team can work from.',
       action: 'Submit your problem',
       start: 'I’ll assess the issue for free. We’ll agree on the outcome in writing before you pay.',
       body: 'What is happening?\r\n\r\nWhat did you expect to happen?\r\n\r\nWhat have you already tried?\r\n\r\nWhat outcome would make this session valuable?\r\n\r\nWhat technical evidence is available?',
-      time: 'Up to 90 minutes of my time, including up to 15 minutes of preparation, 60 minutes together on Google Meet and the written plan.',
+      time: 'Up to 15 minutes of preparation, 60 minutes together on Google Meet and a written plan. Up to 90 minutes in total.',
       before: 'Before the session',
       steps: [
-        'Email a short description, what you’ve tried and what redacted evidence you have. I’ll check the fit for free and tell you upfront if it needs a deeper investigation.',
+        'Describe the issue, what you’ve tried and what evidence is available. We’ll decide what to redact and share. I’ll check the fit for free and tell you upfront if it needs a deeper investigation.',
         'We’ll agree in writing on one measurable technical outcome and the criteria for success. Only then will I send a private link to book and pay. I confirm each booking manually.'
       ],
       during: 'During the session',
@@ -425,48 +440,70 @@ export const en = {
       ],
       guarantee: 'Outcome guarantee',
       refund: 'If we miss the outcome agreed in writing before payment, you’ll receive a full refund of $300.',
-      limit: 'For example, we might agree to specify which timestamps to log and what result would rule out speech synthesis as the source of a delay. I can’t promise to find the root cause or fix every bug. Your team implements and deploys changes.',
-      cancellation: 'This guarantee applies only to the debugging session. Booking cancellations follow a separate policy.'
+      limit: 'For example, we could agree on a test that distinguishes a late audio response from a greeting played too early. The plan must name the events to compare, the expected order and the next step for each result.',
+      cancellation: 'The guarantee covers only the agreed outcome of the $300 session. Finding the root cause or fixing a bug may take further work. Your team owns implementation and deployment. Booking cancellations follow a separate policy.'
     },
     example: 'See an example deliverable',
     voice: {
-      title: 'Voice AI production debugging',
-      source: 'This example comes from an incident I investigated at Sully.ai. No paid consultation was involved.',
+      title: 'Voice AI · Silence after pickup',
+      source: 'An illustrative plan based on a production incident I investigated at Sully.ai. This was not a paid session. The checks below show how a team could verify the fix.',
       entries: [
         ['Reported issue', 'Patients heard up to 15 seconds of silence after answering an outbound call.'],
-        ['Initial hypothesis', 'Speech synthesis (TTS) or the language model (LLM) was taking too long.'],
-        ['Root cause', 'The agent started playing the greeting while the phone was still ringing. The patient missed it.'],
-        ['Recommended action', 'Wait for the call provider to confirm the answer before starting playback.'],
-        ['Verification plan', 'Vary the pickup delay. For each test call, compare the answer timestamp with playback start. Check that the full greeting plays once, after pickup.']
+        ['Evidence', 'Playback began while the phone was still ringing. A patient who picked up late missed the greeting.'],
+        ['Ranked hypotheses', '1. Playback starts before answer. Check event order first. 2. Speech synthesis or the language model is slow. Check generation time if playback starts late.'],
+        ['Root cause', 'When the agent started before the SIP participant joined the LiveKit room, it skipped the check for a confirmed answer.'],
+        ['Recommended change', 'Wait for a confirmed answer. Play the greeting once per call and ignore duplicate answer events.'],
+        ['Risks', 'A missing answer event could leave the agent waiting. Flag that state and cancel pending playback on hangup.']
       ],
-      outcome: 'Actual production outcome',
-      metric: 'of silence after pickup',
+      tests: [
+        ['Answer immediately, then repeat with delayed pickup', 'Compare answer and playback timestamps. The complete greeting plays once, after pickup, at every delay.'],
+        ['Repeat the answer event', 'The greeting does not restart.'],
+        ['Hang up while ringing', 'No audio plays and no greeting remains queued.']
+      ],
+      outcome: 'Historical production outcome',
+      metric: 'of silence caused by the missed greeting',
       link: 'Read the Sully.ai case study'
     },
     review: {
-      title: 'AI code review evaluation',
-      source: 'This example comes from my benchmark of eight models on five merged PRs at YAGNI.',
+      title: 'AI code review · Missing reviews',
+      source: 'An illustrative plan based on my YAGNI benchmark of eight models on five merged PRs. The measured results come from that research.',
       entries: [
-        ['Reported issue', 'The pipeline discarded reviews as parse errors, affecting the model rankings.'],
-        ['Evidence', 'Opus returned valid JSON after prose containing { db }. The parser started at the wrong brace. Sonnet received instructions to call tools in a pass with no tools.'],
-        ['Changes', 'Check the full response and alternative JSON boundaries before falling back to the last fenced block. Tell single-pass reviewers explicitly when no tools are available.'],
-        ['Verification', 'Replay the same PRs with the model pinned. Track failed reviews separately from precision and recall.'],
-        ['Measured result', 'Failed reviews fell from 3/15 to 0/15 for Opus and from 2/15 to 0/15 for Sonnet. These counts measure pipeline failures. Review accuracy needs a separate evaluation.']
+        ['Reported issue', 'The pipeline discarded reviews as parse failures, distorting model comparisons.'],
+        ['Evidence', 'Opus returned valid JSON after prose containing { db }. Sonnet was asked to call tools during a tool-free pass. One earlier Sonnet response was not retained.'],
+        ['Ranked hypotheses', '1. The parser selects the wrong braces. Replay a saved response. 2. The prompt requires unavailable tools. Compare runs with and without those instructions.'],
+        ['Recommended change', 'Check the entire response and alternative JSON boundaries before trying the last fenced block. State explicitly when tools are unavailable.'],
+        ['Risks', 'An example JSON block can be mistaken for the final review. Track parse failures separately from precision and recall.'],
+        ['Replay', 'Keep the model fixed and repeat the same five PRs three times. Inspect failures against the original response.']
       ],
+      tests: [
+        ['Prose with braces before a valid review', 'The parser returns the review.'],
+        ['Example in a code block, real answer below', 'Only the final answer is scored.'],
+        ['Run without tools', 'The reviewer can return a complete review without requesting a tool.']
+      ],
+      outcome: 'Measured in the benchmark',
+      metric: 'Failed reviews fell from 3/15 to 0/15 for Opus and from 2/15 to 0/15 for Sonnet. These counts do not measure review accuracy.',
       link: 'Read the benchmark'
     },
     diagnostics: {
       title: 'Technical Diagnostics',
-      label: 'Independent investigation · Up to six hours total',
-      scope: 'I investigate one issue independently using up to three redacted call traces or one engineering workflow. The six hours include analysis, a 60-minute meeting with your team and writing the report.',
-      result: 'Within 48 hours of the meeting, I’ll send a detailed report with evidence, prioritized recommendations and steps to verify the changes.',
+      label: 'Independent investigation · One failure mode · Up to six hours total',
+      scope: 'I investigate one failure using up to three redacted call traces or one stage of an engineering workflow, such as model routing, review parsing or evaluation.',
+      start: 'Before we start, we’ll agree in writing on the question, available evidence, scope and payment terms. The six hours cover analysis, a 60-minute team meeting and the report.',
+      result: 'Within 48 hours of the meeting, I’ll send a detailed report your team can use to decide what to change first.',
+      plan: 'Investigation report',
+      items: [
+        'Evidence for and against each likely cause',
+        'Findings, open questions and limits of the data',
+        'Prioritized recommendations and engineering trade-offs',
+        'Verification steps and regression checks'
+      ],
       action: 'Request a technical investigation',
       body: 'What should I investigate?\r\n\r\nHow often does it happen?\r\n\r\nWho is affected and how?\r\n\r\nWhich redacted traces or workflow details can you share?'
     },
-    free: 'Free introduction',
+    free: 'Free 20-minute introduction',
     fit: 'We can get to know each other, discuss working together and check whether my experience fits your problem. This call excludes technical investigation.',
-    book: 'Book an introduction',
-    privacy: 'Describe the evidence first. Please keep customer data, call recordings and credentials out of email.',
+    book: 'Book a 20-minute introduction',
+    privacy: 'Describe the evidence only. Leave out personal data, recordings, credentials, source code and raw logs.',
     related: 'Related work',
     codingProof: 'Agent workflows at YAGNI',
     cost: 'Cost analysis of 950 PRs',
@@ -475,11 +512,12 @@ export const en = {
   },
   hire: {
     home: '← Home',
-    kicker: 'Work with me',
-    title: 'Engineering and research',
-    lead: 'I work on production AI systems and study what changes when teams delegate part of their work to agents.',
-    cta: 'Book an engineering interview ↗',
-    ctaLead: 'Hiring for an engineering role? Choose a time to interview me. For other inquiries, select a topic above or email me.',
+    title: 'Interested in hiring me?',
+    cta: 'Book a 30-minute interview ↗',
+    format: 'Free · Google Meet',
+    email: 'Email me',
+    other: 'Other ways to work together',
+    ctaLead: 'Select a topic above to start an email about a consultation, a research project or a talk.',
     qrCaption: 'On a laptop? Scan with your phone to save my contact or book from there.',
     qrLabel: 'QR code: rossev.dev/c, my contact card'
   },
@@ -500,7 +538,7 @@ export const en = {
   card: {
     title: 'Gleb Rosev — contact card',
     role: 'AI engineer working on production agents, evaluation and reliability.',
-    book: 'Book a 30-min call',
+    book: 'Book a 20-min introduction',
     save: 'Save contact',
     saveHint: 'Adds my name, phone and email to your contacts (vCard).',
     email: 'Email',
@@ -556,6 +594,6 @@ export const en = {
     files: 'files',
     commits: 'commits',
     ctaLead: 'If you build with agents and want a loop like this on your repo, happy to talk it through.',
-    cta: 'BOOK A 30-MIN CALL ↗'
+    cta: 'BOOK A 20-MIN INTRO ↗'
   }
 } as const;

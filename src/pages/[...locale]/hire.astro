@@ -10,6 +10,7 @@ export const getStaticPaths = localeStaticPaths;
 const lang = localeOf(Astro.params.locale);
 const d = t(lang);
 const h = d.hire;
+const [roles, ...otherTopics] = TOPICS;
 
 const SITE = 'https://rossev.dev/';
 const PERSON_ID = `${SITE}#person`;
@@ -46,16 +47,44 @@ const jsonLd = {
     <div class="container hire-wrap">
       <a class="text-link hire-back" href={localePath(lang, '/')}>{h.home}</a>
 
-      <span class="section-kicker">{h.kicker}</span>
-      <h1 class="section-title">{h.title}</h1>
-      <p class="hire-lead">{h.lead}</p>
+      <article id={roles.id} class="brutal-box hire-card hiring" data-email={PROFILE.email}>
+        <span class="section-kicker">{PROFILE.name[lang]} / <span data-topic-name>{roles.name[lang]}</span></span>
+        <h1 class="section-title">{h.title}</h1>
+        <p class="hire-lead">{roles.text[lang]}</p>
 
-      <nav class="hire-jump" aria-label={h.kicker}>
-        {TOPICS.map((topic) => <a class="text-link" href={`#${topic.id}`}>{topic.name[lang]}</a>)}
+        <div class="interview">
+          <a
+            href={calUrl('hire', lang)}
+            data-track="cta_book"
+            data-track-placement="hire"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="brutal-btn brutal-btn-lime"
+          >
+            {h.cta}
+          </a>
+          <span>{h.format}</span>
+        </div>
+        <div class="hire-proof">
+          <a href="/gleb-rosev-cv.pdf" target="_blank" rel="noopener noreferrer" class="text-link"
+            aria-label={d.hero.viewCvLabel} data-track="cv_open" data-track-placement="hire">{d.hero.viewCv}</a>
+          <a href={`mailto:${PROFILE.email}`} class="text-link"
+            data-track="email_click" data-track-placement="roles">{h.email} ↗</a>
+        </div>
+        <div class="hire-proof evidence">
+          {roles.proof.map(link => (
+            <a class="text-link" href={proofHref(link.href)}>{link.label[lang]} →</a>
+          ))}
+        </div>
+      </article>
+
+      <h2 class="other-title">{h.other}</h2>
+      <nav class="hire-jump" aria-label={h.other}>
+        {otherTopics.map((topic) => <a class="text-link" href={`#${topic.id}`}>{topic.name[lang]}</a>)}
       </nav>
 
       <div class="hire-offers">
-        {TOPICS.map((topic) => (
+        {otherTopics.map((topic) => (
           <article class="brutal-box hire-card" id={topic.id}
             data-email={topic.id === 'advisory' || topic.id === 'research' ? TOPIC_EMAILS[topic.id] : PROFILE.email}>
             <h2 class="hire-card-title">{topic.name[lang]}</h2>
@@ -73,16 +102,6 @@ const jsonLd = {
         <div>
           <p class="hire-lead">{h.ctaLead}</p>
           <div class="hero-actions">
-            <a
-              href={calUrl('hire', lang)}
-              data-track="cta_book"
-              data-track-placement="hire"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="brutal-btn brutal-btn-lime"
-            >
-              {h.cta}
-            </a>
             {/* The letter starts itself from what this browser read (scripts/letter.ts). */}
             <a
               href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(d.letter.subject)}`}
@@ -164,6 +183,32 @@ const jsonLd = {
     gap: 8px 20px;
     margin-top: 14px;
   }
+  .hiring {
+    padding: clamp(20px, 4vw, 36px);
+    overflow-wrap: anywhere;
+  }
+  .hiring h1 { text-wrap: balance; }
+  .interview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin: 22px 0 18px;
+  }
+  .interview span { font: 700 .85rem/1.4 var(--font-mono); color: var(--ink-muted); }
+  .interview a { max-width: 100%; }
+  .evidence {
+    border-top: 2px solid var(--border);
+    margin-top: 22px;
+    padding-top: 16px;
+    font-size: .95rem;
+  }
+  .other-title {
+    margin-top: 42px;
+    font-size: 1.45rem;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+  }
   .hire-cta {
     margin-top: 40px;
     border-top: 2px solid var(--border);
@@ -205,6 +250,12 @@ const jsonLd = {
   }
 
   @media (max-width: 640px) {
+    .section-block { padding-block: 22px; }
+    .hire-wrap { padding-inline: 16px; }
+    .hiring h1 { font-size: clamp(1.45rem, 6.6vw, 1.85rem); }
+    .hire-lead { font-size: 1rem; }
+    .interview a { padding: 12px 10px; text-align: center; justify-content: center; width: 100%; }
+    .interview span { width: 100%; text-align: center; }
     .hire-card {
       padding: 14px;
     }

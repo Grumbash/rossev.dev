@@ -1,7 +1,7 @@
 // Funnel analytics: Umami Cloud custom events (Vercel Hobby has pageviews only).
 // Markup opts in with data-track="<event>" plus data-track-<prop>="<value>";
 // one delegated listener sends them, so HTMX-swapped partials work too.
-import { CALENDARS, PROFILE } from '../data/profile';
+import { CALENDARS } from '../data/profile';
 
 // Every event and its props (max 2). Add a control here before tagging it.
 export const EVENTS = {
@@ -10,9 +10,11 @@ export const EVENTS = {
   cta_book: ['placement', 'lang'],
   // "copy email" button. placement: hero|footer|advisory
   email_copy: ['placement'],
-  // mailto: link. placement: hero|footer|hire|advisory-call|advisory-diagnostics
+  // mailto: link. placement: hero|footer|hire|roles|advisory-call|advisory-diagnostics
   email_click: ['placement'],
-  // CV link clicks: open the PDF from the hero or download it from the footer.
+  // Internal navigation to the hiring page. A booking click is tracked separately there.
+  hire_click: ['placement'],
+  // CV link clicks: open the PDF from the hero or hiring page, or download it from the footer.
   cv_open: ['placement'],
   cv_download: ['placement'],
   // LinkedIn profile link. placement: hero|writing|footer|reader
@@ -113,7 +115,7 @@ export function eventFromDataset(dataset: Record<string, string | undefined>): {
 // `lang`: the page's locale, when not English. cal.com forwards it to /booked/, which sends the
 // visitor on to the confirmation page in their language (/ru/booked/).
 export function calUrl(placement: Placement, lang = 'en'): string {
-  const url = new URL(placement === 'hire' || placement === 'research' ? CALENDARS[placement] : PROFILE.calendar);
+  const url = new URL(placement === 'hire' || placement === 'research' ? CALENDARS[placement] : CALENDARS.intro);
   url.searchParams.set('utm_source', 'rossev.dev');
   url.searchParams.set('utm_medium', 'site');
   url.searchParams.set('utm_content', placement);

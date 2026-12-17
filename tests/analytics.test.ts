@@ -3,7 +3,7 @@
 // Unit part checks the helper; markup part checks the built output, not the source.
 import { afterEach, beforeAll, describe, expect, setDefaultTimeout, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { EVENTS, calUrl, eventFromDataset, track, trackOnce } from '../src/scripts/analytics';
+import { EVENTS, PLACEMENTS, calUrl, eventFromDataset, track, trackOnce } from '../src/scripts/analytics';
 import { buildSite } from './fixtures/build';
 
 setDefaultTimeout(120_000);
@@ -66,6 +66,14 @@ describe('helper', () => {
     expect(eventFromDataset({ track: 'toolbox_copy' })).toEqual({ name: 'toolbox_copy', props: undefined });
     expect(eventFromDataset({ track: 'cta_bok', trackPlacement: 'nav' })).toBeNull();
     expect(eventFromDataset({})).toBeNull();
+  });
+
+  test('every booking placement uses a specific work calendar', () => {
+    for (const placement of PLACEMENTS) {
+      const path = placement === 'hire' ? 'engineering-interview' : placement === 'research' ? 'research-interview' : 'intro';
+      expect(new URL(calUrl(placement)).pathname).toBe('/rossev/' + path);
+    }
+    expect(readFileSync('dist/llms.txt', 'utf8')).toContain('https://cal.com/rossev/intro');
   });
 
   test('calUrl adds UTM with the placement', () => {
@@ -272,7 +280,7 @@ describe('built markup', () => {
 
   test('every cal.com link carries UTM and a matching cta_book placement', () => {
     const cal = page.filter((t) => t.attrs.href?.includes('cal.com'));
-    expect(cal.length).toBe(3);
+    expect(cal.length).toBe(2);
     for (const t of cal) {
       const u = new URL(t.attrs.href);
       expect(u.searchParams.get('utm_source')).toBe('rossev.dev');
@@ -280,7 +288,9 @@ describe('built markup', () => {
       expect(t.attrs['data-track']).toBe('cta_book');
       expect(u.searchParams.get('utm_content')).toBe(t.attrs['data-track-placement']);
     }
-    expect(values(cal, 'placement')).toEqual(['footer', 'hero', 'nav']);
+    expect(values(cal, 'placement')).toEqual(['footer', 'nav']);
+    expect(cal.every(t => new URL(t.attrs.href).pathname === '/rossev/intro')).toBe(true);
+    expect(values(tracked(page, 'hire_click'), 'placement')).toEqual(['hero']);
   });
 
   test('contact controls are tracked with their placement', () => {

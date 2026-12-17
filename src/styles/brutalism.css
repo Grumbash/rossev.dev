@@ -383,13 +383,12 @@ a {
   margin: 10px 0 16px;
 }
 
-/* Topics for the intro call */
+/* Secondary destinations below the hiring actions. */
 .hero-cta-note {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  line-height: 1.45;
-  color: var(--ink-muted);
-  max-width: 60ch;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font: .8rem/1.5 var(--font-mono);
   margin-bottom: 20px;
 }
 
@@ -1597,49 +1596,27 @@ html[data-theme="dark"] .zone-beyond .filter-tab.active {
     box-sizing: border-box;
   }
 
-  /* Two-row mobile sticky header: Top = Logo + Controls, Bottom = Swipeable Section Chips */
-  .nav-inner {
-    padding: 10px 16px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px 12px;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-  .brand-logo {
-    order: 1;
-    font-size: 0.95rem;
-  }
-  .nav-controls {
-    order: 2;
-    gap: 4px;
-  }
-  .ctrl-btn {
-    padding: 5px 8px;
-    font-size: 0.72rem;
-  }
+  /* Keep all six destinations visible, including the active one. */
+  .nav-inner { padding: 8px 16px; gap: 6px; }
+  .brand-logo { font-size: .95rem; }
+  .nav-controls { gap: 4px; }
+  .ctrl-btn { padding: 6px; }
   .nav-links {
-    order: 3;
+    order: 1;
     width: 100%;
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 6px;
-    padding: 2px 0 4px 0;
+    justify-content: space-between;
+    gap: 2px;
   }
-  .nav-links::-webkit-scrollbar {
-    display: none;
+  .nav-link { font-size: .7rem; padding: 7px 2px; }
+  .nav-link[aria-current] { background: var(--ink); color: var(--bg); }
+  @media (max-width: 560px) {
+    .nav-links { display: grid; grid-template-columns: 1fr auto 1fr; }
+    .nav-link { text-align: center; }
+    .nav-controls .brutal-btn { display: none; }
   }
-  .nav-link {
-    white-space: nowrap;
-    flex-shrink: 0;
-    padding: 5px 10px;
-    font-size: 0.7rem;
+  @media (max-width: 374px) {
+    .brand-logo span + span { display: none; }
+    .nav-link { font-size: .65rem; }
   }
 
   /* Compact 3D Isometric Stage on Mobile */
@@ -1674,21 +1651,8 @@ html[data-theme="dark"] .zone-beyond .filter-tab.active {
     padding: 4px 8px;
   }
 
-  .filter-bar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 6px;
-    gap: 6px;
-  }
-  .filter-bar::-webkit-scrollbar {
-    display: none;
-  }
-  .filter-tab {
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
+  .filter-bar { gap: 6px; }
+  .filter-tab { margin-right: 6px; }
   .toolbox-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;

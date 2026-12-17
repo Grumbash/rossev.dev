@@ -59,7 +59,7 @@ describe('hero says what, proves it, then asks', () => {
     const order = [
       pos(/class="[^"]*\bhero-value\b/),
       pos('hero-stats-grid'),
-      pos('data-track="cta_book"'),
+      pos('data-track="hire_click"'),
       pos(/class="[^"]*\bhero-bio\b/),
       pos('contact-list'),
     ];
@@ -84,20 +84,21 @@ describe('hero says what, proves it, then asks', () => {
 });
 
 describe('the call to action says what the call is for', () => {
-  test('primary CTA reads "30-min intro call" and keeps its tracking and UTM', () => {
-    const a = card.match(/<a\b[^>]*data-track="cta_book"[^>]*>([\s\S]*?)<\/a>/);
-    expect(a).not.toBeNull();
-    expect(a![0]).toContain('utm_content=hero');
-    expect(a![0]).toContain('data-track-placement="hero"');
-    expect(text(a![1])).toMatch(/30-MIN INTRO CALL/i);
-    expect(text(a![1])).toMatch(/30/);
-  });
-
-  test('the invitation is specific and makes no response-time guarantee', () => {
-    expect(pos(/class="[^"]*\bhero-cta-note\b/)).toBeGreaterThan(pos('data-track="cta_book"'));
-    expect(langText('hero-cta-note', 'en')).toMatch(/evaluates agents/);
-    expect(langText('hero-cta-note', 'ru')).toMatch(/агентов/);
-    expect(text(card)).not.toMatch(/within 24h/i);
+  test('the first action leads to hiring, with the CV alongside and advisory below', () => {
+    for (const lang of ['en', 'ru'] as const) {
+      const prefix = lang === 'ru' ? '/ru' : '';
+      const hero = cards[lang];
+      const actions = hero.split('class="hero-actions"')[1].split('</div>')[0];
+      const anchors = [...actions.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)];
+      expect(anchors.length).toBe(2);
+      expect(anchors[0][0]).toContain('href="' + prefix + '/hire/"');
+      expect(anchors[0][0]).toContain('brutal-btn-lime');
+      expect(anchors[0][0]).toContain('data-track="hire_click"');
+      expect(text(anchors[0][1])).toBe(lang === 'en' ? 'HIRE ME →' : 'НАНЯТЬ МЕНЯ →');
+      expect(anchors[1][0]).toContain('data-track="cv_open"');
+      expect(hero.indexOf('href="' + prefix + '/advisory/"')).toBeGreaterThan(hero.indexOf('data-track="cv_open"'));
+      expect(actions).not.toContain('cal.com');
+    }
   });
 
   test('the hero opens the CV in a new tab and the footer still downloads it', () => {
@@ -146,7 +147,7 @@ describe.skipIf(!hasChrome())('layout at 375×812', () => {
     const out = document.createElement('pre');
     out.id = '__probe';
     out.textContent = JSON.stringify({
-      cta: bottom(card.querySelector('a[data-track="cta_book"]')),
+      cta: bottom(card.querySelector('a[data-track="hire_click"]')),
       stats: bottom(card.querySelector('.hero-stats-grid')),
       vh: innerHeight,
       sw: document.documentElement.scrollWidth,

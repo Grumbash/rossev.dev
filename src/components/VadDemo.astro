@@ -1,10 +1,11 @@
 ---
-// Issue #9: "Say hello" next to the Sully case's "15s → 0s". Rendered inside the Sully breakdown
+// Standalone speech detection demo. Rendered inside the Sully breakdown
 // (its /cases/sully/ page and the home fragment), so home's own HTML carries none of it.
 // src/scripts/vad/loader.ts (eager, a click listener) shows one data-vad-msg line per state and
 // imports the demo only on click; every line is here, in the page's language. Static look is
 // inline like the rest of the blueprint; only the live meter's CSS comes with the lazy chunk.
 import { t, type Locale } from '../i18n';
+import { FRAME_MS } from '../scripts/vad/onset';
 
 interface Props {
   lang: Locale;
@@ -22,14 +23,14 @@ const small = 'font-size: 0.82rem; color: #A9ADBD;';
   <div style="font-family: var(--font-mono); font-size: 0.76rem; color: #C8FF00; font-weight: 800; margin-bottom: 8px;">{d.kicker}</div>
   <p style="font-size: 0.92rem; color: #E2E0D8; margin-bottom: 14px;">{d.lead}</p>
 
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px;">
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin-bottom: 14px;">
     <div style={cell}>
-      <span style={`${big} color: #FF5500;`}>{d.beforeValue}</span>
-      <span style={small}>{d.before}</span>
+      <span style={`${big} color: #FF5500;`}>{FRAME_MS} {d.ms}</span>
+      <span style={small}>{d.frameLabel}</span>
     </div>
     <div style={cell}>
       <span data-vad-result style={`${big} color: #E2E0D8;`}><span data-vad-ms>—</span> {d.ms}</span>
-      <span style={small}>{d.afterLabel}</span>
+      <span style={small}>{d.latencyLabel}</span>
     </div>
   </div>
 

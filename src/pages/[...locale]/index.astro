@@ -4,7 +4,6 @@ import { BLOG_POSTS } from '../../data/posts';
 import Base from '../../layouts/Base.astro';
 import BlogGrid from '../../components/BlogGrid.astro';
 import GrFallback from '../../components/GrFallback.astro';
-import { calUrl } from '../../scripts/analytics';
 import { LOCALES, localeOf, localePath, localeStaticPaths, t } from '../../i18n';
 import replay from '../../data/replay-pr11.json';
 import { clockTimes } from '../../scripts/replay/director';
@@ -119,16 +118,13 @@ const jsonLd = {
             </div>
 
             <div class="hero-actions">
-              <a href={localePath(lang, '/research/')} class="brutal-btn brutal-btn-lime">{d.nav.research} →</a>
               <a
-                href={calUrl('hero', lang)}
-                data-track="cta_book"
+                href={localePath(lang, '/hire/')}
+                class="brutal-btn brutal-btn-lime"
+                data-track="hire_click"
                 data-track-placement="hero"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="brutal-btn"
               >
-                {d.hero.bookIntro}
+                {d.hero.hire} →
               </a>
               <a
                 href="/gleb-rosev-cv.pdf"
@@ -144,7 +140,7 @@ const jsonLd = {
             </div>
 
             <p class="hero-cta-note">
-              {d.hero.ctaNote}{' '}
+              <a class="text-link" href={localePath(lang, '/research/')}>{d.nav.research} →</a>
               <a class="text-link" href={localePath(lang, '/advisory/')}>{d.hero.advisory} →</a>
             </p>
 
