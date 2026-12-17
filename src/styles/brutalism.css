@@ -293,14 +293,26 @@ a {
   background: var(--surface);
 }
 
+.hero-identity {
+  display: flex;
+  align-items: center;
+  gap: min(8%, 38px);
+  container-type: inline-size;
+  margin-bottom: 18px;
+}
+
+.hero-portrait {
+  width: min(32%, 145px);
+  height: auto;
+  border: var(--border-w) solid var(--border);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
 .hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.7rem, 5vw, 4.5rem);
+  font-size: clamp(2rem, 15.2cqi, 4.7rem);
   font-weight: 800;
-  line-height: 0.96;
+  line-height: 1.035;
   letter-spacing: -0.04em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
 }
 
 /* What I solve + proof, right under the name */
@@ -321,10 +333,10 @@ a {
 }
 
 .hero-title-highlight {
-  display: inline-block;
+  display: block;
   background: var(--lime);
   color: #0A0A0A;
-  padding: 0 12px;
+  padding: 0 0.12em 0.03em;
 }
 
 .hero-role {
@@ -1688,10 +1700,6 @@ html[data-theme="dark"] .zone-beyond .filter-tab.active {
 }
 
 @media (max-width: 480px) {
-  .hero-title {
-    font-size: 2.2rem;
-    margin-bottom: 10px;
-  }
   .hero-value {
     font-size: 0.98rem;
     line-height: 1.35;
