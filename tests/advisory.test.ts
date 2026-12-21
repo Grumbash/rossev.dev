@@ -54,7 +54,7 @@ for (const prefix of ['/', '/ru/']) {
       expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
     });
 
-    test('two individually priced email requests, separate from the intro calendar', () => {
+    test('one evaluation inquiry and two priced requests, separate from the intro calendar', () => {
       const html = page(route);
       const calendars = links(html).filter(h => h.startsWith('https://cal.com/'));
       expect(calendars.map(h => new URL(h).pathname)).toEqual(['/rossev/intro']);
@@ -62,14 +62,14 @@ for (const prefix of ['/', '/ru/']) {
       expect(html).not.toMatch(/Expert (Advisory )?Call/i);
       const main = html.split(/<main\b/)[1].split('<footer')[0];
       const requests = links(main).filter(h => h.startsWith('mailto:')).map(h => new URL(h));
-      expect(requests.length).toBe(2);
-      expect(new Set(requests.map(u => u.searchParams.get('subject'))).size).toBe(2);
+      expect(requests.length).toBe(3);
+      expect(new Set(requests.map(u => u.searchParams.get('subject'))).size).toBe(3);
       for (const u of requests) {
         expect(u.pathname).toBe(TOPIC_EMAILS.advisory);
         expect(u.searchParams.get('body')).toBeTruthy();
       }
       const ru = prefix === '/ru/';
-      const body = requests[0].searchParams.get('body')!;
+      const body = requests[1].searchParams.get('body')!;
       const prompts = ru ? [
         'Что происходит?', 'Чего вы ожидали?', 'Что уже пробовали?',
         'Какой результат сделал бы сессию полезной для вас?', 'Какие технические данные есть для проверки?'

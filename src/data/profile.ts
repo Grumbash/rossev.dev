@@ -228,11 +228,12 @@ export const TOPICS = [
     id: 'advisory',
     name: { en: 'Technical advisory', ru: 'Технические консультации' },
     text: {
-      en: 'I help teams trace failures in production voice calls and measure the time and cost of reviewing agent-written code.',
-      ru: 'Помогаю командам разобраться в сбоях голосовых агентов и оценить, сколько времени и денег уходит на проверку кода от агентов.'
+      en: 'I help teams compare AI agents before release, trace production failures and assess Applied AI finalists.',
+      ru: 'Помогаю сравнить версии AI-агента перед релизом, найти причину сбоя в продакшене и оценить финалиста на роль Applied AI Engineer.'
     },
     proof: [
-      { href: '/advisory/', label: { en: 'Formats and pricing', ru: 'Форматы и цены' } }
+      { href: '/advisory/', label: { en: 'AI evaluation and diagnostics', ru: 'Оценка и диагностика AI-агентов' } },
+      { href: '/technical-hiring/', label: { en: 'Independent finalist interview', ru: 'Независимое интервью с финалистом' } }
     ]
   },
   {
@@ -404,27 +405,27 @@ export const CASE_STUDIES: CaseStudy[] = [
     color: 'var(--yellow)',
     badge: { en: 'MULTI-TENANT B2B SAAS', ru: 'B2B SAAS И AI' },
     title: {
-      en: 'Wholesale B2B Platform & Automated LLM Insight Engine',
-      ru: 'Мультитенантная B2B-платформа для опта и LLM-пайплайн аналитики'
+      en: 'Building an AI team and pricing company data',
+      ru: 'Найм в AI-команду и расчёт стоимости данных'
     },
     summary: {
-      en: 'Led 12 engineers shipping multi-tenant catalog/order workflows, ERP/CRM syncs, canary releases, and an LLM pipeline cutting feedback analysis time by 80%.',
-      ru: 'Руководил командой из 12 инженеров: мультитенантный каталог и заказы, синхронизация с ERP/CRM, канареечные релизы и LLM-пайплайн, который сократил анализ фидбека на 80%.'
+      en: 'I led a cross-functional team of up to 12, built AI agents and worked with our CEO on hiring, product scope and pricing.',
+      ru: 'Руководил кросс-функциональной командой до 12 человек, разрабатывал AI-агентов и вместе с CEO принимал решения о найме, границах прототипа и тарифах.'
     },
     metrics: [
-      { value: { en: '-80%', ru: '−80%' }, label: { en: 'Feedback analysis time', ru: 'Время анализа фидбека' } },
-      { value: { en: '12 ENG', ru: '12' }, label: { en: 'Team Led', ru: 'Инженеров в команде' } },
-      { value: { en: 'Canary', ru: 'Канарейки' }, label: { en: 'Trunk Delivery', ru: 'Релизы из main' } }
+      { value: { en: '-80%', ru: '−80%' }, label: { en: 'Feedback analysis time (est.)', ru: 'Время разбора фидбека (оценка)' } },
+      { value: { en: 'Up to 12', ru: 'До 12' }, label: { en: 'Team size', ru: 'Человек в команде' } },
+      { value: { en: 'AI backend', ru: 'AI backend' }, label: { en: 'Engineer hired', ru: 'Закрыл вакансию' } }
     ],
     stack: ['TypeScript', 'NestJS', 'React / Next.js', 'PostgreSQL', 'Redis', 'OpenAI / RAG', 'Grafana / Loki'],
     architecture: {
       en: {
-        challenge: 'Scaling multi-tenant wholesale workflows with external ERP/CRM integrations while aligning a 12-person team on safe daily releases.',
-        solution: 'Introduced feature flags, trunk-based canary rollouts, Grafana alerting, and an automated LLM pipeline synthesizing Sales/CS feedback.',
+        challenge: 'A one-week AI prototype could answer a product question quickly. Reusing it as the foundation of a live B2B platform would commit the team to an architecture we had never evaluated for production.',
+        solution: 'I raised that risk with our CEO. We scoped the experiment and estimated the production build separately. We also mapped the next product milestones to the backend skills we needed.',
         outcomes: [
-          'Cut feedback analysis time by 80% via an LLM clustering and insight pipeline.',
-          'Delivered multi-tenant catalog and transactional order engines with bidirectional ERP/CRM sync.',
-          'Established trunk-based delivery from main with feature flags and Grafana oversight.'
+          'I wrote the AI backend role profile and led sourcing and interviews until the engineer joined.',
+          'I built and registered AI agents and worked on the catalog, orders and ERP and CRM integrations. We used feature flags and canary releases with Grafana alerts.',
+          'I built an LLM workflow that extracted customer requests from sales and support calls and wrote them to Notion. We estimated it cut analysis time by 80%.'
         ],
         topology: [
           '[Multi-Tenant B2B Portal] ──► [Feature-Flagged API Gateway / NestJS]',
@@ -433,12 +434,12 @@ export const CASE_STUDIES: CaseStudy[] = [
         ]
       },
       ru: {
-        challenge: 'Масштабировать мультитенантные оптовые процессы с внешними ERP/CRM и перевести команду из 12 человек на безопасные ежедневные релизы.',
-        solution: 'Внедрил trunk-based разработку с фича-флагами и канареечными выкатками, алерты в Grafana и LLM-пайплайн, который сам разбирает фидбек от Sales и CS.',
+        challenge: 'За неделю можно собрать AI-прототип и проверить продуктовую гипотезу. Если сразу взять его за основу B2B-платформы, команда окажется привязана к архитектуре, которую ещё не проверяли в продакшене.',
+        solution: 'Я обсудил этот риск с CEO. Мы разделили оценку эксперимента и работ для запуска в продакшене. Затем определили, каких навыков в бэкенде не хватает для ближайших задач.',
         outcomes: [
-          'Сократил время анализа фидбека от Sales и CS на 80% с помощью LLM-пайплайна кластеризации.',
-          'Запустил мультитенантный каталог и транзакционный движок заказов с двусторонней синхронизацией ERP/CRM.',
-          'Выстроил релизы из main через фича-флаги и канареечные выкатки.'
+          'Составил профиль backend-инженера для AI-направления, вёл поиск и интервью до выхода человека в команду.',
+          'Разрабатывал и регистрировал AI-агентов, работал над каталогом, заказами и интеграциями с ERP и CRM. Для релизов использовали фича-флаги, канареечные выкатки и алерты в Grafana.',
+          'Собрал LLM-пайплайн, который извлекал запросы клиентов из звонков Sales и Customer Success и записывал их в Notion. По нашей оценке, время разбора сократилось на 80%.'
         ],
         topology: [
           '[Multi-Tenant B2B Portal] ──► [Feature-Flagged API Gateway / NestJS]',
@@ -595,8 +596,8 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     id: 'exp-kingpin',
     cvHighlights: [
-      'Built an LLM pipeline that cut the time to analyze sales and customer success feedback by 80%.',
-      'Delivered multi-tenant catalog and order workflows with ERP and CRM synchronization. Introduced canary releases, feature flags and Grafana alerts while leading a team of up to 12.'
+      'Led a team of up to 12. My LLM workflow cut feedback analysis time by an estimated 80%.',
+      'Defined an AI backend role with the CEO and led the search and interviews until the engineer joined. Built AI agents and estimated the cost of sourcing company and contact data.'
     ],
     role: { en: 'Engineering Manager / Senior Full-Stack', ru: 'Engineering Manager / Senior Full-Stack' },
     company: 'Kingpin',
@@ -607,20 +608,22 @@ export const EXPERIENCE: ExperienceItem[] = [
       ru: 'Мультитенантная B2B SaaS-платформа с AI для оптовой торговли.'
     },
     color: 'var(--yellow)',
-    metrics: ['12 Engineers Led', '-80% Feedback Analysis Time', 'Canary Releases'],
+    metrics: ['Team of up to 12', '-80% Feedback Analysis Time (est.)', 'AI Hiring'],
     url: 'https://kingpin.ai',
     caseId: 'kingpin',
     stack: ['TypeScript', 'NestJS', 'React / Next.js', 'PostgreSQL', 'Redis', 'OpenAI / RAG', 'Grafana / Loki'],
     highlights: {
       en: [
-        'Led a cross-functional team of up to 12 people while staying active in architecture and code.',
-        'Delivered multi-tenant catalog/order workflows with ERP/CRM syncs and feature-flagged trunk-based releases.',
-        'Built an LLM feedback pipeline converting Sales/CS input into product insights (-80% analysis time).'
+        'Led a cross-functional team of up to 12 and built ERP and CRM integrations.',
+        'Defined an AI backend role with our CEO. Led the search and interviews until the engineer joined.',
+        'Built and registered AI agents. Estimated data costs per company and per contact.',
+        'Built an LLM workflow that turned sales and customer success calls into structured product requests in Notion. We estimated it cut feedback analysis time by 80%.'
       ],
       ru: [
-        'Руководил кросс-функциональной командой до 12 человек и продолжал сам заниматься архитектурой и кодом.',
-        'Запустил мультитенантный каталог и заказы с синхронизацией ERP/CRM и trunk-based релизами за фича-флагами.',
-        'Построил LLM-пайплайн, который превращает фидбек от Sales и CS в продуктовые выводы: время анализа −80%.'
+        'Руководил командой до 12 человек. Разрабатывал интеграции с ERP и CRM.',
+        'Вместе с CEO определил роль в AI-команде. Вёл поиск и интервью до выхода backend-инженера.',
+        'Создавал и регистрировал AI-агентов. Считал затраты на данные о компании и контакте.',
+        'Собрал LLM-пайплайн, который извлекал запросы клиентов из звонков Sales и Customer Success и записывал их в Notion. По нашей оценке, время разбора сократилось на 80%.'
       ]
     }
   },
@@ -780,7 +783,7 @@ export const SKILL_USAGE: Record<string, string[]> = {
   Monorepos: ['exp-yagni', 'exp-kernelics'],
   'Teams of 5–12 Engineers': ['exp-kingpin', 'exp-kernelics', 'exp-battlepro'],
   'Customer Pilots & Demos': ['exp-yagni'],
-  'Technical Hiring': ['exp-battlepro'],
+  'Technical Hiring': ['exp-kingpin', 'exp-battlepro'],
   'System Architecture': ['exp-yagni', 'exp-sully', 'exp-battlepro'],
   'Mentoring (150+ Lectures)': ['exp-battlepro'],
   MCP: ['exp-yagni', 'exp-sully', 'exp-kingpin'],

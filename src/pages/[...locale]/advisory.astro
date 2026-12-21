@@ -7,6 +7,7 @@ import { calUrl } from '../../scripts/analytics';
 export const getStaticPaths = localeStaticPaths;
 const lang = localeOf(Astro.params.locale);
 const d = t(lang).advisory;
+const evaluation = d.evaluation;
 const local = (path: string) => localePath(lang, path);
 const url = new URL(local('/advisory/'), SITE).href;
 const title = d.title + ' — ' + PROFILE.name[lang];
@@ -26,6 +27,7 @@ const jsonLd = {
   name: d.title,
   url,
   description: d.description,
+  serviceType: [evaluation.nav, ...offers.map(offer => offer.copy.title)],
   provider: { '@type': 'Person', '@id': SITE + '/#person', name: PROFILE.name[lang] },
   offers: offers.map(({ key, price, copy }) => ({
     '@type': 'Offer',
@@ -49,10 +51,53 @@ const jsonLd = {
         </div>
       </div>
       <nav aria-label={d.formats}>
+        <a class="text-link" href="#evaluation">{evaluation.nav} ↓</a>
+        <a class="text-link" href="#call">{d.debugging} · {dollars(offers[0].price)} ↓</a>
         <a class="text-link" href="#diagnostics">{d.other} · {dollars(diagnostics.price)} ↓</a>
         <a class="text-link" href="#intro">{d.free} ↓</a>
       </nav>
     </header>
+
+    <article class="brutal-box offer" id="evaluation">
+      <h2>{evaluation.title}</h2>
+      <p class="scope">{evaluation.label}</p>
+      <div class="columns">
+        <div class="request">
+          <p>{evaluation.lead}</p>
+          <a class="brutal-btn brutal-btn-lime" href={request(evaluation.subject, evaluation.body)}
+            data-track="email_click" data-track-placement="advisory-evaluation">{evaluation.action} ↗</a>
+          <p class="note">{evaluation.scope}</p>
+          <div>
+            <h3>{evaluation.deliverable}</h3>
+            <p>{evaluation.result}</p>
+          </div>
+          <p class="note">{evaluation.handoff}</p>
+        </div>
+        <section class="plan">
+          <span class="section-kicker">{evaluation.example}</span>
+          <h3>{evaluation.caption}</h3>
+          <p>{evaluation.rule}</p>
+          <table aria-label={evaluation.caption}>
+            <thead>
+              <tr>{evaluation.columns.map(label => <th scope="col">{label}</th>)}</tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">{evaluation.versions[0]}</th><td>7 / 10</td><td>4 / 4</td></tr>
+              <tr><th scope="row">{evaluation.versions[1]}</th><td>9 / 10</td><td><strong>3 / 4</strong></td></tr>
+            </tbody>
+          </table>
+          <div class="outcome">
+            <strong>{evaluation.outcome}</strong>
+            <p>{evaluation.why}</p>
+          </div>
+          <details class="retest">
+            <summary>{evaluation.report}</summary>
+            <p>{evaluation.retest}</p>
+            <p class="note">{evaluation.cost}</p>
+          </details>
+        </section>
+      </div>
+    </article>
 
     {offers.map(({ key, price, copy }) => (
       <article class="brutal-box offer" id={key}>
@@ -152,6 +197,10 @@ const jsonLd = {
         )}
       </article>
     ))}
+
+    <p class="hiring-link">
+      <a class="text-link" href={local('/technical-hiring/')}>{d.hiring} →</a>
+    </p>
 
     <div class="terms">
       <p>{d.privacy}</p>
@@ -299,6 +348,14 @@ const jsonLd = {
   .metric { font-size: 1rem; }
   .process { padding-top: var(--pad); }
   .terms { margin-top: 20px; }
+  .hiring-link { margin-top: var(--pad); }
+  #evaluation .retest p { margin-top: 12px; }
+  #evaluation .retest summary { cursor: pointer; font-weight: 700; text-decoration: underline; }
+  #evaluation h3 { margin-top: 6px; }
+  #evaluation table { margin-top: 14px; table-layout: fixed; }
+  #evaluation td { font-family: var(--font-mono); }
+  #evaluation td strong { color: #0a0a0a; background: var(--yellow); padding: 2px 4px; }
+  #evaluation .brutal-btn { white-space: normal; text-align: left; }
   .terms button { text-transform: none; font-size: .85rem; }
   .free { border-block: 2px solid var(--border); padding-block: var(--pad); }
   .references { justify-content: flex-start; margin-top: 22px; }

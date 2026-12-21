@@ -22,10 +22,12 @@ I build distributed systems for voice and coding agents. At YAGNI, I built evalu
 
 ## Work with me (https://rossev.dev/hire/)
 - [Engineering leadership](https://rossev.dev/hire/#roles) — I’m open to Staff AI Engineer, Principal Engineer, AI Engineering Lead and Founding Engineer roles. Let’s discuss your team, what you’re building and the decisions I’d own.
-- [Technical advisory](https://rossev.dev/hire/#advisory) — I help teams trace failures in production voice calls and measure the time and cost of reviewing agent-written code.
+- [Technical advisory](https://rossev.dev/hire/#advisory) — I help teams compare AI agents before release, trace production failures and assess Applied AI finalists.
 - [Research collaboration](https://rossev.dev/hire/#research) — I’m looking for engineering leaders to interview about how work moves from a ticket to production when agents write code. I’d also like to compare methods for evaluating agents and measuring cost per change.
 - [Talks and workshops](https://rossev.dev/hire/#talks) — I speak in English or Russian about evaluating code review agents, debugging voice systems and deciding when a human needs to step in. Tell me who will be in the room and what they’re trying to build.
-- Engineering interviews: https://cal.com/rossev/engineering-interview
+- Interview Gleb for an engineering role: https://cal.com/rossev/engineering-interview
+- Independent Applied AI finalist review: https://rossev.dev/technical-hiring/ · advisory@rossev.dev
+- Compare two agent releases and get a reusable evaluation: https://rossev.dev/advisory/#evaluation · advisory@rossev.dev
 - Research interviews: https://cal.com/rossev/research-interview · research@rossev.dev
 - Technical Debugging Session ($300) and Technical Diagnostics ($1,200): https://rossev.dev/advisory/ · advisory@rossev.dev
 - For the $300 session, agree on a measurable outcome in writing before booking. A full refund applies if that outcome is missed.
@@ -56,11 +58,12 @@ AI receptionist platform for healthcare: voice and text agents for scheduling, c
 - Built high-volume stress testing with headless LiveKit participants, Loki and Mimir validation, and runtime health checks; found and fixed the memory cascade behind burst failures.
 
 ### Kingpin (Sep 2024 — Nov 2025) — Engineering Manager / Senior Full-Stack
-*Location*: Dubai, UAE | *Focus*: 12 Engineers Led · -80% Feedback Analysis Time · Canary Releases
+*Location*: Dubai, UAE | *Focus*: Team of up to 12 · -80% Feedback Analysis Time (est.) · AI Hiring
 AI-powered multi-tenant B2B SaaS platform for wholesale.
-- Led a cross-functional team of up to 12 people while staying active in architecture and code.
-- Delivered multi-tenant catalog/order workflows with ERP/CRM syncs and feature-flagged trunk-based releases.
-- Built an LLM feedback pipeline converting Sales/CS input into product insights (-80% analysis time).
+- Led a cross-functional team of up to 12 and built ERP and CRM integrations.
+- Defined an AI backend role with our CEO. Led the search and interviews until the engineer joined.
+- Built and registered AI agents. Estimated data costs per company and per contact.
+- Built an LLM workflow that turned sales and customer success calls into structured product requests in Notion. We estimated it cut feedback analysis time by 80%.
 
 ### Kernelics (Feb 2023 — Sep 2024) — Lead React Native Developer
 *Location*: London, UK | *Focus*: 100K+ Downloads · 5 Engineers Led · Unified Monorepo

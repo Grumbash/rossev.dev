@@ -88,6 +88,9 @@ function expectReaderFooter(html: string, i: number) {
   if (['what-one-pr-costs-us', 'benchmarking-review-models-on-our-own-prs'].includes(post.slug)) {
     expect(cal).toHaveLength(0);
     expect(tags.some(t => t.attrs.href === '/advisory/')).toBe(true);
+  } else if (post.slug === 'javascript-interview-2027') {
+    expect(cal).toHaveLength(0);
+    expect(tags.some(t => t.attrs.href === '/technical-hiring/')).toBe(true);
   } else {
     expect(cal.length).toBe(1);
     const u = new URL(cal[0].attrs.href);

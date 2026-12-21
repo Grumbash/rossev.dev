@@ -1,6 +1,6 @@
 ---
 import type { CaseStudy } from '../data/profile';
-import { t, type Locale } from '../i18n';
+import { localePath, t, type Locale } from '../i18n';
 import VadDemo from './VadDemo.astro';
 
 interface Props {
@@ -58,6 +58,16 @@ const arch = study.architecture[lang];
         ))}
       </ul>
     </div>}
+
+    {study.id === 'kingpin' && (
+      <section style="margin-top: 20px; border-top: 1px solid #3A3F52; padding-top: 16px;">
+        <h4 style="color: #FFD600; margin-bottom: 8px;">{t(lang).kingpinDecision.title}</h4>
+        <p style="font-size: .96rem; color: #E2E0D8; max-width: 76ch;">{t(lang).kingpinDecision.text}</p>
+        <a class="text-link" style="color: #C8FF00; display: inline-block; margin-top: 16px;" href={localePath(lang, '/technical-hiring/')}>
+          {t(lang).technicalHiring.link} →
+        </a>
+      </section>
+    )}
 
     {study.id === 'sully' && <VadDemo lang={lang} />}
   </div>

@@ -8,9 +8,9 @@ export const EVENTS = {
   // cal.com link clicked. placement: nav|hero|footer|reader|build-story|hire|research|advisory; lang: page language at click time
   // (`case`, the QR card at /c, loads no site JS: its bookings are attributed by utm_content alone)
   cta_book: ['placement', 'lang'],
-  // "copy email" button. placement: hero|footer|advisory
+  // "copy email" button. placement: hero|footer|advisory|technical-hiring
   email_copy: ['placement'],
-  // mailto: link. placement: hero|footer|hire|roles|advisory-call|advisory-diagnostics
+  // mailto: link. placement: hero|footer|hire|roles|advisory-call|advisory-diagnostics|advisory-evaluation|technical-hiring
   email_click: ['placement'],
   // Internal navigation to the hiring page. A booking click is tracked separately there.
   hire_click: ['placement'],

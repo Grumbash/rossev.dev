@@ -53,7 +53,9 @@ function generateLlmsTxt(): void {
     '',
     '## Work with me (https://rossev.dev/hire/)',
     ...TOPICS.map(topic => `- [${topic.name.en}](https://rossev.dev/hire/#${topic.id}) — ${topic.text.en}`),
-    `- Engineering interviews: ${CALENDARS.hire}`,
+    `- Interview Gleb for an engineering role: ${CALENDARS.hire}`,
+    `- Independent Applied AI finalist review: https://rossev.dev/technical-hiring/ · ${TOPIC_EMAILS.advisory}`,
+    `- Compare two agent releases and get a reusable evaluation: https://rossev.dev/advisory/#evaluation · ${TOPIC_EMAILS.advisory}`,
     `- Research interviews: ${CALENDARS.research} · ${TOPIC_EMAILS.research}`,
     `- Technical Debugging Session ($300) and Technical Diagnostics ($1,200): https://rossev.dev/advisory/ · ${TOPIC_EMAILS.advisory}`,
     '- For the $300 session, agree on a measurable outcome in writing before booking. A full refund applies if that outcome is missed.',
@@ -625,7 +627,8 @@ function generatePostOgPngs(): void {
 
 function generateSectionCards(): void {
   const cards = [
-    { file: 'advisory', badge: 'TECHNICAL ADVISORY', lines: ['PRODUCTION VOICE AI', 'CODING AGENTS'], footer: 'DEBUGGING SESSIONS / TECHNICAL DIAGNOSTICS' },
+    { file: 'advisory', badge: 'TECHNICAL ADVISORY', lines: ['AI EVALUATION', 'AND RELIABILITY'], footer: 'RELEASE DECISIONS / COSTS / DIAGNOSTICS' },
+    { file: 'technical-hiring', badge: 'TECHNICAL HIRING', lines: ['APPLIED AI', 'FINALIST REVIEW'], footer: 'ONE PRODUCTION SCENARIO / ONE PAGE OF EVIDENCE' },
     { file: 'research', badge: 'APPLIED AI RESEARCH', lines: ['AGENT EVALUATION', 'COSTS & RELIABILITY'], footer: 'BENCHMARKS / EXPERIMENTS / FIELD NOTES' },
     { file: 'engineering-organizations', badge: 'EXPLORATORY STUDY', lines: ['ENGINEERING', 'ORGANIZATIONS IN', 'THE AGENTIC ERA'], footer: 'RECRUITING ENGINEERING LEADERS FOR INTERVIEWS' }
   ];

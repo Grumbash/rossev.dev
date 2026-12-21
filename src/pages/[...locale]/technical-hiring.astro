@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import { PROFILE, TOPIC_EMAILS } from '../../data/profile';
+import { localeOf, localePath, localeStaticPaths, SITE, t } from '../../i18n';
+
+export const getStaticPaths = localeStaticPaths;
+const lang = localeOf(Astro.params.locale);
+const d = t(lang).technicalHiring;
+const local = (path: string) => localePath(lang, path);
+const email = TOPIC_EMAILS.advisory;
+const request = 'mailto:' + email + '?subject=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(d.body);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: d.title,
+  description: d.description,
+  url: new URL(local('/technical-hiring/'), SITE).href,
+  provider: { '@type': 'Person', '@id': SITE + '/#person', name: PROFILE.name[lang] }
+};
+---
+
+<Base title={d.title + ' — ' + PROFILE.name[lang]} description={d.description}
+  ogImage="/og/technical-hiring.png" jsonLd={jsonLd} cta={false}>
+  <div class="container hiring-review">
+    <header>
+      <span class="section-kicker">{PROFILE.name[lang]} / {d.kicker}</span>
+      <h1 class="section-title">{d.title}</h1>
+      <p class="lead">{d.lead}</p>
+      <div class="actions">
+        <a class="brutal-btn brutal-btn-lime" href={request}
+          data-track="email_click" data-track-placement="technical-hiring">{d.action} ↗</a>
+        <a class="text-link" href="#sample">{d.sampleLink} ↓</a>
+      </div>
+      <p class="note">{d.privacy}</p>
+    </header>
+
+    <section class="process">
+      <h2>{d.method}</h2>
+      <ol>
+        {d.steps.map(([title, detail], i) => (
+          <li>
+            <h3><span aria-hidden="true">0{i + 1}</span> {title}</h3>
+            <p>{detail}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <article id="sample" class="brutal-box">
+      <span class="section-kicker">{d.sample}</span>
+      <h2>{d.incident}</h2>
+      <p>{d.task}</p>
+      <p class="callout"><strong>{d.recommendation}</strong></p>
+      <dl>
+        {d.observations.map(([skill, support, action]) => (
+          <div>
+            <dt>{skill} <span>{support}</span></dt>
+            <dd>{action}</dd>
+          </div>
+        ))}
+      </dl>
+      <h3>{d.follow}</h3>
+      <p>{d.question}</p>
+      <p class="note">{d.limit}</p>
+    </article>
+
+    <div class="context">
+      <p>{d.basis}</p>
+      <div class="links">
+        <a class="text-link" href={local('/cases/kingpin/')}>Kingpin →</a>
+        <a class="text-link" href={local('/cases/sully/')}>Sully.ai →</a>
+        <a class="text-link" href={local('/cases/yagni/')}>YAGNI →</a>
+        <a class="text-link" href={local('/writing/javascript-interview-2027/')}>{d.approach} →</a>
+      </div>
+      <div class="actions">
+        <a class="brutal-btn brutal-btn-lime" href={request}
+          data-track="email_click" data-track-placement="technical-hiring">{d.action} ↗</a>
+        <button type="button" class="brutal-btn brutal-btn-sm" data-action="copy" data-copy={email}
+          data-track="email_copy" data-track-placement="technical-hiring" aria-label={t(lang).footer.copyEmail + ' ' + email}>
+          {email} <span aria-hidden="true">⧉</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .hiring-review {
+    --pad: clamp(18px, 3vw, 36px);
+    max-width: 1030px;
+    padding-block: clamp(28px, 4vw, 60px);
+    overflow-wrap: anywhere;
+  }
+  .section-title { margin: 8px 0 16px; max-width: 28ch; text-wrap: balance; }
+  .lead { max-width: 64ch; font-size: clamp(1.05rem, 2vw, 1.24rem); }
+  p, dd { line-height: 1.52; max-width: 78ch; }
+  .actions, .links { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin-top: 20px; }
+  .actions .brutal-btn { white-space: normal; max-width: 100%; text-align: left; }
+  .actions button { text-transform: none; }
+  .note { color: var(--ink-muted); font-size: .92rem; margin-top: 16px; }
+  .process { margin-block: var(--pad); padding-top: var(--pad); border-top: 2px solid var(--border); }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.03em; margin-bottom: 14px; line-height: 1.16; }
+  h3 { font-size: 1.07rem; margin-bottom: 6px; line-height: 1.3; }
+  ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; list-style: none; padding: 0; }
+  li span { font: 800 .85rem var(--font-mono); background: var(--cyan); color: #0a0a0a; padding: 2px 6px; }
+  li p { font-size: .96rem; }
+  article { padding: var(--pad); scroll-margin-top: 110px; }
+  article h2 { margin-top: 12px; }
+  .callout { margin-block: 20px; padding: 14px 18px; border-left: 5px solid var(--yellow); background: var(--surface-alt); }
+  dl { margin-bottom: 22px; border-bottom: 1px solid var(--border); }
+  dl div { display: grid; grid-template-columns: minmax(170px, 1fr) 3fr; gap: 8px 24px; padding-block: 16px; border-top: 1px solid var(--border); }
+  dt { font-weight: 800; }
+  dt span { display: block; font: 700 .8rem/1.5 var(--font-mono); color: var(--ink-muted); }
+  dd { margin: 0; }
+  .context { margin-top: var(--pad); }
+  .links { font-size: .92rem; margin-top: 10px; }
+  @media (max-width: 760px) {
+    .hiring-review { padding-inline: 16px; }
+    ol, dl div { grid-template-columns: 1fr; }
+    dt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+    .links { gap: 10px 18px; }
+  }
+</style>
