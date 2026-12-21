@@ -4,7 +4,6 @@ category: ai
 distribute: []
 depth: true
 ---
-
 Claude Opus 5.5 failed the same review three runs out of three. Same pull request, same reviewer role, same result: the stage output "failed to parse", the review was marked errored, and Opus dropped to the bottom of my table.
 
 When I finally pulled the raw response, Opus had done exactly what it was asked. It wrote two short paragraphs explaining its findings and then gave a well-formed JSON object in a fenced code block. The problem was one phrase in the explanation: "the only production caller passes just `{ db }`."
@@ -116,3 +115,5 @@ So precision here mostly measures how much a model comments beyond a short gold 
 The check also found two more problems on our side. One PR has an empty gold list, so a model that approves it without comments gets full precision. Kimi K3 did that in two runs of three and Sonnet in one, which lifts both. And 13 findings said the PR shipped no tests because the fixture only included the source file, while the merged PR had a test file.
 
 Both go into the fixtures before AACR-Bench. I think the judge also needs a "correct but not in gold" verdict, so this number ends up in the CSV instead of in a follow-up.
+
+A reviewer that sends a ticket back for another attempt changes the bill. I counted every attempt in [our cost breakdown for 950 AI pull requests](https://rossev.dev/writing/what-one-pr-costs-us/). To investigate a bad verdict, try [replaying the first wrong turn](https://rossev.dev/writing/read-logs-before-rewriting-harness/).
