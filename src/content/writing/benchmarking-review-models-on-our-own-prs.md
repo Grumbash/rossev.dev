@@ -117,3 +117,5 @@ The check also found two more problems on our side. One PR has an empty gold lis
 Both go into the fixtures before AACR-Bench. I think the judge also needs a "correct but not in gold" verdict, so this number ends up in the CSV instead of in a follow-up.
 
 A reviewer that sends a ticket back for another attempt changes the bill. I counted every attempt in [our cost breakdown for 950 AI pull requests](https://rossev.dev/writing/what-one-pr-costs-us/). To investigate a bad verdict, try [replaying the first wrong turn](https://rossev.dev/writing/read-logs-before-rewriting-harness/).
+
+For the decision about which comments the agent should post, I’d follow [a supervised trial on new tickets](https://rossev.dev/writing/how-to-evaluate-ai-coding-agents-in-production/).

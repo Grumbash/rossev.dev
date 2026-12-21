@@ -84,7 +84,13 @@ export const background = [attention, handoff, review, economics];
 export const areas = [
   {
     name: { en: 'AI Evaluation and Reliability', ru: 'Оценка и надёжность AI' },
-    items: [review, {
+    items: [{
+      ...published('how-to-evaluate-ai-coding-agents-in-production'), kind: fieldNote,
+      note: {
+        en: 'What 447 review comments taught me about measuring the work a coding agent leaves for people.',
+        ru: 'Как 447 замечаний на ревью изменили мой подход к оценке работы, которую агент оставляет людям.'
+      }
+    }, review, {
       ...published('every-number-matched'), kind: fieldNote,
       note: { en: 'How a report passed a recount even though the agent used the wrong definitions.', ru: 'Почему пересчёт подтвердил все цифры в отчёте агента, хотя сами определения были ошибочными.' }
     }]

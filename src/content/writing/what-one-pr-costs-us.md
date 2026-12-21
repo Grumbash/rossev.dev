@@ -85,3 +85,5 @@ When the next budget meeting comes, "we use AI" won't be an answer. "A pull requ
 What the tools themselves cost a 30-person org, with Claude Code, Cursor, Copilot and Codex side by side, is in [our cost model on yagni.app](https://yagni.app/blog/ai-coding-tools-cost/).
 
 If you want to see how this works on your own repositories, that's what we do at [YAGNI](https://yagni.app).
+
+The next expense I’d measure is [how much review work an agent leaves for people](https://rossev.dev/writing/how-to-evaluate-ai-coding-agents-in-production/).
