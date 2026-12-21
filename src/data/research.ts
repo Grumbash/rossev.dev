@@ -79,8 +79,16 @@ const attention = {
   }
 };
 
+const workTransfer = {
+  ...published('ai-saved-me-an-hour'), kind: fieldNote,
+  note: {
+    en: 'Who picks up the work after an engineer saves an hour? I followed changes across roles and built a calculator to compare the time each person spent.',
+    ru: 'Кому достаётся работа, когда инженер экономит час? Я проследил путь задачи между людьми и сделал калькулятор трудозатрат команды.'
+  }
+};
+
 export type ResearchItem = typeof review;
-export const background = [attention, handoff, review, economics];
+export const background = [workTransfer, attention, handoff, review, economics];
 export const areas = [
   {
     name: { en: 'AI Evaluation and Reliability', ru: 'Оценка и надёжность AI' },
@@ -112,7 +120,7 @@ export const areas = [
   {
     name: study.title,
     studyPath: study.path,
-    items: [attention, {
+    items: [workTransfer, attention, {
       ...published('whats-between-a-customer-and-monday'), kind: fieldNote,
       note: { en: 'A release deadline exposed how little the team knew about the work still blocking a customer.', ru: 'Как перед релизом выяснилось, что команда по-разному понимает, чего ещё ждёт клиент.' }
     }]

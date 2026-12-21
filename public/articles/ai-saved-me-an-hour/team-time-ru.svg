@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 355 1016 724" width="1016" height="724" role="img"><title>Время на задачу</title>
+<rect x="0" y="0" width="1080" height="1350" rx="0" fill="#14181f" stroke="none" stroke-width="0"/>
+<text x="65" y="416" font-size="25" fill="#b9c3cf" font-weight="500" text-anchor="start" letter-spacing="0" font-family="Menlo,Consolas,monospace">УСЛОВНЫЙ ПРИМЕР   /   ЧЕЛОВЕКО-МИНУТЫ</text>
+<path d="M65 924 L1014 924" fill="none" stroke="#889196" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 799 L1014 799" fill="none" stroke="#48505b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<path d="M65 674 L1014 674" fill="none" stroke="#48505b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<path d="M65 549 L1014 549" fill="none" stroke="#48505b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<rect x="73" y="549" width="109" height="375" rx="3" fill="#f7f8f2" stroke="none" stroke-width="0"/>
+<text x="127.5" y="530" font-size="49" fill="#f7f8f2" font-weight="700" text-anchor="middle" letter-spacing="-1" font-family="Helvetica Neue,Arial,sans-serif">300</text>
+<path d="M182 549 L211 549" fill="none" stroke="#b9c3cf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="211" y="549" width="109" height="168.75" rx="3" fill="#d0fa42" stroke="none" stroke-width="0"/>
+<text x="265.5" y="765.75" font-size="38" fill="#d0fa42" font-weight="700" text-anchor="middle" letter-spacing="-1" font-family="Helvetica Neue,Arial,sans-serif">−135</text>
+<path d="M320 717.75 L349 717.75" fill="none" stroke="#b9c3cf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="349" y="699" width="109" height="18.75" rx="3" fill="#ff8b67" stroke="none" stroke-width="0"/>
+<text x="403.5" y="680" font-size="38" fill="#ff8b67" font-weight="700" text-anchor="middle" letter-spacing="-1" font-family="Helvetica Neue,Arial,sans-serif">+15</text>
+<path d="M458 699 L487 699" fill="none" stroke="#b9c3cf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="487" y="661.5" width="109" height="37.5" rx="3" fill="#ff8b67" stroke="none" stroke-width="0"/>
+<text x="541.5" y="642.5" font-size="38" fill="#ff8b67" font-weight="700" text-anchor="middle" letter-spacing="-1" font-family="Helvetica Neue,Arial,sans-serif">+30</text>
+<path d="M596 661.5 L625 661.5" fill="none" stroke="#b9c3cf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="625" y="586.5" width="109" height="75" rx="3" fill="#ff8b67" stroke="none" stroke-width="0"/>
+<rect x="638" y="530.5" width="83" height="47" rx="0" fill="#14181f" stroke="none" stroke-width="0"/>
+<text x="679.5" y="567.5" font-size="38" fill="#ff8b67" font-weight="700" text-anchor="middle" letter-spacing="-1" font-family="Helvetica Neue,Arial,sans-serif">+60</text>
+<path d="M734 586.5 L763 586.5" fill="none" stroke="#b9c3cf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="763" y="530.25" width="109" height="56.25" rx="3" fill="#ff8b67" stroke="none" stroke-width="0"/>
+<text x="817.5" y="511.25" font-size="38" fill="#ff8b67" font-weight="700" text-anchor="middle" letter-spacing="-1" font-family="Helvetica Neue,Arial,sans-serif">+45</text>
+<path d="M872 530.25 L901 530.25" fill="none" stroke="#b9c3cf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="901" y="530.25" width="109" height="393.75" rx="3" fill="#f7f8f2" stroke="none" stroke-width="0"/>
+<text x="955.5" y="511.25" font-size="49" fill="#f7f8f2" font-weight="700" text-anchor="middle" letter-spacing="-1" font-family="Helvetica Neue,Arial,sans-serif">315</text>
+<text x="127.5" y="972" font-size="26" fill="#f7f8f2" font-weight="600" text-anchor="middle" letter-spacing="-0.45" font-family="Helvetica Neue,Arial,sans-serif">Было</text>
+<text x="265.5" y="972" font-size="26" fill="#f7f8f2" font-weight="600" text-anchor="middle" letter-spacing="-0.45" font-family="Helvetica Neue,Arial,sans-serif">Инженер</text>
+<text x="403.5" y="972" font-size="26" fill="#f7f8f2" font-weight="600" text-anchor="middle" letter-spacing="-0.45" font-family="Helvetica Neue,Arial,sans-serif">Продакт</text>
+<text x="541.5" y="972" font-size="26" fill="#f7f8f2" font-weight="600" text-anchor="middle" letter-spacing="-0.45" font-family="Helvetica Neue,Arial,sans-serif">Дизайн</text>
+<text x="679.5" y="972" font-size="26" fill="#f7f8f2" font-weight="600" text-anchor="middle" letter-spacing="-0.45" font-family="Helvetica Neue,Arial,sans-serif">Старший</text>
+<text x="679.5" y="1003" font-size="26" fill="#f7f8f2" font-weight="600" text-anchor="middle" letter-spacing="-0.45" font-family="Helvetica Neue,Arial,sans-serif">инженер</text>
+<text x="817.5" y="972" font-size="26" fill="#f7f8f2" font-weight="600" text-anchor="middle" letter-spacing="-0.45" font-family="Helvetica Neue,Arial,sans-serif">QA</text>
+<text x="955.5" y="972" font-size="26" fill="#f7f8f2" font-weight="600" text-anchor="middle" letter-spacing="-0.45" font-family="Helvetica Neue,Arial,sans-serif">Стало</text>
+<text x="65" y="1059" font-size="27" fill="#d0fa42" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Menlo,Consolas,monospace">ИНЖЕНЕР  −75%</text>
+<text x="1013" y="1059" font-size="27" fill="#ff8b67" font-weight="700" text-anchor="end" letter-spacing="0" font-family="Menlo,Consolas,monospace">ВСЯ КОМАНДА  +5%</text>
+</svg>
