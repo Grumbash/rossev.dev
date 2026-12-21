@@ -84,6 +84,7 @@ Sports tournament platform, full-stack cloud architectures & technical mentorshi
 - **LEADERSHIP**: Teams of 5–12 Engineers, Customer Pilots & Demos, Technical Hiring, System Architecture, Mentoring (150+ Lectures), Product Strategy
 
 ## Writing (full posts on rossev.dev, each with a 30-second brief; most also on LinkedIn)
+- [How to Evaluate AI Coding Agents in Production](https://rossev.dev/writing/how-to-evaluate-ai-coding-agents-in-production/) (2026-12-21): How I’d evaluate coding agents on real tickets, from replaying failed reviews to measuring human review time, cost per merge and regressions after release.
 - [What would I ask in a JavaScript interview in 2027?](https://rossev.dev/writing/javascript-interview-2027/) (2026-12-14): I went through 47 entries on an old interview checklist. I’d give a candidate a broken search box, a coding agent and a chance to prove my suggested fix wrong.
 - [Is Your AI Pilot Ready for Customers? A First-Ticket Checklist](https://rossev.dev/writing/whats-between-a-customer-and-monday/) (2026-11-24): When the team loses track of each other, ask what still stands between a customer and their date, not what everyone is doing.
 - [Every number in my agent's report was right. The report was still wrong.](https://rossev.dev/writing/every-number-matched/) (2026-11-20): A correct recount only checks this week's data, so test each definition against a case that hasn't happened yet.
