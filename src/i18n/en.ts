@@ -376,6 +376,7 @@ export const en = {
     outcomes: 'KEY PRODUCTION OUTCOMES:'
   },
   casePage: {
+    prCost: 'What 950 AI pull requests cost across eight repositories',
     kicker: (company: string) => `Architecture breakdown · ${company}`,
     back: (company: string) => `← ${company} in the experience timeline`
   },

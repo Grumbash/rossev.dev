@@ -1,17 +1,21 @@
 ---
-title: "Apple put its engineers on an AI budget. Here's what one pull request costs us."
+title: "How Much Does an AI Pull Request Cost? Data from 950 PRs"
 category: ai
 distribute: []
 ---
-Apple just put its engineers on an AI budget. We've been on one since day one.
+Across 950 AI pull requests in eight repositories, the median agent cost was $0.61 per PR. The 90th percentile was $2.37, including retries.
 
-Bloomberg reported that in October Apple cut the daily amount some of its engineers can spend on outside AI tools, Claude and ChatGPT among them, from $300 to $200, and that for some it could go down to $100 ([Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/apple-set-slash-employee-ai-190500662.html)). In the same month Goldman Sachs kept Claude Code for its engineers and took it away from most traders and bankers, citing productivity and risk ([Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/goldman-sachs-restricts-ai-coding-150508601.html)).
+These were mostly small fixes. If you want to budget for a month of feature work, start with your own tickets. A few expensive runs can move the total considerably while barely touching the median.
 
-Neither company said AI doesn't work. What both said, in their own way, is that the time when nobody looked at the bill is over.
+## How to estimate AI cost per pull request
 
-![Apple's daily AI budget for some engineers: from $300 to $200](/articles/what-one-pr-costs-us/apple-cap.png)
+1. Pick a set of tickets and follow each to a merge or a decision to stop. Group small fixes and features separately.
+2. Add up agent charges across every attempt, including abandoned runs. Count each charge once, even if a run spans several sessions.
+3. Divide that spend by the number of merged PRs in the same group. If none merged, report the spend and zero merges.
 
-At [YAGNI](https://yagni.app) we build teams of agents that take a ticket to a pull request, and we have priced every PR from the start. So when I read about a $200 daily cap, my first question was how many pull requests that buys. Here is what our own numbers say, including one number I got wrong last week.
+For example, suppose 40 tickets produced 32 merged PRs. The merged work cost $48 in agent charges and the eight abandoned tickets cost another $16. That gives **($48 + $16) / 32 = $2 per merged PR**. For 100 similar merges, budget about $200 for agents. Add human review time and CI separately.
+
+That's an illustrative average per merge. Our benchmark below measures the distribution of costs per PR. The [YAGNI case study](https://rossev.dev/cases/yagni/) shows where review and approval fit into the workflow.
 
 ## What one PR costs on our benchmark
 
@@ -27,9 +31,13 @@ Between October 13 and November 3 that was 950 pull requests. The cost is what o
 
 The spread follows the stack more than the ticket. A typical .NET or Yarn fix costs under 30 cents. Infrastructure code and our own app, where the agent has more context to read before it changes anything, cost about four times as much.
 
+Bloomberg reported that in October Apple cut the daily amount some of its engineers can spend on outside AI tools, Claude and ChatGPT among them, from $300 to $200, and that for some it could go down to $100 ([Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/apple-set-slash-employee-ai-190500662.html)). In the same month Goldman Sachs kept Claude Code for its engineers and took it away from most traders and bankers, citing productivity and risk ([Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/goldman-sachs-restricts-ai-coding-150508601.html)).
+
+![Apple's daily AI budget for some engineers: from $300 to $200](/articles/what-one-pr-costs-us/apple-cap.png)
+
 ## What $200 a day buys
 
-At our median, Apple's new cap is 328 pull requests a day.
+Dividing $200 by $0.61 gives roughly 328 PRs. That assumes every ticket costs the median. A handful of expensive retries can quickly eat into that budget.
 
 ![At $0.61 a pull request, $200 a day is 328 of them](/articles/what-one-pr-costs-us/what-200-buys.png)
 
@@ -47,9 +55,9 @@ The Opus part of that ticket cost $43. With a normal cache hit rate it would hav
 
 The lesson isn't that Opus is expensive. It's that a cache that doesn't hit can make any model several times more expensive, and you only notice it if you count per pull request.
 
-## What I got wrong last week
+## Why my $82 estimate was off
 
-Last week I wrote that one PR on a real feature costs about $82 on Opus and $13 on open-weight models ([the post](https://rossev.dev/writing/ai-agent-pr-token-cost-gap/)).
+I originally wrote that one PR on a real feature costs about $82 on Opus and $13 on open-weight models ([my original token cost estimate](https://rossev.dev/writing/ai-agent-pr-token-cost-gap/)).
 
 The part about small tickets holds up. I estimated $0.63 per PR on open-weight models at list prices, and the median we measured is $0.61.
 
@@ -69,7 +77,7 @@ These pairs aren't identical tickets, the open-weight runs used an older version
 
 - We count every pull request in tokens, dollars and attempts. That is the only reason we found the cache bug.
 - Each task goes to the cheapest model that passes our checks. Customers don't pick a model; they get the result and what it cost.
-- Cheap is only good if it's checked. A failing test comes before the code, and a separate agent tries to break the result. I wrote about benchmarking the reviewer on our own pull requests [here](https://rossev.dev/writing/benchmarking-review-models-on-our-own-prs/).
+- Cheap is only good if it's checked. A failing test comes before the code, and a separate agent tries to break the result. See [our eight-model code review benchmark](https://rossev.dev/writing/benchmarking-review-models-on-our-own-prs/).
 - A run that loops gets stopped, and people decide what ships: merges, feature flags and messages to customers.
 
 When the next budget meeting comes, "we use AI" won't be an answer. "A pull request costs us $0.61 at the median, here is our worst one, and here is why" is.

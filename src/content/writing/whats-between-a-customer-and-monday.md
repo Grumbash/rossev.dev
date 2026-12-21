@@ -1,5 +1,5 @@
 ---
-title: "What's between a customer and Monday"
+title: "Is Your AI Pilot Ready for Customers? A First-Ticket Checklist"
 category: leadership
 distribute: []
 ---
@@ -42,3 +42,14 @@ I'd been worried that growing the team would mean more time spent figuring out w
 The fix wasn't a better status update. Everyone's status was accurate. The fix was asking a question with a customer in it, and letting the map show what that question depends on. Ownerless work is easy to find. Ownerless work that a customer is waiting on is only visible from the customer's side.
 
 Next time I lose track of the team, I won't ask what everyone's doing. I'll ask what's still between a customer and Monday.
+
+## A readiness check for an AI pilot
+
+Before the next standup, pick one pilot customer and walk through their first ticket.
+
+1. Where will they start the task, and who can grant access?
+2. Which environment will the agent use? Who can stop the run?
+3. Who gets credit for the PR, and who can approve it?
+4. Which unanswered question would keep this customer from starting on Monday?
+
+For every blocker, write down one owner and the next check. Ask a teammate to try the path without your help. The first place they have to ask you a question is where I would start.

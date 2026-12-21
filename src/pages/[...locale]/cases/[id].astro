@@ -36,6 +36,11 @@ const d = t(lang);
 
       <CaseBlueprint study={study} lang={lang} />
 
+      {study.id === 'yagni' && (
+        <p class="case-back">
+          <a class="text-link" href={localePath(lang, '/writing/what-one-pr-costs-us/')}>{d.casePage.prCost} →</a>
+        </p>
+      )}
       {(study.id === 'sully' || study.id === 'yagni') && (
         <p class="case-back">
           <a class="text-link" href={localePath(lang, '/advisory/')}>

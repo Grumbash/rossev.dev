@@ -359,6 +359,7 @@ export const ru: Dict = {
     outcomes: 'РЕЗУЛЬТАТЫ В ПРОДЕ:'
   },
   casePage: {
+    prCost: 'Сколько стоили 950 PR от AI-агентов в восьми репозиториях',
     kicker: (company: string) => `Разбор архитектуры · ${company}`,
     back: (company: string) => `← ${company} в разделе «Опыт»`
   },
