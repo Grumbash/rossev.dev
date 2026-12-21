@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 355 1016 724" width="1016" height="724" role="img"><title>Цикл проверки</title>
+<rect x="0" y="0" width="1080" height="1350" rx="0" fill="#14181f" stroke="none" stroke-width="0"/>
+<text x="65" y="416" font-size="25" fill="#d0fa42" font-weight="500" text-anchor="start" letter-spacing="0" font-family="Menlo,Consolas,monospace">ОДНА КОМАНДА   /   МЕЛКИЕ ПРАВКИ ИНТЕРФЕЙСА</text>
+<path d="M120 515 L120 680" fill="none" stroke="#d0fa42" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M107 590.5 l13 14 13 -14" fill="none" stroke="#d0fa42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 680 L120 845" fill="none" stroke="#d0fa42" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M107 755.5 l13 14 13 -14" fill="none" stroke="#d0fa42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 845 L120 1010" fill="none" stroke="#ff8b67" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M107 920.5 l13 14 13 -14" fill="none" stroke="#ff8b67" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M838 1010 H904 Q981 1010 981 933 V757 Q981 680 904 680 H805" fill="none" stroke="#ff8b67" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="838" cy="1010" r="10" fill="#ff8b67" stroke="none" stroke-width="0"/>
+<path d="M828 658 L804 680 L828 702" fill="none" stroke="#ff8b67" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="937" y="833" font-size="23" fill="#ff8b67" font-weight="600" text-anchor="end" letter-spacing="0" font-family="Menlo,Consolas,monospace">ЕЩЁ ОДНА</text>
+<text x="937" y="867" font-size="23" fill="#ff8b67" font-weight="600" text-anchor="end" letter-spacing="0" font-family="Menlo,Consolas,monospace">ПРОВЕРКА</text>
+<circle cx="120" cy="515" r="34" fill="#14181f" stroke="#d0fa42" stroke-width="5"/>
+<path d="M102 504 H138 V525 H117 L108 533 V525 H102 Z" fill="none" stroke="#d0fa42" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="194" y="496" font-size="24" fill="#d0fa42" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Menlo,Consolas,monospace">ПРОДАКТ ИЛИ ДИЗАЙНЕР</text>
+<text x="192" y="554" font-size="46" fill="#f7f8f2" font-weight="650" text-anchor="start" letter-spacing="-1.1" font-family="Helvetica Neue,Arial,sans-serif">Просит внести правку</text>
+<circle cx="120" cy="680" r="34" fill="#14181f" stroke="#d0fa42" stroke-width="5"/>
+<path d="M113 668 l-11 12 11 12 M127 668 l11 12 -11 12" fill="none" stroke="#d0fa42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="194" y="661" font-size="24" fill="#d0fa42" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Menlo,Consolas,monospace">АГЕНТ И CI</text>
+<text x="192" y="719" font-size="46" fill="#f7f8f2" font-weight="650" text-anchor="start" letter-spacing="-1.1" font-family="Helvetica Neue,Arial,sans-serif">PR и превью готовы</text>
+<circle cx="120" cy="845" r="34" fill="#14181f" stroke="#ff8b67" stroke-width="5"/>
+<path d="M108 826 l30 22 -14 1 4 14 -7 2 -5 -15 -9 8 Z" fill="#ff8b67" stroke="#ff8b67" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="194" y="826" font-size="24" fill="#ff8b67" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Menlo,Consolas,monospace">ИНЖЕНЕР</text>
+<text x="192" y="884" font-size="46" fill="#f7f8f2" font-weight="650" text-anchor="start" letter-spacing="-1.1" font-family="Helvetica Neue,Arial,sans-serif">Проверяет результат</text>
+<circle cx="120" cy="1010" r="34" fill="#14181f" stroke="#ff8b67" stroke-width="5"/>
+<path d="M114 994 l-12 12 12 12 M102 1006 H125 Q137 1006 137 1019 V1025" fill="none" stroke="#ff8b67" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="194" y="991" font-size="24" fill="#ff8b67" font-weight="600" text-anchor="start" letter-spacing="0" font-family="Menlo,Consolas,monospace">ИНЖЕНЕР</text>
+<text x="192" y="1049" font-size="46" fill="#f7f8f2" font-weight="650" text-anchor="start" letter-spacing="-1.1" font-family="Helvetica Neue,Arial,sans-serif">Возвращает на доработку</text>
+</svg>
