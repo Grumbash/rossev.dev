@@ -1,7 +1,7 @@
 {
   "repo": "Grumbash/rossev.dev",
-  "generatedAt": "2026-11-17T11:52:20.971Z",
-  "throughSha": "e4bb9c8d5e49df8c2ffc1ebccfdf335219a9ccce",
+  "generatedAt": "2026-12-21T22:51:45.009Z",
+  "throughSha": "2ae5e6f95238a3c4b8e719a6f1f0198c11cf68b6",
   "prs": [
     {
       "number": 1,
@@ -3698,6 +3698,560 @@
           "subject": "Add Cheap software, expensive promises article for November 17",
           "role": "impl",
           "url": "https://github.com/Grumbash/rossev.dev/commit/b7ba1a12ef75193c2ba23ed4667542a50f8b1f4c"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 117,
+      "title": "Post: Every two days I get a different job",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/117",
+      "mergedAt": "2026-11-17T17:43:02Z",
+      "additions": 87,
+      "deletions": 0,
+      "changedFiles": 2,
+      "redTest": null,
+      "commits": [
+        {
+          "sha": "fa26f68d79a8a611b7f18a88c8cda648ba0f98f2",
+          "subject": "Post: Every two days I get a different job",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/fa26f68d79a8a611b7f18a88c8cda648ba0f98f2"
+        },
+        {
+          "sha": "d26e769368352c14ab5aa67375836bcb9fb34d60",
+          "subject": "Fill in the site entries for src/content/writing",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/d26e769368352c14ab5aa67375836bcb9fb34d60"
+        },
+        {
+          "sha": "520aa67a14858efdb2567d1f0fdfc07ba7e64c6a",
+          "subject": "Post: over 100 merged PRs, not 28",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/520aa67a14858efdb2567d1f0fdfc07ba7e64c6a"
+        },
+        {
+          "sha": "e56b29029a3b9091593d90a1b874a523ccb00fe3",
+          "subject": "Fill in the site entries for src/content/writing",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/e56b29029a3b9091593d90a1b874a523ccb00fe3"
+        },
+        {
+          "sha": "2397d343aadcda670de9307a03e957fdd849d0ca",
+          "subject": "Post: fill in how I handle switching and how it feels",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/2397d343aadcda670de9307a03e957fdd849d0ca"
+        },
+        {
+          "sha": "c944f4d2adb36cdb4258b97d38c2e170bbb6a163",
+          "subject": "Fill in the site entries for src/content/writing",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/c944f4d2adb36cdb4258b97d38c2e170bbb6a163"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 112,
+      "title": "Articles: link the YAGNI guides they overlap",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/112",
+      "mergedAt": "2026-11-17T17:44:00Z",
+      "additions": 28,
+      "deletions": 4,
+      "changedFiles": 5,
+      "redTest": null,
+      "commits": [
+        {
+          "sha": "8e1a9a324d291635cb98b40c29bcc4afb4ce8c34",
+          "subject": "Articles: link the YAGNI guides they overlap",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/8e1a9a324d291635cb98b40c29bcc4afb4ce8c34"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 119,
+      "title": "Post: Every two days I get a different job to LinkedIn",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/119",
+      "mergedAt": "2026-11-17T21:58:43Z",
+      "additions": 4,
+      "deletions": 3,
+      "changedFiles": 2,
+      "redTest": null,
+      "commits": [
+        {
+          "sha": "caa5d1dd1f461609ca88846e1e21d9b47435923d",
+          "subject": "Post: send Every two days I get a different job to LinkedIn",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/caa5d1dd1f461609ca88846e1e21d9b47435923d"
+        },
+        {
+          "sha": "5c558ec4bb4fcd1fa72a3d80615321a6aea481f3",
+          "subject": "Fill in the site entries for src/content/writing",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/5c558ec4bb4fcd1fa72a3d80615321a6aea481f3"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 120,
+      "title": "while-the-agent-works: replace an invented quote with a real one",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/120",
+      "mergedAt": "2026-11-19T12:25:46Z",
+      "additions": 2,
+      "deletions": 2,
+      "changedFiles": 2,
+      "redTest": null,
+      "commits": [
+        {
+          "sha": "02446306a1fe68a26e37addc900633d970be0d4a",
+          "subject": "while-the-agent-works: the third quote is one Gleb actually wrote",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/02446306a1fe68a26e37addc900633d970be0d4a"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 121,
+      "title": "A post written on the site: every number in my agent's report was right, the report was still wrong",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/121",
+      "mergedAt": "2026-11-20T13:20:18Z",
+      "additions": 97,
+      "deletions": 3,
+      "changedFiles": 4,
+      "redTest": null,
+      "commits": [
+        {
+          "sha": "c3a3983f54c4b079bf46808141c335583020ceb2",
+          "subject": "A post written on the site: every number in the agent's report was right, the report was still wrong",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/c3a3983f54c4b079bf46808141c335583020ceb2"
+        },
+        {
+          "sha": "8a6d00050d1e83f5f5d2e3f5ee9efb8ec9a2c43f",
+          "subject": "Reading test finds the /writing/ page its post is on",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/8a6d00050d1e83f5f5d2e3f5ee9efb8ec9a2c43f"
+        },
+        {
+          "sha": "33864e2586ca8cc28cb1062fc51414d39ddd76e7",
+          "subject": "Page-transition test finds the /writing/ page its post is on",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/33864e2586ca8cc28cb1062fc51414d39ddd76e7"
+        },
+        {
+          "sha": "9a5d0cc5053c7f4058fd64e00e67fd3ba2cca13c",
+          "subject": "every-number-matched: write 2491 and 4945 without a thousands comma",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/9a5d0cc5053c7f4058fd64e00e67fd3ba2cca13c"
+        },
+        {
+          "sha": "d7ea55ae52679bdb76aea4f5c8b915a9ae006247",
+          "subject": "Fill in the site entries for src/content/writing",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/d7ea55ae52679bdb76aea4f5c8b915a9ae006247"
+        },
+        {
+          "sha": "664366669157aa7b648f84a92f5e15d0ea1c8fd5",
+          "subject": "every-number-matched (ru): three phrasing fixes after the bot draft",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/664366669157aa7b648f84a92f5e15d0ea1c8fd5"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 123,
+      "title": "Post: What's between a customer and Monday",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/123",
+      "mergedAt": "2026-11-24T13:40:57Z",
+      "additions": 91,
+      "deletions": 0,
+      "changedFiles": 2,
+      "redTest": null,
+      "commits": [
+        {
+          "sha": "1997a8287801bc26a3b11cdc4a6be9fc309b72fb",
+          "subject": "Post: What's between a customer and Monday",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/1997a8287801bc26a3b11cdc4a6be9fc309b72fb"
+        },
+        {
+          "sha": "2cfa8474c5cea975482101fc2f29b7d280c14a17",
+          "subject": "Fill in the site entries for src/content/writing",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/2cfa8474c5cea975482101fc2f29b7d280c14a17"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 124,
+      "title": "Tailor the two-page CV for Staff AI and Founding Engineer roles",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/124",
+      "mergedAt": "2026-12-10T18:22:25Z",
+      "additions": 238,
+      "deletions": 292,
+      "changedFiles": 11,
+      "redTest": null,
+      "commits": [
+        {
+          "sha": "8f90f06f9a7a957511538793b87ede25a83f19ca",
+          "subject": "Tailor the two-page CV for Staff AI and Founding Engineer roles",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/8f90f06f9a7a957511538793b87ede25a83f19ca"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 125,
+      "title": "Reposition rossev.dev around production AI engineering and applied research",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/125",
+      "mergedAt": "2026-12-14T13:15:41Z",
+      "additions": 780,
+      "deletions": 617,
+      "changedFiles": 31,
+      "redTest": null,
+      "commits": [
+        {
+          "sha": "9cba1eb6aeeef02fc6b2dfec945ecd3d383d06fe",
+          "subject": "Test: require bilingual research pages, verifiable evidence and an interview invitation",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/9cba1eb6aeeef02fc6b2dfec945ecd3d383d06fe"
+        },
+        {
+          "sha": "23b5eddb93a78c8a2483f3e3eb93bc463b9b0ac2",
+          "subject": "Lead with production AI engineering and publish a bilingual research hub and interview invitation",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/23b5eddb93a78c8a2483f3e3eb93bc463b9b0ac2"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 126,
+      "title": "Open the homepage CV in a new tab and keep the footer download",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/126",
+      "mergedAt": "2026-12-14T13:24:14Z",
+      "additions": 31,
+      "deletions": 15,
+      "changedFiles": 7,
+      "redTest": null,
+      "commits": [
+        {
+          "sha": "b93759b8be89a0fcade4ac8728bce7381f23437c",
+          "subject": "Open the homepage CV in a new tab and keep the footer download",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/b93759b8be89a0fcade4ac8728bce7381f23437c"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 127,
+      "title": "What would I ask in a JavaScript interview in 2027?",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/127",
+      "mergedAt": "2026-12-14T17:01:41Z",
+      "additions": 1930,
+      "deletions": 3,
+      "changedFiles": 22,
+      "redTest": null,
+      "commits": [
+        {
+          "sha": "6d1ddd6fb826e178269be0f2a02f0d7d722f9087",
+          "subject": "Test both interview widgets, stale results and the downloadable replay",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/6d1ddd6fb826e178269be0f2a02f0d7d722f9087"
+        },
+        {
+          "sha": "d5f2297c1bda5446a3fc7c392a584adc48879035",
+          "subject": "Publish the JavaScript interview article with bilingual figures, checklist and search simulator",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/d5f2297c1bda5446a3fc7c392a584adc48879035"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 129,
+      "title": "[codex] Use the Workspace email on rossev.dev and in the CV",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/129",
+      "mergedAt": "2026-12-16T16:14:14Z",
+      "additions": 15,
+      "deletions": 2,
+      "changedFiles": 4,
+      "redTest": {
+        "sha": "07120827b4dd3fecb1ccb1fbfc645b66d40824c9",
+        "subject": "Red test: use the Workspace inbox and retain the personal Cal.com link",
+        "url": "https://github.com/Grumbash/rossev.dev/commit/07120827b4dd3fecb1ccb1fbfc645b66d40824c9"
+      },
+      "commits": [
+        {
+          "sha": "07120827b4dd3fecb1ccb1fbfc645b66d40824c9",
+          "subject": "Red test: use the Workspace inbox and retain the personal Cal.com link",
+          "role": "red",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/07120827b4dd3fecb1ccb1fbfc645b66d40824c9"
+        },
+        {
+          "sha": "9cef2eba13ede5cbc1813154a1520121a8644d5b",
+          "subject": "Switch the site, CV and contact card to gleb@rossev.dev",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/9cef2eba13ede5cbc1813154a1520121a8644d5b"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 128,
+      "title": "[codex] Qualify debugging sessions by email and separate advisory, hiring and research",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/128",
+      "mergedAt": "2026-12-16T20:25:28Z",
+      "additions": 668,
+      "deletions": 64,
+      "changedFiles": 22,
+      "redTest": {
+        "sha": "5aa167176ce82ef932dccf338070d1c47e17a5ac",
+        "subject": "Red test: separate paid advisory requests from intro calls in English and Russian",
+        "url": "https://github.com/Grumbash/rossev.dev/commit/5aa167176ce82ef932dccf338070d1c47e17a5ac"
+      },
+      "commits": [
+        {
+          "sha": "5aa167176ce82ef932dccf338070d1c47e17a5ac",
+          "subject": "Red test: separate paid advisory requests from intro calls in English and Russian",
+          "role": "red",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/5aa167176ce82ef932dccf338070d1c47e17a5ac"
+        },
+        {
+          "sha": "8fd94ca408b6276a82770b28c928daa7eec947c9",
+          "subject": "Red test: preview the advisory offer when sharing the link",
+          "role": "red",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/8fd94ca408b6276a82770b28c928daa7eec947c9"
+        },
+        {
+          "sha": "05c170c96a61600ffc1bf06c632da43cf7009884",
+          "subject": "Add bilingual technical advisory, priced email requests and contextual links",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/05c170c96a61600ffc1bf06c632da43cf7009884"
+        },
+        {
+          "sha": "1ad3c425870ad9e5fc37c8086fb02d77eae7927d",
+          "subject": "Merge the Workspace contact update and separate advisory and research email settings",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/1ad3c425870ad9e5fc37c8086fb02d77eae7927d"
+        },
+        {
+          "sha": "19db52de12a5de3e2504e46524c83ee5adebd8e1",
+          "subject": "Test bilingual advisory outcomes and topic-specific Workspace and calendar routing (red)",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/19db52de12a5de3e2504e46524c83ee5adebd8e1"
+        },
+        {
+          "sha": "d1a1295bf5a57bb878e15b4058ddd19cdc668568",
+          "subject": "Qualify one debugging problem before payment, show written plans and separate contact paths",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/d1a1295bf5a57bb878e15b4058ddd19cdc668568"
+        },
+        {
+          "sha": "65c4928c0ec409d18e46c25421d09a9149050bb3",
+          "subject": "Bring the problem submission into view on phones and show the diagnostics price upfront",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/65c4928c0ec409d18e46c25421d09a9149050bb3"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 130,
+      "title": "[codex] Route introductions through Workspace and add bilingual advisory intake",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/130",
+      "mergedAt": "2026-12-17T00:36:37Z",
+      "additions": 813,
+      "deletions": 259,
+      "changedFiles": 26,
+      "redTest": null,
+      "commits": [
+        {
+          "sha": "cb743d70e74c634b09a9f7c7fa3188e1721a35cc",
+          "subject": "Route introductions through the work calendar and accept advisory requests via Vercel and Workspace",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/cb743d70e74c634b09a9f7c7fa3188e1721a35cc"
+        },
+        {
+          "sha": "03afa735f38f1723de4edc10507324d81335ae8c",
+          "subject": "Explain private intake storage and assert the work introduction URL in both home pages",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/03afa735f38f1723de4edc10507324d81335ae8c"
+        },
+        {
+          "sha": "586b5c0de57418bd677d1cfc5410078eb1a194d4",
+          "subject": "Deliver Workspace alerts to the inbox and put the mobile request button before the process details",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/586b5c0de57418bd677d1cfc5410078eb1a194d4"
+        },
+        {
+          "sha": "4818364b2770934517ae60f2cf64884bc2cd9317",
+          "subject": "Lead with hiring and give recruiters a clear 30-minute interview path in English and Russian",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/4818364b2770934517ae60f2cf64884bc2cd9317"
+        },
+        {
+          "sha": "77c6be09f364f002f779a5f31badb25558636b92",
+          "subject": "Explain the SIP answer race in the Sully case and separate the browser VAD demo",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/77c6be09f364f002f779a5f31badb25558636b92"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 131,
+      "title": "[codex] Add Gleb’s portrait to the bilingual homepage",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/131",
+      "mergedAt": "2026-12-17T19:24:01Z",
+      "additions": 25,
+      "deletions": 14,
+      "changedFiles": 3,
+      "redTest": null,
+      "commits": [
+        {
+          "sha": "905bd9b3754d85e4743e52dd3385b3a50e502175",
+          "subject": "Add the screenprinted portrait beside the homepage heading",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/905bd9b3754d85e4743e52dd3385b3a50e502175"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 132,
+      "title": "Explain AI pull request costs with 950 PRs and link related field notes",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/132",
+      "mergedAt": "2026-12-21T20:55:42Z",
+      "additions": 73,
+      "deletions": 44,
+      "changedFiles": 16,
+      "redTest": null,
+      "commits": [
+        {
+          "sha": "0ae9ca0bdbabc9a5553919c002b07232e73a52ee",
+          "subject": "Clarify measured AI pull request costs and connect bilingual engineering articles",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/0ae9ca0bdbabc9a5553919c002b07232e73a52ee"
+        },
+        {
+          "sha": "b87ef5c9bac19a1a607b8a0bcb459df58172534e",
+          "subject": "Use the site terminology for merged pull requests in Russian",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/b87ef5c9bac19a1a607b8a0bcb459df58172534e"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 133,
+      "title": "How to Evaluate AI Coding Agents in Production",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/133",
+      "mergedAt": "2026-12-21T21:17:47Z",
+      "additions": 170,
+      "deletions": 5,
+      "changedFiles": 8,
+      "redTest": null,
+      "commits": [
+        {
+          "sha": "71a92370b34072ae1514b5dd997b2b8593ca1332",
+          "subject": "How to Evaluate AI Coding Agents in Production",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/71a92370b34072ae1514b5dd997b2b8593ca1332"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 134,
+      "title": "AI Saved Me an Hour. Who Paid for It?",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/134",
+      "mergedAt": "2026-12-21T21:51:25Z",
+      "additions": 1737,
+      "deletions": 2,
+      "changedFiles": 14,
+      "redTest": null,
+      "commits": [
+        {
+          "sha": "81eda8fdbb66938f4dd090758e554413636d9101",
+          "subject": "Publish AI Saved Me an Hour. Who Paid for It? with the R03 work transfer calculator",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/81eda8fdbb66938f4dd090758e554413636d9101"
+        },
+        {
+          "sha": "668e3fbe596d67c3d96bfbd42620a55d23ef33de",
+          "subject": "Render the calculator through the site's shared bilingual layout and sitemap",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/668e3fbe596d67c3d96bfbd42620a55d23ef33de"
+        }
+      ],
+      "findings": [],
+      "ciVerdicts": [],
+      "pending": true
+    },
+    {
+      "number": 135,
+      "title": "Show Kingpin decisions and separate AI advisory from technical hiring",
+      "url": "https://github.com/Grumbash/rossev.dev/pull/135",
+      "mergedAt": "2026-12-21T22:50:26Z",
+      "additions": 512,
+      "deletions": 53,
+      "changedFiles": 15,
+      "redTest": null,
+      "commits": [
+        {
+          "sha": "a52eef5533bb17ea0bd1621238ba598cfffb561a",
+          "subject": "Show Kingpin hiring and pricing decisions, add agent evaluation and finalist interviews",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/a52eef5533bb17ea0bd1621238ba598cfffb561a"
+        },
+        {
+          "sha": "0a56b6dfc9bca3d2a76dc6939026d6418f2f596d",
+          "subject": "Keep the printed CV on one sheet and exclude inline font data from currency detection",
+          "role": "impl",
+          "url": "https://github.com/Grumbash/rossev.dev/commit/0a56b6dfc9bca3d2a76dc6939026d6418f2f596d"
         }
       ],
       "findings": [],
