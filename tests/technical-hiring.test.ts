@@ -43,7 +43,9 @@ for (const lang of ['en', 'ru'] as const) {
       expect(html).toContain('id="sample"');
       expect(html).toContain('href="#sample"');
       expect(html).toContain(d.observations[3][1]);
-      expect(/[$€£]\s*\d|\d+\s*(?:USD|EUR)|<form\b|\/cal\.com\/|\.pdf#page|Technical-Hiring\.pdf/i.test(html)).toBe(false);
+      // Inlined font data can contain random sequences such as "2uSd".
+      const markup = html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
+      expect(/[$€£]\s*\d|\b\d+\s*(?:USD|EUR)\b|<form\b|\/cal\.com\/|\.pdf#page|Technical-Hiring\.pdf/i.test(markup)).toBe(false);
       const requests = links(html).filter(h => h.startsWith('mailto:')).map(h => new URL(h));
       expect(requests.length).toBeGreaterThan(1);
       expect(requests.every(u => u.pathname === TOPIC_EMAILS.advisory)).toBe(true);

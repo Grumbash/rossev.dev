@@ -614,15 +614,15 @@ export const EXPERIENCE: ExperienceItem[] = [
     stack: ['TypeScript', 'NestJS', 'React / Next.js', 'PostgreSQL', 'Redis', 'OpenAI / RAG', 'Grafana / Loki'],
     highlights: {
       en: [
-        'Led a cross-functional team of up to 12. I stayed hands-on with the B2B platform, ERP and CRM integrations, and canary releases.',
-        'Worked with our CEO to define an AI backend role, then led the search and interviews until the engineer joined.',
-        'Built and registered AI agents. I estimated the cost of sourcing a company record and an individual contact to inform pricing decisions.',
+        'Led a cross-functional team of up to 12 and built ERP and CRM integrations.',
+        'Defined an AI backend role with our CEO. Led the search and interviews until the engineer joined.',
+        'Built and registered AI agents. Estimated data costs per company and per contact.',
         'Built an LLM workflow that turned sales and customer success calls into structured product requests in Notion. We estimated it cut feedback analysis time by 80%.'
       ],
       ru: [
-        'Руководил кросс-функциональной командой до 12 человек. Сам работал над B2B-платформой, интеграциями с ERP и CRM и канареечными релизами.',
-        'Вместе с CEO определил, какой backend-инженер нужен AI-направлению. Вёл поиск и интервью до выхода инженера в команду.',
-        'Разрабатывал и регистрировал AI-агентов. Для обсуждения тарифов рассчитал, сколько стоит получить данные об одной компании и об одном контакте.',
+        'Руководил командой до 12 человек. Разрабатывал интеграции с ERP и CRM.',
+        'Вместе с CEO определил роль в AI-команде. Вёл поиск и интервью до выхода backend-инженера.',
+        'Создавал и регистрировал AI-агентов. Считал затраты на данные о компании и контакте.',
         'Собрал LLM-пайплайн, который извлекал запросы клиентов из звонков Sales и Customer Success и записывал их в Notion. По нашей оценке, время разбора сократилось на 80%.'
       ]
     }

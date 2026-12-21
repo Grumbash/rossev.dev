@@ -60,9 +60,9 @@ AI receptionist platform for healthcare: voice and text agents for scheduling, c
 ### Kingpin (Sep 2024 — Nov 2025) — Engineering Manager / Senior Full-Stack
 *Location*: Dubai, UAE | *Focus*: Team of up to 12 · -80% Feedback Analysis Time (est.) · AI Hiring
 AI-powered multi-tenant B2B SaaS platform for wholesale.
-- Led a cross-functional team of up to 12. I stayed hands-on with the B2B platform, ERP and CRM integrations, and canary releases.
-- Worked with our CEO to define an AI backend role, then led the search and interviews until the engineer joined.
-- Built and registered AI agents. I estimated the cost of sourcing a company record and an individual contact to inform pricing decisions.
+- Led a cross-functional team of up to 12 and built ERP and CRM integrations.
+- Defined an AI backend role with our CEO. Led the search and interviews until the engineer joined.
+- Built and registered AI agents. Estimated data costs per company and per contact.
 - Built an LLM workflow that turned sales and customer success calls into structured product requests in Notion. We estimated it cut feedback analysis time by 80%.
 
 ### Kernelics (Feb 2023 — Sep 2024) — Lead React Native Developer
