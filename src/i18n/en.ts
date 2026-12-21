@@ -387,10 +387,104 @@ export const en = {
     yagni: 'How I built agent workflows at YAGNI →',
     reply: 'Reply to the invite with what your team is working on — I’ll come prepared.'
   },
+  technicalHiring: {
+    kicker: 'Technical hiring',
+    title: 'Can your Applied AI finalist handle a production incident?',
+    description: 'An independent technical interview for one Applied AI finalist. See a sample report that separates unaided decisions from answers given after a prompt.',
+    lead: 'Tell me which decision you’re still unsure about handing over. I’ll test it in a 60-minute interview and send a one-page report within 24 hours. You make the hiring decision.',
+    action: 'Send the role and one question',
+    sampleLink: 'Read a sample report',
+    privacy: 'A role description and your deadline are enough to start. Please leave out names, CVs and interview recordings.',
+    subject: 'Applied AI finalist review',
+    body: 'Role and level\r\n\r\nWhat decision would this person own?\r\n\r\nWhat are you still unsure about?\r\n\r\nWhen do you need the report?',
+    method: 'What I’ll check',
+    steps: [
+      [
+        'Before the interview',
+        'We agree on what a strong answer would demonstrate. Your team sources the finalists and schedules the interviews.'
+      ],
+      [
+        'During the interview',
+        'I give each finalist for the role the same incident, logs and follow-up prompts. I record what they establish on their own.'
+      ],
+      [
+        'After the interview',
+        'You get the evidence, what needed prompting and one question for your final conversation.'
+      ]
+    ],
+    sample: 'Fictional example / Senior Applied AI Engineer',
+    incident: 'One call, two bookings',
+    task: 'A caller requested one visit. The voice agent confirmed it once. Two appointments appeared in the calendar. The finalist got the transcript, the model output and the tool log.',
+    recommendation: 'Advance to the final conversation. Before handing over releases, check whether the finalist can set a stop condition without prompting.',
+    observations: [
+      [
+        'Diagnosis',
+        'Independent',
+        'Matched one model request to two writes. The first succeeded after the client timed out. The retry used a new request ID.'
+      ],
+      [
+        'Safe retries',
+        'Independent',
+        'Proposed a stable key for each confirmed booking, enforced by the calendar service. Checked for an existing booking before retrying.'
+      ],
+      [
+        'Regression test',
+        'Independent',
+        'Compared the final calendar state with the caller’s intent. Included an interrupted call, a timeout and a deliberate request for two visits.'
+      ],
+      [
+        'Release decision',
+        'After a prompt',
+        'Suggested a limited rollout. Only when asked what would halt it did the finalist name a confirmed duplicate as the trigger and identify who would disable writes.'
+      ]
+    ],
+    follow: 'Ask in the final round',
+    question: 'Walk me through a release you personally stopped. Which signal changed your mind, who took action, and what had to be true before you resumed?',
+    limit: 'This exercise leaves past ownership, implementation quality and leadership across teams unverified. I use a different scenario in live interviews.',
+    basis: 'I led the search and interviews for an AI backend hire at Kingpin, worked on healthcare voice agents at Sully.ai and evaluated code review models at YAGNI.',
+    approach: 'How I design interviews',
+    link: 'Get an independent technical interview for your finalist'
+  },
+  kingpinDecision: {
+    title: 'What should a customer spend a credit on?',
+    text: 'Sales demos surfaced objections to the price. I estimated how much it cost us to source a company record and an individual contact. I proposed focusing on the mid-tier plan. The CEO and I agreed to charge credits separately for companies and contacts.'
+  },
   advisory: {
-    title: 'Technical advisory',
-    description: 'Investigate one production issue with Gleb Rosev for $300 and get a written action plan, or request a $1,200 independent investigation with a detailed report.',
-    intro: 'I help teams investigate production voice failures and unreliable AI code reviews.',
+    title: 'AI evaluation and reliability',
+    description: 'Compare two agent releases on the same tasks, investigate a voice or code review failure, or get an independent technical diagnosis from Gleb Rosev.',
+    intro: 'I help engineering teams decide whether to ship a change to an AI agent. If something is already failing in production, we can trace it back to the call, model or tool that caused it.',
+    debugging: 'Debugging session',
+    hiring: 'Assessing an Applied AI finalist? See a sample interview report',
+    evaluation: {
+      nav: 'Agent evaluation',
+      title: 'Which version should you ship?',
+      label: 'One workflow · Two versions · A test your team can rerun',
+      lead: 'Bring a real task and a proposed change. We’ll define the failure that would block a release before we score either version.',
+      subject: 'Agent evaluation pilot',
+      body: 'Which release decision are you making?\r\n\r\nWhat changes between versions?\r\n\r\nWhich failure would stop the release?\r\n\r\nWhat examples can your team run?',
+      action: 'Discuss a pilot',
+      scope: 'Start with a description, without customer data. I quote the work separately from model usage and expert review costs.',
+      deliverable: 'What you get',
+      result: 'Your team runs both versions on identical inputs. I verify which model ran, have reviewers score the outputs without version labels and investigate disagreements.',
+      handoff: 'You get a release recommendation, test cases, a scoring guide and the cost of repeating the test.',
+      example: 'Sample report / Fictional data',
+      caption: 'More bugs found, one blocker missed',
+      rule: 'Ten pull requests, each with one known defect. To ship, the reviewer must catch all four critical defects.',
+      columns: [
+        'Version',
+        'All bugs',
+        'Critical'
+      ],
+      versions: [
+        'Current',
+        'Proposed'
+      ],
+      outcome: 'Keep the current reviewer.',
+      why: 'A checkout request timed out after the order was saved. Retrying created another order. Only the current reviewer flagged the duplicate.',
+      report: 'How to retest and what it costs',
+      retest: 'Add two patches with different retry logic. Check that the proposed version flags both duplicates and still catches the original four blockers.',
+      cost: 'In this example, repeating the comparison takes one hour of expert review and $8 in model usage. Ten selected cases are too few to rank the models in general.'
+    },
     voiceProof: 'Sully.ai · Traced a 15-second silence to a greeting that played before pickup',
     reviewProof: 'YAGNI · Tested eight review models on five merged PRs',
     reply: 'I’ll reply within one business day. I work from Tbilisi (UTC+4).',

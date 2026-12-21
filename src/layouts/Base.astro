@@ -55,7 +55,7 @@ const {
 // Every page is canonical in its own locale and lists the others as alternates (x-default: the default locale).
 const [lang, path] = splitLocale(Astro.url.pathname.replace(/\/?$/, '/'));
 const d = t(lang);
-const contactEmail = path === '/advisory/' ? TOPIC_EMAILS.advisory
+const contactEmail = (path === '/advisory/' || path === '/technical-hiring/') ? TOPIC_EMAILS.advisory
   : path.startsWith('/research/') ? TOPIC_EMAILS.research : PROFILE.email;
 const urlIn = (l: typeof lang) => new URL(localePath(l, path), SITE).toString();
 const canonical = urlIn(lang);
