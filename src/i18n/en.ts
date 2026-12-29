@@ -377,6 +377,7 @@ export const en = {
   },
   casePage: {
     prCost: 'What 950 AI pull requests cost across eight repositories',
+    pilotChecklist: 'Can a customer run the first ticket? An AI pilot checklist',
     kicker: (company: string) => `Architecture breakdown · ${company}`,
     back: (company: string) => `← ${company} in the experience timeline`
   },

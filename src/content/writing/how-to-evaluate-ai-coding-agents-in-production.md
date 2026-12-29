@@ -68,6 +68,8 @@ Five PRs also leave a lot of room for chance. Qwen scored 55.4 with a run-to-run
 
 ## Follow new tickets all the way to release
 
+Before timing the first review, I’d ask a pilot customer to start a ticket without my help. Our [AI pilot checklist](https://rossev.dev/writing/whats-between-a-customer-and-monday/) covers who grants access, who can stop the agent and who approves the PR.
+
 I’d start in shadow mode. The agent records its review privately. A human completes the usual review before seeing the agent’s output. A second person checks important disagreements while the change is still open.
 
 That tells me what the agent might catch. To measure time saved, I’d run a second phase. Within each repository and type of work, randomly assign eligible tickets to the existing workflow or to a reviewer who can see the agent’s suggestions. Keep the same human approval rules in both groups.
