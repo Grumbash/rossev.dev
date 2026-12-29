@@ -360,6 +360,7 @@ export const ru: Dict = {
   },
   casePage: {
     prCost: 'Сколько стоили 950 PR от AI-агентов в восьми репозиториях',
+    pilotChecklist: 'Сможет ли клиент запустить первую задачу? Чек-лист для пилота с ИИ',
     kicker: (company: string) => `Разбор архитектуры · ${company}`,
     back: (company: string) => `← ${company} в разделе «Опыт»`
   },
