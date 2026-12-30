@@ -1,0 +1,7 @@
+example_id,event,elapsed_ms,interval_ms
+example_1,last_syllable,0,0
+example_1,turn_end,800,800
+example_1,lookup_result,1200,400
+example_1,text_to_speech,1400,200
+example_1,first_frame_sent,1650,250
+example_1,first_sound_on_handset,1900,250

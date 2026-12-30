@@ -1,0 +1,47 @@
+{
+  "id": "post-62",
+  "slug": "debug-voice-ai-latency",
+  "published": "2026-12-30",
+  "category": "ai",
+  "categoryLabel": {
+    "en": "AI SYSTEMS",
+    "ru": "AI-СИСТЕМЫ"
+  },
+  "originalMinutes": 3,
+  "title": {
+    "en": "How to Debug Voice AI Latency in Production",
+    "ru": "Как найти причину задержки ответа голосового ИИ-агента"
+  },
+  "takeaway": {
+    "en": "Measure the silence on a test phone, then isolate turn detection, lookup, speech synthesis and playback with one change per call.",
+    "ru": "Измерьте паузу в трубке и по очереди проверьте, как агент определяет конец реплики, ищет данные, синтезирует речь и передаёт звук."
+  },
+  "tags": [
+    "Voice AI",
+    "Latency",
+    "Debugging"
+  ],
+  "brief": {
+    "quote": {
+      "en": "A fast acknowledgement can hide a slow lookup.",
+      "ru": "Быстрая первая реплика может скрывать долгий поиск."
+    },
+    "bullets": {
+      "en": [
+        "Mark both the first sound and the answer the caller needed.",
+        "Use a shared time marker before comparing clocks.",
+        "Count interruptions and missing replies alongside latency."
+      ],
+      "ru": [
+        "Отметьте первый звук и момент, когда человек получил нужный ответ.",
+        "Синхронизируйте часы по общей метке.",
+        "Вместе с задержкой считайте перебивания и пропуски ответов."
+      ]
+    }
+  },
+  "body": {
+    "en": "A caller asks for an appointment. The agent answers two seconds later. Where did the two seconds go?\n\nI start with two sounds on a test call. Mark the last syllable of the question and the first audible sound of the reply on the same handset recording. That gap is what the caller experienced. If the agent says “one moment” before looking up the appointment, mark a third point too, when it gives the actual answer. A fast acknowledgement can hide a slow lookup.\n\n## Separate pickup from a slow reply\n\nIf nobody has said anything yet, start at the answer event. At [Sully.ai](https://rossev.dev/cases/sully/) I traced up to 15 seconds of silence to a greeting that could finish playing while the phone was ringing. The [LiveKit greeting checklist](https://rossev.dev/writing/voice-ai-agent-greeting-delay/) covers that race.\n\nOnce the conversation has started, the question changes. How long did the agent take to decide the caller had finished, and what happened next?\n\n## Trace one turn from the handset back to the server\n\nUse a test number and a scripted question with invented details. Give each turn a separate ID. Log the time when the application accepts the end of the turn, starts the lookup, receives its result, hands text to speech synthesis and sends the first audio frame. Record each event on the same monotonic clock within a process. Use a shared marker to align clocks across systems, or keep their intervals separate.\n\nOn a transcribed call, those first few hundred milliseconds can include both speech recognition and the wait to confirm the turn is over. In [LiveKit session traces](https://docs.livekit.io/reference/agents/session-traces/), check STT delay and EOT separately. A realtime turn without transcription shows a single turn detection interval instead. Compare the trace with what the phone played before blaming either stage.\n\nSuppose the handset gap is 1,900 ms. On an aligned trace, the application accepts the end of the turn at 800 ms, receives the lookup result at 1,200 ms, submits text at 1,400 ms and sends audio at 1,650 ms. That leaves 250 ms before the phone plays it. These are illustrative timings for a sequential example. With streaming, two operations can overlap. Adding their durations would count part of the wait twice.\n\n## Change one thing on the next call\n\n- **A long wait before the turn closes.** Replay two phrases, one with a pause in the middle of a date. Check whether a shorter wait makes the agent interrupt the date.\n- **A slow lookup.** Substitute a fixed result in a test environment. Keep the spoken reply identical. If the gap barely moves, check whether the lookup was running alongside other work.\n- **A late first audio frame.** Feed the same sentence directly to the speech engine. Compare time to the first frame with time to the complete sentence.\n- **Prompt audio on the server, silence on the phone.** Play a known clip over the same route and compare handset recordings. Keep the route fixed until you can reproduce the gap.\n\n## Decide whether the change helped\n\nRepeat the same mix of questions, pauses and routes before and after the change. Report the number of turns, median and slowest replies, interruptions and missing replies. Keep missing replies out of the latency distribution and visible in the failure count.\n\nFor an appointment lookup, I’d also check whether the agent read back the right date. A shorter wait is a poor trade if the caller has to correct it on the next turn.",
+    "ru": "Человек спрашивает, когда можно записаться на приём. Агент отвечает через две секунды. На что ушло это время?\n\nСначала я отмечаю два звука на записи тестового звонка со стороны телефона. Последний слог вопроса и первый звук ответа. Между ними и есть пауза, которую услышал человек. Если перед поиском свободного времени агент говорит «секунду», ставлю ещё одну отметку в момент, когда он называет время приёма. Быстрая первая реплика может скрывать долгий поиск.\n\n## Когда возникает пауза\n\nЕсли собеседники ещё ничего не сказали, начните с момента ответа на звонок. В [Sully.ai](https://rossev.dev/ru/cases/sully/) я обнаружил, что агент иногда успевал закончить приветствие, пока шли гудки. Из-за этого после ответа в трубке могло быть тихо до 15 секунд. Я описал [пять проверок для LiveKit](https://rossev.dev/ru/writing/voice-ai-agent-greeting-delay/), которые помогают воспроизвести эту гонку событий.\n\nВ середине разговора меня интересует другое. Сколько времени прошло, пока агент понял, что человек закончил говорить? Что произошло потом?\n\n## Как сопоставить запись и события на сервере\n\nВозьмите тестовый номер, придумайте вопрос с вымышленными данными и присвойте каждой реплике свой идентификатор. Отметьте, когда приложение определило конец реплики, начало поиск, получило результат, отправило текст на синтез речи и передало первый аудиокадр. Внутри процесса используйте одни монотонные часы. Между системами синхронизируйте время по общей метке или считайте интервалы отдельно.\n\nЕсли речь переводится в текст, в первые сотни миллисекунд может входить и распознавание речи, и ожидание конца реплики. В [трассировке LiveKit](https://docs.livekit.io/reference/agents/session-traces/) проверьте STT delay и EOT по отдельности. Для реплики без распознавания текста в режиме реального времени вместо них будет один интервал Turn detection. Сопоставьте эти данные со звуком на телефоне, прежде чем делать вывод о причине задержки.\n\nДопустим, пауза в трубке заняла 1900 мс. После синхронизации видно, что приложение определило конец реплики на отметке 800 мс, получило результат поиска на 1200 мс, передало текст на синтез на 1400 мс и отправило звук на 1650 мс. Ещё 250 мс прошло до воспроизведения в трубке. Это условный пример с последовательными этапами. При потоковой обработке два этапа могут идти параллельно. Если сложить их длительность, часть задержки попадёт в сумму дважды.\n\n## Что изменить при следующем звонке\n\n- **Агент долго ждёт конца реплики.** Воспроизведите две фразы. В одной сделайте паузу посередине даты. Сократите время ожидания и проверьте, даст ли агент договорить дату.\n- **Поиск занимает много времени.** В тестовой среде подставьте готовый результат и оставьте текст ответа прежним. Если пауза почти не изменилась, проверьте, что ещё выполнялось параллельно с поиском.\n- **Первый аудиокадр приходит поздно.** Отправьте ту же фразу напрямую на синтез речи. Сравните время до первого кадра и до готовности всей фразы.\n- **Сервер уже отправил звук, а в трубке тихо.** Воспроизведите знакомую запись по тому же маршруту и сравните звук в трубке. Сохраните маршрут, пока не удастся воспроизвести задержку.\n\n## Как понять, помогло ли изменение\n\nДо и после изменения повторите один и тот же набор вопросов с теми же паузами и маршрутами. Запишите число реплик, медиану и самые долгие задержки, сколько раз агент перебил человека и сколько раз промолчал. Пропущенные ответы исключите из расчёта задержки и посчитайте отдельно.\n\nДля записи на приём я бы ещё проверил, правильно ли агент повторил дату. Если человеку приходится поправлять агента в следующей реплике, выигрыш во времени сомнительный."
+  },
+  "color": "var(--pink)"
+}

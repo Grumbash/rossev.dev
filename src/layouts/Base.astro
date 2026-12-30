@@ -13,6 +13,7 @@ import groteskLatin from '@fontsource-variable/space-grotesk/files/space-grotesk
 import syneLatin from '@fontsource-variable/syne/files/syne-latin-wght-normal.woff2?url';
 import ThemeBootstrap from '../components/ThemeBootstrap.astro';
 import { existsSync } from 'node:fs';
+import { specialties } from '../data/specialties';
 import { PROFILE, TOPIC_EMAILS } from '../data/profile';
 import { commitUrl, lastCommit } from '../data/now';
 import { calUrl } from '../scripts/analytics';
@@ -55,7 +56,7 @@ const {
 // Every page is canonical in its own locale and lists the others as alternates (x-default: the default locale).
 const [lang, path] = splitLocale(Astro.url.pathname.replace(/\/?$/, '/'));
 const d = t(lang);
-const contactEmail = (path === '/advisory/' || path === '/technical-hiring/') ? TOPIC_EMAILS.advisory
+const contactEmail = (path === '/advisory/' || path === '/technical-hiring/' || specialties.some(topic => path === '/' + topic.slug + '/')) ? TOPIC_EMAILS.advisory
   : path.startsWith('/research/') ? TOPIC_EMAILS.research : PROFILE.email;
 const urlIn = (l: typeof lang) => new URL(localePath(l, path), SITE).toString();
 const canonical = urlIn(lang);
