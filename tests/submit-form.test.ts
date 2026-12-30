@@ -39,7 +39,7 @@ beforeEach(() => {
       append: (data: any, _book: string, _range: string, options: any) => {
         expect(options.valueInputOption).toBe('RAW');
         rows.push(data.values[0]);
-        return { updates: { updatedRows: 1, updatedRange: 'Requests!A2:M2' } };
+        return { updates: { updatedRows: 1, updatedRange: 'Requests!A2:Q2' } };
       },
       update: (data: any) => { rows.at(-1)![10] = data.values[0][0]; }
     } } },
@@ -101,4 +101,55 @@ test('no success for missing secrets, invalid tokens, redirects to other domains
     expect((await post()).status).toBe(502);
   }
   expect(sent.length).toBe(0);
+});
+
+test('both forms keep source alongside the private receipt and ignore attribution changes on retry', async () => {
+  const touch = { source: 'chatgpt.com', medium: 'referral', campaign: 'voice-pilot', landing: '/writing/voice-ai-agent-greeting-delay/' };
+  for (const service of ['diagnostics', 'call']) {
+    expect((await post({ service, ...touch })).status).toBe(200);
+    expect((await post({ service })).status).toBe(200);
+    expect(rows.at(-1)!.slice(13, 17)).toEqual(Object.values(touch));
+    expect(sent.at(-1).body).toContain('chatgpt.com');
+  }
+  expect(rows).toHaveLength(2);
+  expect(sent).toHaveLength(2);
+});
+
+test('never write arbitrary tracking text into the ledger', async () => {
+  const valid = { source: 'linkedin', medium: 'social', campaign: 'voice', landing: '/' };
+  for (const bad of [{ source: 'foo@example.org' }, { medium: '=1+2' }, { campaign: 'a\nb' }, { landing: '/?email=secret' }]) {
+    expect((await post({ ...valid, ...bad })).status).toBe(400);
+  }
+  expect(rows).toHaveLength(0);
+});
+
+test('an existing ledger gets headers once, with no write over an occupied column', () => {
+  let header = ['Email', 'Request ID', 'Follow-up'];
+  let occupied = true;
+  let writes = 0;
+  const migrate = runInNewContext(readFileSync('scripts/intake/Code.gs', 'utf8') + '\naddAttributionColumns', {
+    PropertiesService: { getScriptProperties: () => ({ getProperty: () => 'book' }) },
+    Sheets: { Spreadsheets: {
+      get: (_: string, opts: any) => opts.ranges
+        ? { sheets: [{ data: [{ rowData: [{ values: [{ userEnteredFormat: { textFormat: { bold: true } } }] }] }] }] }
+        : { sheets: [{ properties: { title: 'Requests', sheetId: 9, gridProperties: { columnCount: 26 } } }] },
+      Values: {
+        get: (_: string, range: string) => ({ values: range === 'Requests!K1:T1' ? [header] : occupied ? [['existing']] : [] })
+      },
+      batchUpdate: ({ requests }: any) => {
+        const update = requests[0].updateCells;
+        expect(update.start).toEqual({ sheetId: 9, rowIndex: 0, columnIndex: 13 });
+        expect(update.rows[0].values[0].userEnteredFormat.textFormat.bold).toBe(true);
+        expect(requests.slice(1).map((r: any) => r.updateDimensionProperties.range.startIndex)).toEqual([13,14,15,16,17,18,19]);
+        header = [...header, ...update.rows[0].values.map((cell: any) => cell.userEnteredValue.stringValue)];
+        writes++;
+      }
+    } }
+  });
+  expect(() => migrate()).toThrow('already in use');
+  occupied = false;
+  migrate();
+  migrate();
+  expect(writes).toBe(1);
+  expect(header.slice(3)).toEqual(['Source', 'Medium', 'Campaign', 'Landing', 'Qualified', 'Paid USD', 'Paid UTC']);
 });
