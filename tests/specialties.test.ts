@@ -1,5 +1,6 @@
 import { beforeAll, expect, setDefaultTimeout, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
+import { hasChrome, probeServer } from './fixtures/probe';
 import { buildSite } from './fixtures/build';
 
 setDefaultTimeout(120000);
@@ -50,3 +51,23 @@ for (const prefix of ['/', '/ru/']) {
     });
   }
 }
+
+test.skipIf(!hasChrome())('latency intervals stay proportional in a narrow worksheet', async () => {
+  const server = probeServer(() => `<script>
+    window.addEventListener('load', () => {
+      const sheet = document.getElementById('worksheet');
+      sheet.style.width = '276px';
+      const bars = [...sheet.querySelectorAll('.intervals span')];
+      const result = document.createElement('pre');
+      result.id = '__probe';
+      result.textContent = JSON.stringify(bars.map(el => Math.round(1900 * el.getBoundingClientRect().width / sheet.clientWidth)));
+      document.body.append(result);
+    });
+  </script>`);
+  try {
+    const widths = await server.run('/ru/writing/debug-voice-ai-latency/', 'chart');
+    expect(widths).toEqual([800, 400, 200, 250, 250]);
+  } finally {
+    server.stop();
+  }
+});
