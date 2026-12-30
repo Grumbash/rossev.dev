@@ -1,16 +1,51 @@
 // Workspace adapter. Keep the sheet private. Only the Vercel function knows the tokens.
+const attributionHeader = ['Source', 'Medium', 'Campaign', 'Landing', 'Qualified', 'Paid USD', 'Paid UTC'];
+
+// Run explicitly on an existing private ledger before updating the deployment.
+function addAttributionColumns() {
+  const book = PropertiesService.getScriptProperties().getProperty('BOOK');
+  const api = Sheets.Spreadsheets;
+  const sheet = api.get(book, { fields: 'sheets(properties)' }).sheets.find(s => s.properties.title === 'Requests');
+  if (!sheet || sheet.properties.gridProperties.columnCount < 20) throw new Error('Check Requests layout');
+  const sheetId = sheet.properties.sheetId;
+  const values = api.Values;
+  const header = values.get(book, 'Requests!K1:T1').values?.[0] || [];
+  if (header[1] !== 'Request ID' || header[2] !== 'Follow-up') throw new Error('Unexpected ledger layout');
+  if (attributionHeader.every((label, i) => header[i + 3] === label)) return;
+  if (values.get(book, 'Requests!N:T', { valueRenderOption: 'FORMULA' }).values?.length)
+    throw new Error('Columns N:T are already in use');
+  const cells = api.get(book, {
+    ranges: ['Requests!M1:T1'], fields: 'sheets(data(rowData(values(userEnteredFormat,userEnteredValue,dataValidation))))'
+  }).sheets[0].data[0].rowData[0].values;
+  if (cells.slice(1).some(c => c.userEnteredValue || c.dataValidation)) throw new Error('Check header cells');
+  const requests = [{ updateCells: {
+    start: { sheetId, rowIndex: 0, columnIndex: 13 },
+    rows: [{ values: attributionHeader.map(label => ({
+      userEnteredValue: { stringValue: label }, userEnteredFormat: cells[0].userEnteredFormat
+    })) }],
+    fields: 'userEnteredValue,userEnteredFormat'
+  } }];
+  [150, 110, 190, 300, 110, 110, 160].forEach((pixelSize, i) => requests.push({
+    updateDimensionProperties: {
+      range: { sheetId, dimension: 'COLUMNS', startIndex: 13 + i, endIndex: 14 + i },
+      properties: { pixelSize }, fields: 'pixelSize'
+    }
+  }));
+  api.batchUpdate({ requests }, book);
+}
+
 function setup() {
   const p = PropertiesService.getScriptProperties();
   let book = p.getProperty('BOOK');
   if (!book) {
-    const header = ['Received (UTC)', 'Environment', 'Service', 'Reply to', 'Language', 'Issue', 'Expected / Frequency', 'Tried / Impact', 'Goal / Evidence', 'Evidence', 'Email', 'Request ID', 'Follow-up'];
+    const header = ['Received (UTC)', 'Environment', 'Service', 'Reply to', 'Language', 'Issue', 'Expected / Frequency', 'Tried / Impact', 'Goal / Evidence', 'Evidence', 'Email', 'Request ID', 'Follow-up', ...attributionHeader];
     const sheet = Sheets.Spreadsheets.create({
       properties: { title: 'rossev.dev — Advisory requests' },
       sheets: [{ properties: { title: 'Requests', gridProperties: { frozenRowCount: 1 } },
         data: [{ rowData: [{ values: header.map(name => ({
           userEnteredValue: { stringValue: name },
           userEnteredFormat: { backgroundColor: { red: 0.78, green: 1, blue: 0.2 }, textFormat: { bold: true } }
-        })) }], columnMetadata: header.map((_, i) => ({ pixelSize: [190, 105, 190, 220, 85, 290, 230, 230, 230, 230, 105, 130, 170][i] })) }]
+        })) }], columnMetadata: header.map((_, i) => ({ pixelSize: [190, 105, 190, 220, 85, 290, 230, 230, 230, 230, 105, 130, 170, 150, 110, 190, 300, 110, 110, 160][i] })) }]
       }]
     });
     book = sheet.spreadsheetId;
@@ -51,7 +86,10 @@ function doPost(e) {
     const row = [new Date().toISOString(), env, name, data.email, data.lang, ...data.answers];
     while (row.length < 10) row.push('');
     row.push('Pending', data.id, 'New');
-    const write = values.append({ values: [row] }, book, 'Requests!A:M', { valueInputOption: 'RAW', insertDataOption: 'INSERT_ROWS' });
+    const t = data.touch;
+    const attribution = t ? [t.source, t.medium, t.campaign, t.landing] : ['unknown', 'unknown', '', ''];
+    row.push(...attribution);
+    const write = values.append({ values: [row] }, book, 'Requests!A:Q', { valueInputOption: 'RAW', insertDataOption: 'INSERT_ROWS' });
     if (write.updates.updatedRows !== 1) return response(denied);
     let notified = false;
     try {
@@ -62,7 +100,7 @@ function doPost(e) {
         // generic sender ignores Reply-To, so show the applicant's address first.
         to: 'advisory@rossev.dev', noReply: true, name: 'rossev.dev · Advisory',
         subject: (env === 'preview' ? '[Preview] ' : '') + name + ' · ' + data.id.slice(0, 8),
-        body: 'Reply to the applicant at ' + data.email + '\nLanguage: ' + data.lang + '\n\n' + body
+        body: 'Reply to the applicant at ' + data.email + '\nLanguage: ' + data.lang + '\nFirst touch (reported): ' + attribution.join(' / ') + '\n\n' + body
       });
       notified = true;
     } catch (_) { /* The saved request remains available even if the mail quota is exhausted. */ }

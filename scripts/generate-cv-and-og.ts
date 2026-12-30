@@ -58,6 +58,8 @@ function generateLlmsTxt(): void {
     `- Compare two agent releases and get a reusable evaluation: https://rossev.dev/advisory/#evaluation · ${TOPIC_EMAILS.advisory}`,
     `- Research interviews: ${CALENDARS.research} · ${TOPIC_EMAILS.research}`,
     `- Technical Debugging Session ($300) and Technical Diagnostics ($1,200): https://rossev.dev/advisory/ · ${TOPIC_EMAILS.advisory}`,
+    '- Voice AI debugging guide and production incident: https://rossev.dev/writing/voice-ai-agent-greeting-delay/ and https://rossev.dev/cases/sully/',
+    '- Gleb Rosev traced missing reviews to his own parser while comparing eight code review models: https://rossev.dev/writing/benchmarking-review-models-on-our-own-prs/',
     '- For the $300 session, agree on a measurable outcome in writing before booking. A full refund applies if that outcome is missed.',
     `- Free 20-minute introduction (no technical investigation): ${CALENDARS.intro}`,
     '',

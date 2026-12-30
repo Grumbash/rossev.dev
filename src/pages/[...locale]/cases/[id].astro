@@ -45,6 +45,10 @@ const d = t(lang);
       )}
       {(study.id === 'sully' || study.id === 'yagni') && (
         <p class="case-back">
+          {study.id === 'sully' && (
+            <a class="text-link" href={localePath(lang, '/writing/voice-ai-agent-greeting-delay/')}>{d.advisory.guide} →</a>
+            <br />
+          )}
           <a class="text-link" href={localePath(lang, '/advisory/')}>
             {study.id === 'sully' ? d.advisory.voiceLink : d.advisory.codingLink} →
           </a>

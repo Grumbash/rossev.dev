@@ -125,6 +125,9 @@ const nextInline = inline
 
   {post.slug === 'javascript-interview-2027' ? (
     <a class="text-link" href={localePath(lang, '/technical-hiring/')}>{t(lang).technicalHiring.link} →</a>
+  ) : post.slug === 'voice-ai-agent-greeting-delay' ? (
+    <a class="text-link" href={localePath(lang, '/advisory/#call')} data-track="advisory_open"
+      data-track-placement="voice-guide">{t(lang).advisory.voiceAction} →</a>
   ) : advisoryLink ? (
     <a class="text-link" href={localePath(lang, '/advisory/')}>{advisoryLink} →</a>
   ) : (
