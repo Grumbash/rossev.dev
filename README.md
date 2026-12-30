@@ -25,6 +25,19 @@ bun scripts/policy/rollouts.ts table                             # noop / runboo
 
 `/how-its-built/` shows every merged PR of this repo with its receipts: the test committed red first, what was caught before merge, what I decided. It renders `src/data/build-story.json`, which `bun run build-story` makes from `gh pr view` plus the hand-written `src/data/build-story-highlights.json`. It refreshes itself: on every push to main, `.github/workflows/build-story.yml` reruns the script and, if the JSON changed, runs `bun test` and `bun run build` and opens or updates one PR from `bot/build-story` (it never pushes to main; while that PR is open it leaves the branch alone once a human commits to it, and with no open PR it recreates the branch from main; a stale open PR is closed when main already has the data). A merged PR without a highlight shows up **pending**: its card has only the facts (title, date, red test, commits, diff size, PR link) and says my notes are pending; its findings don't count. To fill one in, add its entry to `build-story-highlights.json` (in the bot PR or any branch; give `noRedTest` when the PR has no red test first, `preLoop` only for work from before the loop) and either rerun `bun run build-story` and commit the JSON, or merge and let the workflow propose it. The script refuses to write if a curated entry lacks copy, a PR has no red test and no reason, copy is untranslated, a finding doesn't point at that PR or one of its commits, a highlight has no PR in the story, or a red-test commit touches anything outside `tests/` (beyond newly added stubs that only throw `not implemented`, and the fixture tooling named in the script; a red commit git can't see, e.g. a squash-merged PR, is a warning). PRs from any `bot/` branch (`bot/build-story`, `bot/publora-sync`) and PRs that only touch `src/data/build-story*.json` (#15) are left out, so merging a bot PR changes nothing; an unchanged story keeps the file byte for byte, `generatedAt` and `throughSha` included. The JSON records `throughSha`, the main commit it was generated through, and `bun test` only requires the PRs merged up to that commit, so a lagging page never turns main red. Regenerating keeps any `ciVerdicts` CI has appended. It is not part of `bun run build`, because Vercel has no GitHub token.
 
+## Editorial checklist for search-led guides
+
+Adapted from [Pavel Molyanov’s editorial workflow](https://tilda.education/ai-seo-articles). Keep working notes outside the published site. The writing workflow handles translation and metadata. Research and editorial review happen before that workflow runs.
+
+1. Group real search queries by the decision a reader needs to make. Use Search Console when available. Label unmeasured demand as a hypothesis.
+2. Check current search results in both languages. Compare the strongest documentation and independent guides. Update an existing URL when the intent overlaps.
+3. Write a short brief before drafting. Record the audience, symptom, primary and secondary queries, competing answers, scope, exclusions and one appropriate next step.
+4. Attach a source to each factual claim. Use a verified first-hand case, ask the author for missing details, and leave unsupported claims out. Keep hypothetical numbers visibly separate from production measurements.
+5. Review the outline against the brief. Start with a useful answer, then show how to reproduce the problem, distinguish causes and check a fix. Add a worked example or a diagram when it improves understanding.
+6. Check facts, calculations, voice and links in both languages. Confirm the appropriate service, price and next step. Verify canonical, hreflang, structured data, sitemap, mobile layout and attribution on the built site.
+7. After publication compare search impressions and clicks, AI citations, referred visits and qualified requests over comparable periods. Record missing data separately from zero.
+
+
 ## Run it
 
 ```bash

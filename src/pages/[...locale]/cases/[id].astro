@@ -1,6 +1,7 @@
 ---
 // Each architecture case as its own indexable page; home's timeline loads the same breakdown inline.
 import { CASE_STUDIES, EXPERIENCE } from '../../../data/profile';
+import { specialties } from '../../../data/specialties';
 import Base from '../../../layouts/Base.astro';
 import CaseBlueprint from '../../../components/CaseBlueprint.astro';
 import { localeOf, localeParams, localePath, t } from '../../../i18n';
@@ -49,6 +50,9 @@ const d = t(lang);
             <a class="text-link" href={localePath(lang, '/writing/voice-ai-agent-greeting-delay/')}>{d.advisory.guide} →</a>
             <br />
           )}
+          {specialties.filter(topic => topic.company === study.id).map(topic => (
+            <Fragment><a class="text-link" href={localePath(lang, '/' + topic.slug + '/')}>{topic[lang].title} →</a><br /></Fragment>
+          ))}
           <a class="text-link" href={localePath(lang, '/advisory/')}>
             {study.id === 'sully' ? d.advisory.voiceLink : d.advisory.codingLink} →
           </a>

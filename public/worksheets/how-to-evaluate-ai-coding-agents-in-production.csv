@@ -1,0 +1,3 @@
+example_version,defects_found,defects_total,critical_found,critical_total,decision
+current,7,10,4,4,keep
+proposed,9,10,3,4,hold

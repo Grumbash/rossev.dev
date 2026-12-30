@@ -1,0 +1,4 @@
+example_id,join_order,pickup,answer_ms,playback_ms,first_word_ms,result
+example_1,agent_first,fast,0,180,360,complete
+example_2,agent_first,slow,0,-2400,,missing
+example_3,sip_first,slow,0,220,400,complete

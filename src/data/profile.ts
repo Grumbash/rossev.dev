@@ -158,6 +158,7 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/rossev',
   linkedinHandle: 'linkedin.com/in/rossev',
   github: 'https://github.com/Grumbash',
+  devto: 'https://dev.to/grumbash',
   githubHandle: 'github.com/Grumbash',
   languages: [
     { en: 'English · C1', ru: 'Английский · C1' },

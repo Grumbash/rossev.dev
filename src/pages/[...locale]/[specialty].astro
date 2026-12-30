@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import { PROFILE } from '../../data/profile';
+import { specialties, advisoryPrices, type Specialty } from '../../data/specialties';
+import { worksheets } from '../../data/worksheets';
+import { localeOf, localeParams, localePath, SITE, t } from '../../i18n';
+
+export function getStaticPaths() {
+  return localeParams().flatMap(params => specialties.map(topic => ({
+    params: { ...params, specialty: topic.slug }, props: { topic }
+  })));
+}
+const { topic } = Astro.props as { topic: Specialty };
+const lang = localeOf(Astro.params.locale);
+const ru = lang === 'ru';
+const d = t(lang).advisory;
+const copy = topic[lang];
+const local = (path: string) => localePath(lang, path);
+const url = SITE + local('/' + topic.slug + '/');
+const anchor = local('/advisory/#' + topic.offer);
+const offer = d[topic.offer];
+const price = topic.offer === 'evaluation' ? undefined : advisoryPrices[topic.offer];
+const quote = price ? '$' + price.toLocaleString(ru ? 'ru-RU' : 'en-US') : d.quote;
+const result = topic.offer === 'evaluation' ? d.evaluation.handoff : offer.result;
+const study = local('/cases/' + topic.company + '/');
+const guides = topic.guides.map(slug => ({
+  href: local('/writing/' + slug + '/'), title: worksheets[slug][lang].title
+}));
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Service', '@id': url + '#service',
+  name: copy.title, serviceType: copy.title, url, description: copy.lead,
+  provider: { '@type': 'Person', '@id': SITE + '/#person', name: PROFILE.name[lang],
+    sameAs: [PROFILE.linkedin, PROFILE.github, PROFILE.devto] },
+  offers: { '@type': 'Offer', url: SITE + anchor, name: offer.title, description: offer.label + '. ' + result,
+    ...(price ? { price, priceCurrency: 'USD' } : {}) }
+};
+---
+<Base title={copy.title + ' — ' + PROFILE.name[lang]} description={copy.lead} ogImage="/og/advisory.png" jsonLd={jsonLd} cta={false}>
+  <div class="container specialty">
+    <header>
+      <div>
+        <a class="section-kicker" href={local('/advisory/')}>← {t(lang).nav.advisory}</a>
+        <h1 class="section-title">{copy.title}</h1>
+        <p class="lead">{copy.lead}</p>
+        <div class="byline">
+          <a class="text-link" href={local('/')}>{PROFILE.name[lang]}</a>
+          <a class="text-link" href={PROFILE.devto}>DEV ↗</a>
+          <a class="text-link" href={PROFILE.github}>GitHub ↗</a>
+          <a class="text-link" href={PROFILE.linkedin}>LinkedIn ↗</a>
+        </div>
+      </div>
+      <section class="brutal-box terms">
+        <h2>{offer.title}</h2>
+        <strong>{quote}</strong>
+        <p class="label">{offer.label}</p>
+        <p>{result}</p>
+        <a class="brutal-btn brutal-btn-lime" href={anchor} data-track="advisory_open" data-track-placement={topic.slug}>{copy.action} →</a>
+      </section>
+    </header>
+    <section class="proof">
+      <span class="section-kicker">{topic.company === 'sully' ? 'Sully.ai' : 'YAGNI'}</span>
+      <h2>{copy.question}</h2>
+      <p>{copy.evidence}</p>
+      <a class="text-link" href={study}>{ru ? 'Разбор проекта' : 'Read the case study'} →</a>
+    </section>
+    <section class="checks">
+      <h2>{ru ? 'С чего начать проверку' : 'What to check first'}</h2>
+      <ol>{copy.checks.map(([symptom, check, decision], i) => (
+        <li><h3><span aria-hidden="true">0{i + 1}</span> {symptom}</h3><p>{check}</p><p>{decision}</p></li>
+      ))}</ol>
+    </section>
+    <div class="next">
+      <section>
+        <h2>{ru ? 'Примеры и таблицы' : 'Worked examples and worksheets'}</h2>
+        {guides.map(g => <p><a class="text-link" href={g.href + '#worksheet'}>{g.title} →</a></p>)}
+      </section>
+      <section>
+        <h2>{ru ? 'Что подготовить' : 'What to bring'}</h2>
+        <p>{copy.input}</p>
+        <a href={anchor} class="text-link" data-track="advisory_open" data-track-placement={topic.slug}>{copy.action} →</a>
+      </section>
+    </div>
+  </div>
+</Base>
+<style>
+  .specialty { --space: clamp(18px, 3vw, 38px); padding-block: clamp(32px, 6vw, 74px); overflow-wrap: anywhere; }
+  header, .next { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space); align-items: center; }
+  h1 { font-size: clamp(1.85rem, 4vw, 3.65rem); text-wrap: balance; margin-block: 12px; }
+  h2, h3 { font-family: var(--font-display); line-height: 1.15; font-weight: 800; }
+  h2 { font-size: clamp(1.26rem, 2.5vw, 1.75rem); }
+  p { margin: 12px 0; max-width: 72ch; line-height: 1.55; }
+  .lead { font-size: clamp(1.06rem, 1.7vw, 1.3rem); max-width: 48ch; }
+  .byline { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; }
+  .terms { padding: clamp(16px, 2.3vw, 28px); }
+  .terms strong { display: inline-block; padding: 1px 7px; margin-top: 12px; background: var(--cyan); color: #0a0a0a; font: 800 1.35rem var(--font-mono); }
+  .terms .label { font: 700 .88rem/1.5 var(--font-mono); }
+  .brutal-btn { max-width: 100%; white-space: normal; text-align: left; margin-top: 6px; }
+  .proof { background: var(--surface-alt); border-left: 6px solid var(--cyan); padding: var(--space); margin-block: var(--space); }
+  ol { padding: 0; margin: 16px 0 var(--space); list-style: none; }
+  li { display: grid; grid-template-columns: 1fr 1.35fr 1.5fr; gap: var(--space); border-top: 1px solid var(--border); padding: 20px 0; }
+  li p { margin: 0; }
+  li span { padding: 1px 5px; background: var(--yellow); color: #0a0a0a; font: 700 .9rem var(--font-mono); }
+  .next { border-top: 2px solid var(--border); padding-top: var(--space); align-items: start; }
+  @media(max-width: 800px) {
+    header, li, .next { grid-template-columns: minmax(0, 1fr); }
+    li { gap: 10px; }
+  }
+</style>

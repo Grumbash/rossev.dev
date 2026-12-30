@@ -1,0 +1,4 @@
+example_run,expected_findings,raw_findings,parsed_findings,displayed_findings,inspect
+example_1,1,0,0,0,model_input
+example_2,1,1,0,0,parser
+example_3,1,1,1,0,delivery

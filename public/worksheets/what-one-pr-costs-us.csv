@@ -1,0 +1,3 @@
+example_cohort,tickets,merged_prs,merged_spend_usd,abandoned_spend_usd,spend_usd,cost_per_merge_usd
+example_A,40,32,48,16,64,2
+example_B,40,24,48,24,72,3

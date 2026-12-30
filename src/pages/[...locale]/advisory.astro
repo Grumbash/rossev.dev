@@ -1,4 +1,5 @@
 ---
+import { specialties, advisoryPrices } from '../../data/specialties';
 import Base from '../../layouts/Base.astro';
 import { CASE_STUDIES, PROFILE, TOPIC_EMAILS } from '../../data/profile';
 import { localeOf, localePath, localeStaticPaths, SITE, t } from '../../i18n';
@@ -12,8 +13,8 @@ const local = (path: string) => localePath(lang, path);
 const url = new URL(local('/advisory/'), SITE).href;
 const title = d.title + ' — ' + PROFILE.name[lang];
 const silence = CASE_STUDIES.find(study => study.id === 'sully')!.metrics[0].value[lang];
-const diagnostics = { key: 'diagnostics', price: 1200, copy: d.diagnostics };
-const offers = [{ key: 'call', price: 300, copy: d.call }, diagnostics];
+const diagnostics = { key: 'diagnostics', price: advisoryPrices.diagnostics, copy: d.diagnostics };
+const offers = [{ key: 'call', price: advisoryPrices.call, copy: d.call }, diagnostics];
 const guide = local('/writing/voice-ai-agent-greeting-delay/');
 const dollars = (price: number) => '$' + price.toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US');
 const request = (subject: string, body: string) =>
@@ -66,6 +67,10 @@ const jsonLd = {
         <span class="section-kicker">{d.evidence}</span>
         <a class="text-link" href={local(examples[0].href)}>{d.voiceProof} →</a>
         <a class="text-link" href={local(examples[1].href)}>{d.reviewProof} →</a>
+      </div>
+      <div class="proof">
+        <span class="section-kicker">{lang === 'ru' ? 'По задаче' : 'By problem'}</span>
+        {specialties.map(topic => <a class="text-link" href={local('/' + topic.slug + '/')}>{topic[lang].title} →</a>)}
       </div>
     </header>
 

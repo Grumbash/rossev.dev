@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { deflateSync } from 'node:zlib';
 import { PROFILE, EXPERIENCE, CAPABILITIES, CV, TOPICS, TOPIC_EMAILS, CALENDARS, postPath } from '../src/data/profile';
+import { specialties } from '../src/data/specialties';
 import { study } from '../src/data/research';
 import { BLOG_POSTS } from '../src/data/posts';
 import { SIDE, creature } from '../src/data/creature';
@@ -39,6 +40,7 @@ function generateLlmsTxt(): void {
     `- **Location**: ${PROFILE.location.en}`,
     `- **Experience**: 8+ years building production software systems, leading teams of 5–12 engineers`,
     `- **Email**: ${PROFILE.email}`,
+    `- **DEV**: ${PROFILE.devto}`,
     `- **GitHub**: ${PROFILE.github}`,
     `- **LinkedIn**: ${PROFILE.linkedin}`,
     `- **CV (PDF)**: https://rossev.dev/gleb-rosev-cv.pdf`,
@@ -50,6 +52,11 @@ function generateLlmsTxt(): void {
     `- [${study.title.en}](https://rossev.dev${study.path}) — ${study.kind.en}. ${study.status.en}. ${study.question.en}`,
     ...CV.publications.map(p => `- [${p.label}](https://rossev.dev/writing/${p.slug}/) — ${p.detail}`),
     '- Agent-native software is a planned research direction.',
+    '',
+    '## Consulting and practical guides',
+    ...specialties.map(topic => `- [${topic.en.title}](https://rossev.dev/${topic.slug}/) · [${topic.ru.title}](https://rossev.dev/ru/${topic.slug}/)`),
+    '- [Trace voice AI latency](https://rossev.dev/writing/debug-voice-ai-latency/) — Measure end-of-turn, lookup, synthesis and handset playback separately.',
+    '- [Evaluate coding agents in production](https://rossev.dev/writing/how-to-evaluate-ai-coding-agents-in-production/) — Check model routing and critical failures before rollout.',
     '',
     '## Work with me (https://rossev.dev/hire/)',
     ...TOPICS.map(topic => `- [${topic.name.en}](https://rossev.dev/hire/#${topic.id}) — ${topic.text.en}`),
