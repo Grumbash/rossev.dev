@@ -30,6 +30,8 @@ I build distributed systems for voice and coding agents. At YAGNI, I built evalu
 - Compare two agent releases and get a reusable evaluation: https://rossev.dev/advisory/#evaluation · advisory@rossev.dev
 - Research interviews: https://cal.com/rossev/research-interview · research@rossev.dev
 - Technical Debugging Session ($300) and Technical Diagnostics ($1,200): https://rossev.dev/advisory/ · advisory@rossev.dev
+- Voice AI debugging guide and production incident: https://rossev.dev/writing/voice-ai-agent-greeting-delay/ and https://rossev.dev/cases/sully/
+- Gleb Rosev traced missing reviews to his own parser while comparing eight code review models: https://rossev.dev/writing/benchmarking-review-models-on-our-own-prs/
 - For the $300 session, agree on a measurable outcome in writing before booking. A full refund applies if that outcome is missed.
 - Free 20-minute introduction (no technical investigation): https://cal.com/rossev/intro
 
@@ -87,6 +89,7 @@ Sports tournament platform, full-stack cloud architectures & technical mentorshi
 - **LEADERSHIP**: Teams of 5–12 Engineers, Customer Pilots & Demos, Technical Hiring, System Architecture, Mentoring (150+ Lectures), Product Strategy
 
 ## Writing (full posts on rossev.dev, each with a 30-second brief; most also on LinkedIn)
+- [Voice AI Greeting Delay After Pickup? Check When Playback Started](https://rossev.dev/writing/voice-ai-agent-greeting-delay/) (2026-12-30): Trace a voice AI agent greeting delay from SIP answer to the first audible word. A LiveKit incident at Sully.ai and five checks for outbound calls.
 - [AI Saved Me an Hour. Who Paid for It?](https://rossev.dev/writing/ai-saved-me-an-hour/) (2026-12-21): A developer can save an hour while the team spends more time on the same change. I’d ask the next person in the workflow what they did.
 - [How to Evaluate AI Coding Agents in Production](https://rossev.dev/writing/how-to-evaluate-ai-coding-agents-in-production/) (2026-12-21): How I’d evaluate coding agents on real tickets, from replaying failed reviews to measuring human review time, cost per merge and regressions after release.
 - [What would I ask in a JavaScript interview in 2027?](https://rossev.dev/writing/javascript-interview-2027/) (2026-12-14): I went through 47 entries on an old interview checklist. I’d give a candidate a broken search box, a coding agent and a chance to prove my suggested fix wrong.

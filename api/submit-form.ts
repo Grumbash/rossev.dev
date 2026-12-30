@@ -1,4 +1,5 @@
 import { createHmac } from 'node:crypto';
+import { validTouch } from '../src/scripts/attribution.js';
 
 // Slow repeated submissions before they can consume Workspace quotas. The shared
 // limiter is in Workspace, under a lock. Never persist addresses from request headers.
@@ -21,13 +22,18 @@ function parse(raw: string) {
     || data.get('website') || (lang !== 'en' && lang !== 'ru')
     || (service !== 'call' && service !== 'diagnostics')) return;
   const fields = Array.from({ length: service === 'call' ? 5 : 4 }, (_, i) => 'answer' + i);
-  const allowed = ['email', 'lang', 'service', 'website', ...fields];
+  const touch = {
+    source: data.get('source') ?? 'unknown', medium: data.get('medium') ?? 'unknown',
+    campaign: data.get('campaign') ?? '', landing: data.get('landing') ?? '/advisory/'
+  };
+  if (!validTouch(touch)) return;
+  const allowed = ['email', 'lang', 'service', 'website', ...fields, ...Object.keys(touch)];
   for (const key of data.keys()) {
     if (!allowed.includes(key) || data.getAll(key).length !== 1) return;
   }
   const answers = fields.map(key => data.get(key)?.trim().replace(/\r\n?/g, '\n') || '');
   if (!answers[0] || answers.some(value => value.length > 1500 || value.includes('\0'))) return;
-  return { service, lang, email, answers };
+  return { request: { service, lang, email, answers }, touch: data.has('landing') ? touch : undefined };
 }
 
 export default {
@@ -48,15 +54,15 @@ export default {
     const url = process.env.ADVISORY_WORKSPACE_URL;
     if (!token || !url || !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) return reply(503);
     const digest = (value: string) => createHmac('sha256', token).update(value).digest('hex');
-    const client = request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for') || data.email;
+    const client = request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for') || data.request.email;
     if (limited(digest(client), Date.now())) return reply(429);
     // An identical retry must be safe even if Google saved the row but the response timed out.
-    const id = digest(JSON.stringify(data));
+    const id = digest(JSON.stringify(data.request));
     try {
       const signal = AbortSignal.timeout(20000);
       let result = await fetch(url, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, redirect: 'manual', signal,
-        body: JSON.stringify({ token, id, ...data })
+        body: JSON.stringify({ token, id, ...data.request, touch: data.touch })
       });
       // ContentService serves results via a single-use URL. Never forward the POST or its token.
       if (result.status === 302 || result.status === 303) {

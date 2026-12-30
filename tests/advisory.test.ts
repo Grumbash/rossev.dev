@@ -119,3 +119,21 @@ for (const prefix of ['/', '/ru/']) {
     });
   });
 }
+
+for (const prefix of ['/', '/ru/']) {
+  test(prefix + 'voice guide connects the incident, a decision and the priced intake', () => {
+    const guide = prefix + 'writing/voice-ai-agent-greeting-delay/';
+    const advisory = page(prefix + 'advisory/');
+    const article = page(guide);
+    expect(links(advisory)).toContain(guide);
+    expect(links(page(prefix + 'cases/sully/'))).toContain(guide);
+    expect(links(article)).toContain(prefix + 'advisory/#call');
+    expect(article).toContain('https://rossev.dev' + prefix + 'cases/sully/');
+    expect(article).toContain('https://docs.livekit.io/reference/telephony/sip-participant/');
+    expect(article).toContain('https://rossev.dev' + guide);
+    expect(readFileSync('dist/sitemap-0.xml', 'utf8')).toContain('https://rossev.dev' + guide);
+    expect(advisory).toContain('id="evidence"');
+    for (const anchor of ['#call', '#diagnostics', '#evaluation', '#intro']) expect(links(advisory)).toContain(anchor);
+    expect(advisory).toContain(prefix === '/' ? 'a test your team can rerun' : 'проверку, которую команда сможет повторить');
+  });
+}
